@@ -1,5 +1,5 @@
-{{-- Logo resmi Wulita. 'full' = logo penuh (dipotong lewat CSS agar teks terbaca, berkas asli tidak diubah);
-     'icon' = kura-kura saja; 'sidebar' = ikon saat sidebar menyempit, logo penuh dari lebar xl. --}}
+{{-- Logo resmi Wulita. 'full' = logo penuh dengan rasio aslinya (tanpa crop); 'icon' = kura-kura saja;
+     'sidebar' = ikon saat sidebar menyempit, logo penuh dari lebar xl. --}}
 @php
     $logoFull = asset('images/logo-wulita.png');
     $logoIcon = asset('images/ikon-wulita.png');
@@ -8,24 +8,25 @@
 @if ($variant === 'icon')
     <img src="{{ $logoIcon }}" width="566" height="566" alt="Wulita Handmade" decoding="async" class="size-10">
 @elseif ($variant === 'sidebar')
-    <picture class="block size-10 xl:h-auto xl:w-36">
-        <source media="(min-width: 80rem)" srcset="{{ $logoFull }}">
+    {{-- Sempit: ikon persegi. xl: logo penuh; ukuran ikon dilepas agar rasio logo tidak terpotong. --}}
+    <picture class="block size-10 xl:size-auto xl:w-36">
+        <source media="(min-width: 80rem)" srcset="{{ $logoFull }}" width="991" height="822">
         <img
             src="{{ $logoIcon }}"
             width="566"
             height="566"
             alt="Wulita Handmade"
             decoding="async"
-            class="size-full object-contain xl:aspect-4/3 xl:rounded-lg xl:object-cover"
+            class="size-full object-contain xl:h-auto"
         >
     </picture>
 @else
     <img
         src="{{ $logoFull }}"
-        width="1628"
-        height="1714"
+        width="991"
+        height="822"
         alt="Wulita Handmade"
         decoding="async"
-        class="aspect-4/3 w-full rounded-lg object-cover"
+        class="h-auto w-full"
     >
 @endif

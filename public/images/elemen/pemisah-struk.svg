@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 64" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Pemisah struk mini: garis dengan struk kecil menggantung di tengah. Pembatas seksi bertema POS. Latar transparan. -->
+  <path d="M16 34 H292" stroke="#2D241E" stroke-width="3.5"/>
+  <path d="M348 34 H624" stroke="#2D241E" stroke-width="3.5"/>
+  <circle cx="180" cy="34" r="3" fill="#B45309" stroke="none"/>
+  <circle cx="460" cy="34" r="3" fill="#B45309" stroke="none"/>
+  <circle cx="320" cy="10" r="4" stroke="#2D241E" stroke-width="3"/>
+  <path d="M320 14 V20" stroke="#2D241E" stroke-width="3"/>
+  <path d="M298 20 H342 V46 L336.5 51.5 L331 46 L325.5 51.5 L320 46 L314.5 51.5 L309 46 L303.5 51.5 L298 46 Z" stroke="#B45309" stroke-width="3"/>
+  <path d="M306 29 H334" stroke="#2D241E" stroke-width="2.8"/>
+  <path d="M306 37 H326" stroke="#2D241E" stroke-width="2.8"/>
+</svg>

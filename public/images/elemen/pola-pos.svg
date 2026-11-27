@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Pola latar tema POS/kasir: label harga, koin, barcode, struk mini, tas belanja. Untuk latar berulang (CSS background-repeat), pakai opacity rendah (0.05-0.08). Ubin 160x160. -->
+  <polygon points="22,32 50,32 66,48 42,72 18,48" stroke="#B45309" stroke-width="3.5"/>
+  <circle cx="32" cy="42" r="3.5" stroke="#B45309" stroke-width="2.5"/>
+  <circle cx="122" cy="36" r="13" stroke="#2D241E" stroke-width="3.5"/>
+  <circle cx="122" cy="36" r="7.5" stroke="#B45309" stroke-width="2.5"/>
+  <circle cx="122" cy="36" r="1.6" fill="#2D241E" stroke="none"/>
+  <g fill="#2D241E" stroke="none">
+    <rect x="65" y="76" width="3" height="24"/>
+    <rect x="71" y="76" width="2" height="24"/>
+    <rect x="76" y="76" width="3" height="24"/>
+    <rect x="82" y="76" width="2" height="24"/>
+    <rect x="87" y="76" width="4" height="24"/>
+    <rect x="94" y="76" width="2" height="24"/>
+    <rect x="98" y="76" width="3" height="24"/>
+  </g>
+  <path d="M26 100 H52 V128 L47.67 132 L43.33 128 L39 132 L34.67 128 L30.33 132 L26 128 Z" stroke="#B45309" stroke-width="3"/>
+  <path d="M32 110 H46" stroke="#2D241E" stroke-width="2.6"/>
+  <path d="M32 118 H42" stroke="#2D241E" stroke-width="2.6"/>
+  <path d="M104 102 H136 V132 H104 Z" stroke="#B45309" stroke-width="3.5"/>
+  <path d="M112 102 C112 95, 128 95, 128 102" stroke="#2D241E" stroke-width="3"/>
+  <circle cx="120" cy="117" r="2.2" fill="#B45309" stroke="none"/>
+  <g fill="#B45309" stroke="none">
+    <circle cx="84" cy="28" r="2.6"/>
+    <circle cx="146" cy="86" r="2.6"/>
+    <circle cx="128" cy="148" r="2.6"/>
+  </g>
+  <path d="M30 139 C31 143.5, 31.8 144.8, 36 146 C31.8 147.2, 31 148.5, 30 153 C29 148.5, 28.2 147.2, 24 146 C28.2 144.8, 29 143.5, 30 139 Z" stroke="#B45309" stroke-width="2.2"/>
+</svg>

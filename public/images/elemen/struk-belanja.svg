@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 300" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Ilustrasi struk belanja dengan koin & label harga. Identitas POS untuk empty state bertema transaksi/struk. Latar transparan. -->
+  <path d="M70 24 H190 V246 L178 258 L166 246 L154 258 L142 246 L130 258 L118 246 L106 258 L94 246 L82 258 L70 246 Z" stroke="#2D241E" stroke-width="4"/>
+  <polygon points="130,45 133.2,53.5 142.4,54 135.2,59.7 137.6,68.5 130,63.5 122.4,68.5 124.8,59.7 117.6,54 126.8,53.5" stroke="#B45309" stroke-width="3.5"/>
+  <path d="M104 88 H156" stroke="#2D241E" stroke-width="5"/>
+  <path d="M112 102 H148" stroke="#2D241E" stroke-width="3.5" opacity="0.55"/>
+  <path d="M88 128 H138" stroke="#2D241E" stroke-width="4.5"/>
+  <path d="M152 128 H172" stroke="#B45309" stroke-width="4.5"/>
+  <path d="M88 152 H132" stroke="#2D241E" stroke-width="4.5"/>
+  <path d="M152 152 H172" stroke="#B45309" stroke-width="4.5"/>
+  <path d="M88 176 H142" stroke="#2D241E" stroke-width="4.5"/>
+  <path d="M152 176 H172" stroke="#B45309" stroke-width="4.5"/>
+  <path d="M88 196 H172" stroke="#2D241E" stroke-width="3" stroke-dasharray="0.1 7"/>
+  <path d="M88 216 H128" stroke="#2D241E" stroke-width="6"/>
+  <path d="M146 216 H172" stroke="#B45309" stroke-width="6"/>
+  <g fill="#2D241E" stroke="none">
+    <rect x="94" y="226" width="3" height="16"/>
+    <rect x="100" y="226" width="2" height="16"/>
+    <rect x="105" y="226" width="4" height="16"/>
+    <rect x="112" y="226" width="2" height="16"/>
+    <rect x="117" y="226" width="3" height="16"/>
+    <rect x="123" y="226" width="2" height="16"/>
+    <rect x="128" y="226" width="4" height="16"/>
+    <rect x="135" y="226" width="2" height="16"/>
+    <rect x="140" y="226" width="3" height="16"/>
+    <rect x="146" y="226" width="2" height="16"/>
+    <rect x="151" y="226" width="4" height="16"/>
+    <rect x="158" y="226" width="2" height="16"/>
+    <rect x="163" y="226" width="3" height="16"/>
+  </g>
+  <circle cx="38" cy="84" r="15" stroke="#B45309" stroke-width="3.5"/>
+  <circle cx="38" cy="84" r="8" stroke="#B45309" stroke-width="2.5"/>
+  <circle cx="38" cy="84" r="1.8" fill="#B45309" stroke="none"/>
+  <polygon points="196,126 220,126 234,140 216,158 196,146" stroke="#B45309" stroke-width="3.5"/>
+  <circle cx="205" cy="135" r="3" stroke="#B45309" stroke-width="2.5"/>
+  <path d="M40 180 C41.5 186.5, 43 188.5, 49 190 C43 191.5, 41.5 193.5, 40 200 C38.5 193.5, 37 191.5, 31 190 C37 188.5, 38.5 186.5, 40 180 Z" stroke="#B45309" stroke-width="2.5"/>
+  <circle cx="222" cy="84" r="3" fill="#B45309" stroke="none"/>
+  <circle cx="224" cy="196" r="3" fill="#2D241E" stroke="none"/>
+  <circle cx="36" cy="140" r="3" fill="#2D241E" stroke="none"/>
+</svg>
