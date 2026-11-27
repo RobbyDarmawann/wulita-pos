@@ -8,14 +8,17 @@ Untuk dipakai di Antigravity / VS Code (AI router) atau platform AI coding apa p
 3. Jalankan prompt **berurutan, satu prompt per sesi**. Jangan menggabungkan dua prompt.
 4. Sesudah tiap prompt: uji gerbang "Selesai bila" di akhir prompt itu, termasuk rujukan checklist Bagian 7 SKILL.md (format `C<n>. PASS | FAIL | N/A — bukti`) yang disebut di gerbangnya. Bila belum lolos, minta platform memperbaiki di sesi yang sama — jangan lanjut ke prompt berikutnya.
 5. Commit Git sesudah tiap prompt lolos (pesan commit disarankan di tiap prompt, format P8 SKILL.md).
+6. Setiap prompt mencantumkan **model yang dipakai** tepat di bawah judulnya (utama + cadangan). Pakai **satu model saja sepanjang satu sesi** — jangan diganti atau di-combo di tengah jalan. Claude Opus 5.5 (High) boleh menggantikan Sonnet kapan pun ia tersedia. **Gemini Carbon dilarang untuk semua prompt di paket ini** — cepat, tetapi longgar terhadap spek.
 
 **Aturan tetap untuk semua prompt** (sudah tertulis di dalam tiap prompt, jangan dihapus): Laravel + Livewire + Tailwind CSS versi stabil terbaru yang terpasang lewat panduan instalasi (saat paket ini ditulis: Laravel 13.42, Livewire 4.4, Tailwind 4.3, PHP 8.5) + MySQL; bahasa UI Bahasa Indonesia; seluruh aturan SKILL.md bersifat wajib — kode aturan P1–P10, K1–K18, A1–A19, S1–S13, R1–R7, 5A–5E, Bagian 6, dan checklist Bagian 7 (C1–C22) dirujuk di dalam prompt dengan kodenya, dan laporan akhir tiap sesi mengikuti format P5 SKILL.md; identitas visual hanya lewat token di `resources/css/tokens.css` sesuai Bagian 4A SKILL.md (Poppins dari file lokal, **bukan** Google Fonts; nilai warna tidak ditulis sebagai label amber Tailwind dan kelas warna mentah Tailwind dilarang); jangan mengubah skema/aturan bisnis dari RANCANGAN.md tanpa melapor.
 
-*Riwayat: paket ini diperbarui 20 November 2026 agar selaras dengan SKILL.md final — tidak ada fitur, skema, atau aturan bisnis yang berubah; yang berubah hanya penyiapan, penjagaan, dan gerbang yang diwajibkan skill. Pada pembaruan yang sama ditambahkan Prompt 12 (pengujian akhir E2E, hak akses, keamanan & kesiapan rilis) dan kewajiban laporan P5 di setiap prompt, atas permintaan Leonardo. Revisi foto asli untuk Prompt 10 TIDAK termasuk dalam pembaruan ini — masih draf terpisah menunggu persetujuan.*
+*Riwayat: paket ini diperbarui 20 November 2026 agar selaras dengan SKILL.md final — tidak ada fitur, skema, atau aturan bisnis yang berubah; yang berubah hanya penyiapan, penjagaan, dan gerbang yang diwajibkan skill. Pada pembaruan yang sama ditambahkan Prompt 12 (pengujian akhir E2E, hak akses, keamanan & kesiapan rilis) dan kewajiban laporan P5 di setiap prompt, atas permintaan Leonardo. 27 November 2026: ditambahkan rekomendasi model di setiap prompt (utama + cadangan), juga atas permintaan Leonardo; nama variannya kemudian disesuaikan di hari yang sama dengan pemilih model Antigravity yang benar-benar ia pakai (ekstensi Antigravity di VS Code, bukan 9Router) — varian usaha berpikir tertinggi di sana bernama (High), bukan (Thinking). Revisi foto asli untuk Prompt 10 TIDAK termasuk dalam pembaruan ini — masih draf terpisah menunggu persetujuan.*
 
 ---
 
 ## Prompt 0 — Fondasi: tema, auth 3 peran, kerangka layout
+
+> **Model:** utama **Claude Opus 5.5 (High)** · cadangan Claude Sonnet 5.5 (High), lalu Gemini 4 Argon (High) bila keduanya tidak tersedia.
 
 ```
 Kamu bekerja pada proyek Laravel "Wulita POS" (sistem kasir UMKM) di folder ini.
@@ -44,6 +47,8 @@ Commit yang disarankan: "feat: foundation, staff auth with roles, themed layouts
 
 ## Prompt 1 — Master kategori & produk (sisi pemilik)
 
+> **Model:** utama **Claude Sonnet 5.5 (High)** · cadangan Gemini 4 Argon (High).
+
 ```
 Kamu bekerja pada proyek Laravel "Wulita POS". Baca RANCANGAN.md (skema tabel categories, products, product_variants di Bagian 7 dan aturan stok di Bagian 5 butir 6) dan SKILL.md (terutama K1, K3, K5, K11, Bagian 4, Bagian 6) sebelum menulis kode, lalu tulis rencana file sesuai P2.
 
@@ -64,6 +69,8 @@ Commit: "feat: owner master data for categories, products and variants"
 
 ## Prompt 2 — Member: pendaftaran, login member, area pelanggan dasar
 
+> **Model:** utama **Claude Sonnet 5.5 (High)** · cadangan Gemini 4 Argon (High).
+
 ```
 Kamu bekerja pada proyek Laravel "Wulita POS". Baca RANCANGAN.md (tabel members, aturan identitas Bagian 5 butir 9, fitur pelanggan Bagian 3.3) dan SKILL.md (terutama K2, K3, K12, K18, Bagian 4D–4E) sebelum menulis kode, lalu tulis rencana file sesuai P2.
 
@@ -81,6 +88,8 @@ Commit: "feat: members with own auth guard, staff-side registration, member cata
 
 ## Prompt 3 — Shift kasir
 
+> **Model:** utama **Claude Sonnet 5.5 (High)** · cadangan Gemini 4 Argon (High).
+
 ```
 Kamu bekerja pada proyek Laravel "Wulita POS". Baca RANCANGAN.md (tabel shifts, fitur kasir Bagian 3.2 butir 1) dan SKILL.md (terutama K1, K13, Bagian 6) sebelum menulis kode, lalu tulis rencana file sesuai P2.
 
@@ -95,6 +104,8 @@ Commit: "feat: cashier shifts"
 ```
 
 ## Prompt 4 — Transaksi penjualan kasir (INTI)
+
+> **Model:** utama **Claude Opus 5.5 (High)** · cadangan Claude Sonnet 5.5 (High), lalu Gemini 4 Argon (High) bila keduanya tidak tersedia.
 
 ```
 Kamu bekerja pada proyek Laravel "Wulita POS". Baca RANCANGAN.md dengan saksama: alur 4.1, aturan stok & pembayaran (Bagian 5 butir 6–7 dan 10), skema transactions & transaction_items; dan SKILL.md terutama K1, K8, K9, K12, K13, K16, Bagian 4D (layar kasir), 4E, 5B-6, dan Bagian 6 (pemecahan subkomponen kasir). Tulis rencana file sesuai P2. Ini sesi terpenting; kerjakan perlahan dan uji tiap bagian.
@@ -116,6 +127,8 @@ Commit: "feat: cashier sales transaction with stock decrement and receipt"
 
 ## Prompt 5 — Poin perolehan & level otomatis
 
+> **Model:** utama **Claude Sonnet 5.5 (High)** · cadangan Gemini 4 Argon (High).
+
 ```
 Kamu bekerja pada proyek Laravel "Wulita POS". Baca RANCANGAN.md: aturan poin & level (Bagian 5 butir 1–2 dan 5), alur 4.3, skema point_histories; dan SKILL.md terutama K8, K9, dan Bagian 6. Tulis rencana file sesuai P2.
 
@@ -132,6 +145,8 @@ Commit: "feat: point earning with level multiplier and automatic level-up"
 ```
 
 ## Prompt 6 — Penukaran poin: voucher & pemrosesan di kasir (Model B)
+
+> **Model:** utama **Claude Sonnet 5.5 (High)** · cadangan Gemini 4 Argon (High).
 
 ```
 Kamu bekerja pada proyek Laravel "Wulita POS". Baca RANCANGAN.md: alur 4.2 (Model B), aturan Bagian 5 butir 4, 5, 8, skema redemptions; dan SKILL.md terutama K1, K9, K12, K13, Bagian 2 (syarat simple-qrcode), dan Bagian 6. Tulis rencana file sesuai P2.
@@ -153,6 +168,8 @@ Commit: "feat: point redemption vouchers processed by cashier (Model B)"
 
 ## Prompt 7 — Dashboard & laporan pemilik + ekspor Excel
 
+> **Model:** utama **Claude Sonnet 5.5 (High)** · cadangan Gemini 4 Argon (High).
+
 ```
 Kamu bekerja pada proyek Laravel "Wulita POS". Baca RANCANGAN.md: fitur pemilik Bagian 3.1 butir 1, 7, 8; dan SKILL.md terutama Bagian 2 (syarat Chart.js & maatwebsite/excel), K17, S4, 5B-7, dan Bagian 6 aturan 5 (timezone). Tulis rencana file sesuai P2.
 
@@ -169,6 +186,8 @@ Commit: "feat: owner dashboard and sales/redemption reports with Excel export"
 
 ## Prompt 8 — Kelengkapan area member
 
+> **Model:** utama **Claude Sonnet 5.5 (High)** · cadangan Gemini 4 Argon (High).
+
 ```
 Kamu bekerja pada proyek Laravel "Wulita POS". Baca RANCANGAN.md: fitur pelanggan Bagian 3.3; dan SKILL.md terutama K1, K2, dan Bagian 4D (layar member). Tulis rencana file sesuai P2.
 
@@ -184,6 +203,8 @@ Commit: "feat: member transaction and point history pages"
 ```
 
 ## Prompt 9 — Tahap 2: QR member & pemindaian QR di kasir
+
+> **Model:** utama **Claude Sonnet 5.5 (High)** · cadangan Gemini 4 Argon (High).
 
 ```
 Kamu bekerja pada proyek Laravel "Wulita POS". Baca RANCANGAN.md: aturan identitas Bagian 5 butir 9 dan pentahapan Bagian 8 (Tahap 2); dan SKILL.md terutama Bagian 2 (syarat simple-qrcode & html5-qrcode) dan K12. Tulis rencana file sesuai P2.
@@ -204,6 +225,8 @@ Commit: "feat: member QR and cashier QR scanning (phase 2)"
 
 ## Prompt 10 — Data demo (seeder) & uji ujung-ke-ujung
 
+> **Model:** utama **Claude Sonnet 5.5 (High)** · cadangan Gemini 4 Argon (High).
+
 ```
 Kamu bekerja pada proyek Laravel "Wulita POS". Baca ulang RANCANGAN.md dan SKILL.md seluruhnya sebelum sesi ini, lalu tulis rencana file sesuai P2.
 
@@ -219,6 +242,8 @@ Commit: "chore: demo seeder and end-to-end demo checklist"
 ```
 
 ## Prompt 11 — Poles akhir & kesiapan presentasi
+
+> **Model:** utama **Claude Sonnet 5.5 (High)** · cadangan Gemini 4 Argon (High).
 
 ```
 Kamu bekerja pada proyek Laravel "Wulita POS". Sesi ini adalah poles akhir; jangan menambah fitur. Baca ulang SKILL.md Bagian 4, 4E, dan 5 sebelum mulai, lalu tulis rencana file sesuai P2.
@@ -236,6 +261,8 @@ Commit: "chore: final polish and README"
 ```
 
 ## Prompt 12 — Pengujian akhir: E2E, hak akses, keamanan & kesiapan rilis
+
+> **Model:** utama **Claude Opus 5.5 (High)** · cadangan Claude Sonnet 5.5 (High), lalu Gemini 4 Argon (High) bila keduanya tidak tersedia.
 
 ```
 Kamu bekerja pada proyek Laravel "Wulita POS". Sesi ini adalah gerbang akhir sebelum sistem dinyatakan siap terbit/demo — BUKAN sesi fitur. Baca RANCANGAN.md dan SKILL.md seluruhnya (terutama P4, P10, K1–K18, dan checklist Bagian 7), ditambah UJI-DEMO.md, lalu tulis rencana file sesuai P2.
