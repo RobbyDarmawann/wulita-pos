@@ -36,4 +36,9 @@ enum StockStatus: string
 
         return $stock <= 5 ? self::Menipis : self::Tersedia;
     }
+
+    public static function forCatalog(int $stock): self
+    {
+        return $stock > 0 ? self::Tersedia : self::Habis;
+    }
 }

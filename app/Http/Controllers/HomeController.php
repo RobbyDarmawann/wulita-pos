@@ -2,19 +2,25 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class HomeController extends Controller
 {
     public function __invoke(Request $request): RedirectResponse
     {
-        $user = $request->user();
+        $staff = Auth::guard('web')->user();
 
-        if ($user === null) {
-            return redirect()->route('login');
+        if ($staff instanceof User) {
+            return redirect()->route($staff->role->homeRoute());
         }
 
-        return redirect()->route($user->role->homeRoute());
+        if (Auth::guard('member')->check()) {
+            return redirect()->route('member.beranda');
+        }
+
+        return redirect()->route('login');
     }
 }

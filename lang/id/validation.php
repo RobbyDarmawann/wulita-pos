@@ -162,6 +162,7 @@ return [
 
     'attributes' => [
         'name' => 'nama',
+        'phone' => 'nomor HP',
         'username' => 'username',
         'email' => 'email',
         'password' => 'kata sandi',

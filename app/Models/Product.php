@@ -71,18 +71,25 @@ class Product extends Model
     public function totalStock(): int
     {
         // Produk bervarian: stok = jumlah stok varian (RANCANGAN §5.6).
-        if ($this->relationLoaded('variants') && $this->variants->isNotEmpty()) {
-            return $this->variants->sum('stock');
+        if ($this->relationLoaded('variants')) {
+            return $this->variants->isNotEmpty()
+                ? (int) $this->variants->sum('stock')
+                : $this->stock;
         }
 
         return $this->hasVariants()
-            ? $this->variants()->sum('stock')
+            ? (int) $this->variants()->sum('stock')
             : $this->stock;
     }
 
     public function stockStatus(): StockStatus
     {
         return StockStatus::fromStock($this->totalStock());
+    }
+
+    public function catalogStockStatus(): StockStatus
+    {
+        return StockStatus::forCatalog($this->totalStock());
     }
 
     public function thumbnailUrl(): ?string

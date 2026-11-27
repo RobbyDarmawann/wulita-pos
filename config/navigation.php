@@ -20,4 +20,9 @@ return [
         ['route' => 'kasir.riwayat', 'label' => 'Riwayat', 'icon' => 'document-text'],
     ],
 
+    'member' => [
+        ['route' => 'member.beranda', 'label' => 'Beranda', 'icon' => 'home'],
+        ['route' => 'member.katalog', 'label' => 'Katalog', 'icon' => 'cube'],
+    ],
+
 ];
