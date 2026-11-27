@@ -3,6 +3,7 @@
 use App\Http\Controllers\Auth\MemberLoginController;
 use App\Http\Controllers\Auth\StaffLoginController;
 use App\Http\Controllers\HomeController;
+use App\Livewire\Cashier\Shifts as CashierShifts;
 use App\Livewire\Cashier\Transactions as CashierTransactions;
 use App\Livewire\Management\Categories\Index as CategoriesIndex;
 use App\Livewire\Management\Members\Index as MembersIndex;
@@ -56,7 +57,7 @@ Route::middleware(['forbid_guard:member', 'auth:web', 'role:kasir'])
     ->prefix('kasir')
     ->name('kasir.')
     ->group(function () {
-        Route::view('/', 'cashier.placeholder', ['title' => 'Shift'])->name('shift');
+        Route::get('/', CashierShifts::class)->name('shift');
         Route::get('/transaksi', CashierTransactions::class)->name('transaksi');
         Route::view('/penukaran', 'cashier.placeholder', ['title' => 'Penukaran Poin'])->name('penukaran');
         Route::view('/riwayat', 'cashier.placeholder', ['title' => 'Riwayat'])->name('riwayat');
