@@ -167,6 +167,14 @@ return [
         'password' => 'kata sandi',
         'role' => 'peran',
         'is_active' => 'status aktif',
+        'category_id' => 'kategori',
+        'description' => 'deskripsi',
+        'price' => 'harga',
+        'discount_price' => 'harga promo',
+        'image' => 'foto',
+        'stock' => 'stok',
+        'point_price' => 'harga poin',
+        'min_level' => 'level minimum',
     ],
 
 ];
