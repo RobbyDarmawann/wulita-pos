@@ -3,11 +3,7 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ $title ? $title . ' — ' : '' }}Wulita Handmade</title>
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
-    @livewireStyles
+    @include('partials.app-head', ['title' => $title])
 </head>
 <body class="font-sans antialiased">
     <div x-data="{ menuOpen: false }" class="flex h-dvh flex-col md:flex-row">

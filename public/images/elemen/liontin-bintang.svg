@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 230" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Kalung liontin bintang dengan manik di talinya. Aksen area member & kartu. Latar transparan. -->
+  <path d="M20 6 C 60 90, 92 128, 106 142" stroke="#2D241E" stroke-width="4"/>
+  <path d="M200 6 C 160 90, 128 128, 114 142" stroke="#2D241E" stroke-width="4"/>
+  <g stroke="#B45309" stroke-width="3">
+    <circle cx="58" cy="80" r="5.5"/>
+    <circle cx="162" cy="80" r="5.5"/>
+  </g>
+  <g fill="#B45309" stroke="none">
+    <circle cx="38" cy="44" r="4"/>
+    <circle cx="82" cy="112" r="4"/>
+    <circle cx="182" cy="44" r="4"/>
+    <circle cx="138" cy="112" r="4"/>
+  </g>
+  <circle cx="110" cy="152" r="6" stroke="#2D241E" stroke-width="3.5"/>
+  <polygon points="110,158 115.9,173.9 132.8,174.6 119.5,185.1 124.1,201.4 110,192 95.9,201.4 100.5,185.1 87.2,174.6 104.1,173.9" stroke="#B45309" stroke-width="4"/>
+  <g stroke="#B45309" stroke-width="2.5">
+    <path d="M52 143 C 53.2 147.8, 54.2 148.8, 59 150 C 54.2 151.2, 53.2 152.2, 52 157 C 50.8 152.2, 49.8 151.2, 45 150 C 49.8 148.8, 50.8 147.8, 52 143 Z"/>
+    <path d="M168 143 C 169.2 147.8, 170.2 148.8, 175 150 C 170.2 151.2, 169.2 152.2, 168 157 C 166.8 152.2, 165.8 151.2, 161 150 C 165.8 148.8, 166.8 147.8, 168 143 Z"/>
+  </g>
+</svg>

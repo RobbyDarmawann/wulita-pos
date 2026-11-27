@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 56" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Pemisah manik: tali bergelombang dironce manik-manik, liontin bintang di tengah. Latar transparan. -->
+  <path d="M16 28 C 100 16, 200 40, 292 28" stroke="#2D241E" stroke-width="3.5"/>
+  <path d="M348 28 C 440 40, 540 16, 624 28" stroke="#2D241E" stroke-width="3.5"/>
+  <path d="M292 28 C 305 24, 312 20, 316 15" stroke="#2D241E" stroke-width="3"/>
+  <path d="M348 28 C 335 24, 328 20, 324 15" stroke="#2D241E" stroke-width="3"/>
+  <g stroke="#B45309" stroke-width="3">
+    <circle cx="60" cy="23" r="5.5"/>
+    <circle cx="150" cy="26" r="5.5"/>
+    <circle cx="240" cy="32" r="5.5"/>
+    <circle cx="400" cy="32" r="5.5"/>
+    <circle cx="490" cy="26" r="5.5"/>
+    <circle cx="580" cy="23" r="5.5"/>
+  </g>
+  <g fill="#B45309" stroke="none">
+    <circle cx="105" cy="22" r="3.5"/>
+    <circle cx="195" cy="32" r="3.5"/>
+    <circle cx="445" cy="32" r="3.5"/>
+    <circle cx="535" cy="22" r="3.5"/>
+  </g>
+  <circle cx="320" cy="12" r="4" stroke="#2D241E" stroke-width="3"/>
+  <path d="M320 16 v4" stroke="#2D241E" stroke-width="3"/>
+  <polygon points="320,21 323.2,29.5 332.4,29.9 325.2,35.7 327.6,44.5 320,39.5 312.4,44.5 314.8,35.7 307.6,29.9 316.8,29.5" stroke="#B45309" stroke-width="3"/>
+</svg>

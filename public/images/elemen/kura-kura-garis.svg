@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 200" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Kura-kura garis, motif hewan logo Wulita. Untuk watermark, empty state, dan aksen struk. Latar transparan. -->
+  <g stroke="#2D241E" stroke-width="4.5">
+    <path d="M170 50 q26 -18 38 -4 q-10 16 -38 4 Z"/>
+    <path d="M172 148 q30 -2 36 14 q-20 12 -36 -2 Z"/>
+    <path d="M90 50 q-26 -18 -38 -4 q10 16 38 4 Z"/>
+    <path d="M88 148 q-30 -2 -36 14 q20 12 36 -2 Z"/>
+  </g>
+  <path d="M46 98 C 36 100, 36 108, 46 110" stroke="#2D241E" stroke-width="4"/>
+  <ellipse cx="128" cy="102" rx="80" ry="56" stroke="#2D241E" stroke-width="5"/>
+  <ellipse cx="128" cy="102" rx="62" ry="41" stroke="#B45309" stroke-width="3"/>
+  <g stroke="#B45309" stroke-width="2.5">
+    <path d="M145 102 L190 102"/>
+    <path d="M136.5 116.7 L159 137.5"/>
+    <path d="M119.5 116.7 L97 137.5"/>
+    <path d="M111 102 L66 102"/>
+    <path d="M119.5 87.3 L97 66.5"/>
+    <path d="M136.5 87.3 L159 66.5"/>
+  </g>
+  <polygon points="145,102 136.5,116.7 119.5,116.7 111,102 119.5,87.3 136.5,87.3" stroke="#B45309" stroke-width="3"/>
+  <circle cx="224" cy="92" r="16" stroke="#2D241E" stroke-width="5"/>
+  <circle cx="229" cy="87" r="3" fill="#2D241E" stroke="none"/>
+</svg>

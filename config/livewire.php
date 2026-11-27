@@ -44,7 +44,8 @@ return [
     |
     */
 
-    'component_layout' => 'layouts::app',
+    // Layout bawaan halaman penuh Livewire; area kasir & member menimpanya lewat #[Layout] di komponennya.
+    'component_layout' => 'layouts::management',
 
     /*
     |---------------------------------------------------------------------------

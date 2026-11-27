@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Ornamen sudut untaian manik (sudut kiri atas; balik dengan CSS scaleX/scaleY untuk sudut lain). Latar transparan. -->
+  <path d="M8 128 A120 120 0 0 1 128 8" stroke="#2D241E" stroke-width="3.5"/>
+  <path d="M8 92 A84 84 0 0 1 92 8" stroke="#B45309" stroke-width="2.5" opacity="0.8"/>
+  <g stroke="#B45309" stroke-width="3">
+    <circle cx="117.6" cy="56.8" r="6"/>
+    <circle cx="75" cy="107.4" r="6"/>
+    <circle cx="16.4" cy="127.7" r="6"/>
+  </g>
+  <g fill="#B45309" stroke="none">
+    <circle cx="126.8" cy="24.7" r="4"/>
+    <circle cx="99.9" cy="85.1" r="4"/>
+    <circle cx="45.1" cy="122.1" r="4"/>
+    <circle cx="86.9" cy="36.7" r="3"/>
+    <circle cx="36.7" cy="86.9" r="3"/>
+  </g>
+  <circle cx="67.4" cy="67.4" r="3" fill="#2D241E" stroke="none"/>
+  <path d="M142 8 h40" stroke="#2D241E" stroke-width="3"/>
+  <path d="M8 142 v40" stroke="#2D241E" stroke-width="3"/>
+  <circle cx="190" cy="8" r="3.5" fill="#2D241E" stroke="none"/>
+  <circle cx="8" cy="190" r="3.5" fill="#2D241E" stroke="none"/>
+</svg>

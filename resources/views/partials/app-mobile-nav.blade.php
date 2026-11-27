@@ -3,7 +3,7 @@
     class="flex h-(--wulita-header-height) shrink-0 items-center justify-between border-b border-wulita-border
         bg-wulita-surface-warm px-4 md:hidden"
 >
-    <span class="text-base font-semibold text-wulita-dark">Wulita Handmade</span>
+    @include('partials.brand-logo', ['variant' => 'icon'])
     <x-ui.button
         variant="ghost"
         aria-label="Buka menu"
