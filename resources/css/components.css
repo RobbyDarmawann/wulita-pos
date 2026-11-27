@@ -1,0 +1,26 @@
+/* resources/css/components.css — aturan dasar global; gaya komponen ada di Blade x-ui.*. */
+@layer base {
+    body {
+        background-color: var(--wulita-bg);
+        color: var(--wulita-dark);
+    }
+
+    /* Tailwind 4 memakai currentColor untuk border bawaan; kembalikan ke garis hangat Wulita. */
+    *, ::after, ::before, ::backdrop, ::file-selector-button {
+        border-color: var(--wulita-border);
+    }
+
+    /* Garis solid wajib ada agar kontras fokus ≥ 3:1; halo transparan hanya pelengkap. */
+    :focus-visible {
+        outline: 2px solid var(--wulita-primary);
+        outline-offset: 2px;
+        box-shadow: 0 0 0 4px color-mix(in srgb, var(--wulita-primary) 20%, transparent);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, ::after, ::before {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}

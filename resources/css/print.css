@@ -1,0 +1,7 @@
+/* resources/css/print.css — struk hitam di atas putih; semua selain area struk disembunyikan. */
+@media print {
+    body * { visibility: hidden; }
+    [data-print-area], [data-print-area] * { visibility: visible; }
+    [data-print-area] { position: absolute; inset: 0 auto auto 0; width: 100%; }
+    body { background: #FFFFFF; color: #000000; }
+}

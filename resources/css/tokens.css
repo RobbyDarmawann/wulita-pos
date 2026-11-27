@@ -1,0 +1,119 @@
+/* resources/css/tokens.css — satu-satunya tempat nilai warna, font, radius, ukuran teks,
+   dan bayangan didefinisikan. */
+
+/* Poppins dimuat dari berkas lokal agar kasir tetap tampil benar saat internet toko putus. */
+@font-face {
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('../fonts/poppins-400.ttf') format('truetype');
+}
+@font-face {
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url('../fonts/poppins-500.ttf') format('truetype');
+}
+@font-face {
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url('../fonts/poppins-600.ttf') format('truetype');
+}
+@font-face {
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url('../fonts/poppins-700.ttf') format('truetype');
+}
+
+:root {
+    color-scheme: light; /* tanpa mode gelap: cegah browser menggelapkan kontrol form sendiri */
+
+    --wulita-primary: #B45309;
+    --wulita-primary-hover: #92400E;
+    --wulita-primary-active: #78350F;
+    --wulita-primary-soft: #FEF3C7;
+    --wulita-primary-softer: #FFFBEB;
+    --wulita-bg: #FCF9F1;
+    --wulita-surface: #FFFFFF;
+    --wulita-surface-warm: #F5EFE3;
+    --wulita-dark: #2D241E;
+    --wulita-text-secondary: #6F6154;
+    --wulita-border: #E7DDD0;
+    --wulita-border-strong: #D6C7B2;
+
+    /* Status dan lencana: varian hangat yang diredam, hanya memberi nama pada warna yang sudah ditetapkan. */
+    --wulita-success: #3E7C4F;
+    --wulita-success-soft: #EAF4EC;
+    --wulita-warning: #D97706;
+    --wulita-danger: #9E2B25;
+    --wulita-danger-soft: #F9ECEB;
+    --wulita-silver-soft: #EFEAE3;
+
+    /* Skala z-index: satu-satunya nilai z-index yang boleh dipakai aplikasi. */
+    --wulita-z-content: 0;
+    --wulita-z-sticky: 20;
+    --wulita-z-dropdown: 30;
+    --wulita-z-drawer: 40;
+    --wulita-z-modal: 50;
+    --wulita-z-toast: 60;
+    /* Tinggi bar tetap/lengket; dipakai juga sebagai padding pengganti agar konten tidak tertutup. */
+    --wulita-header-height: 3.5rem;
+    --wulita-bottom-nav-height: 4rem;
+}
+
+/* Kosongkan skala bawaan Tailwind: kelas di luar sistem ini tidak menghasilkan CSS apa pun. */
+@theme {
+    --color-*: initial;
+    --font-*: initial;
+    --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+    --font-weight-*: initial;
+    --font-weight-normal: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+    --text-*: initial;
+    --text-xs: 0.75rem;
+    --text-xs--line-height: 1.25rem;
+    --text-sm: 0.875rem;
+    --text-sm--line-height: 1.5rem;
+    --text-base: 1rem;
+    --text-base--line-height: 1.5rem;
+    --text-xl: 1.25rem;
+    --text-xl--line-height: 1.75rem;
+    --text-2xl: 1.5rem;
+    --text-2xl--line-height: 2rem;
+    --radius-*: initial;
+    --radius-lg: 0.5rem;  /* 8px: tombol, input, badge */
+    --radius-xl: 0.75rem; /* 12px: kartu */
+    --shadow-*: initial;
+    --drop-shadow-*: initial;
+    --shadow-wulita: 0 4px 16px rgba(45, 36, 30, 0.08); /* satu-satunya bayangan: modal dan dropdown */
+}
+
+/* Utilitas warna dipetakan ke token di :root; nama token tidak berubah. */
+@theme inline {
+    --color-wulita-primary: var(--wulita-primary);
+    --color-wulita-primary-hover: var(--wulita-primary-hover);
+    --color-wulita-primary-active: var(--wulita-primary-active);
+    --color-wulita-primary-soft: var(--wulita-primary-soft);
+    --color-wulita-primary-softer: var(--wulita-primary-softer);
+    --color-wulita-bg: var(--wulita-bg);
+    --color-wulita-surface: var(--wulita-surface);
+    --color-wulita-surface-warm: var(--wulita-surface-warm);
+    --color-wulita-dark: var(--wulita-dark);
+    --color-wulita-text-secondary: var(--wulita-text-secondary);
+    --color-wulita-border: var(--wulita-border);
+    --color-wulita-border-strong: var(--wulita-border-strong);
+    --color-wulita-success: var(--wulita-success);
+    --color-wulita-success-soft: var(--wulita-success-soft);
+    --color-wulita-warning: var(--wulita-warning);
+    --color-wulita-danger: var(--wulita-danger);
+    --color-wulita-danger-soft: var(--wulita-danger-soft);
+    --color-wulita-silver-soft: var(--wulita-silver-soft);
+}
