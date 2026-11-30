@@ -335,6 +335,27 @@ Selesai bila: dari database kosong, satu perintah migrate:fresh --seed menghasil
 Commit: "chore: demo seeder and end-to-end demo checklist"
 ```
 
+## Prompt 10B (Sisipan) — Manajemen akun kasir oleh pemilik
+
+> **Model:** utama **Claude Sonnet 5.5 (High)** · cadangan Gemini 4 Argon (High).
+> **Alasan sisipan:** RANCANGAN.md §3.1 butir 6 mewajibkan "Manajemen akun kasir: tambah/nonaktifkan akun kasir", tetapi halaman `/pemilik/akun-kasir` masih berupa placeholder sejak fondasi dan belum tercakup Prompt 1–10 (temuan tercatat pada laporan Prompt 8, 9, dan 10). Sisipan ini menutup celah fitur tersebut SEBELUM Prompt 11 (poles) dan Prompt 12 (audit akhir), agar gerbang Prompt 12 dapat memverifikasi seluruh fitur RANCANGAN.md tanpa kecuali.
+
+```
+Kamu bekerja pada proyek Laravel "Wulita POS". Baca ulang RANCANGAN.md dan SKILL.md seluruhnya sebelum sesi ini, lalu tulis rencana file sesuai P2.
+
+Tugas sesi ini — MANAJEMEN AKUN KASIR (RANCANGAN.md §3.1 butir 6), menggantikan halaman placeholder `/pemilik/akun-kasir` yang ada:
+1. Halaman Livewire kelas di area pemilik pada rute `/pemilik/akun-kasir` yang sudah ada (ganti isi placeholder-nya): daftar seluruh akun berperan kasir (nama, username, status aktif/nonaktif, waktu dibuat) dengan paginasi server bila daftarnya panjang, memakai komponen `x-ui.*` dan pola halaman manajemen yang sudah ada (daftar member/kasir lain di proyek ini).
+2. Tambah akun kasir: form nama, username, kata sandi (beserta konfirmasi kata sandi) — validasi server Bahasa Indonesia (K3): username wajib unik di antara seluruh akun staf dan mengikuti pola username yang sudah berlaku untuk akun staf di proyek ini; kata sandi mengikuti aturan panjang minimum yang sudah berlaku untuk akun staf; kata sandi tersimpan ter-hash lewat cast model yang sudah ada (K18). Akun yang baru dibuat langsung dapat masuk lewat `/login` terpadu.
+3. Nonaktifkan/Aktifkan akun kasir: pemilik dapat menonaktifkan dan mengaktifkan kembali akun kasir (akun TIDAK dihapus — riwayat shift & transaksi kasir harus tetap utuh). Akun nonaktif tidak dapat masuk dan ditolak pada area kasir sebagaimana perilaku `is_active` yang sudah teruji. Penonaktifan DITOLAK dengan pesan Bahasa Indonesia yang jelas bila kasir tersebut sedang memiliki shift terbuka (shift harus ditutup dulu).
+4. Batasan keras: halaman ini HANYA mengelola akun berperan kasir — akun pemilik tidak tampil dan tidak dapat diubah dari halaman ini; pemilik tidak dapat menonaktifkan akunnya sendiri dari halaman mana pun; tidak ada penghapusan akun.
+5. Otorisasi berlapis (K1, K2): hanya pemilik aktif yang dapat membuka halaman dan menjalankan setiap aksi (authorize di baris pertama setiap metode publik, mengikuti pola Policy yang sudah ada di proyek); kasir, member, pemilik nonaktif, dan tamu ditolak.
+6. Feature test lengkap dengan nama test sisi DITOLAK (K15): pemilik membuat kasir baru dan kasir itu terbukti dapat login; username ganda ditolak; kasir nonaktif tidak dapat login/ditolak area kasir dan dapat diaktifkan kembali; penonaktifan kasir bershift terbuka ditolak tanpa mengubah status; akun pemilik tidak muncul di daftar; kasir/member/tamu ditolak membuka halaman maupun menjalankan aksi Livewire-nya.
+
+Batasan: jangan mengubah mekanisme login terpadu, StafSeeder, atau DemoSeeder; jangan menambah peran baru. Laporan akhir WAJIB disampaikan utuh di akhir sesi mengikuti format P5 SKILL.md (7 butir FINAL REPORT + butir checklist Bagian 7 yang dirujuk gerbang prompt ini, satu per satu dengan bukti perintah dan hasil sebenarnya) — laporan ini diteruskan developer ke peninjau eksternal untuk diverifikasi, jadi tulis apa adanya, termasuk kegagalan dan hal yang belum diuji.
+Selesai bila: pemilik dapat menambah akun kasir baru yang langsung dapat login, menonaktifkan kasir (yang kemudian tidak dapat login) dan mengaktifkannya kembali, penonaktifan kasir bershift terbuka ditolak dengan pesan Bahasa Indonesia, akun pemilik tidak terkelola dari halaman ini, dan seluruh test sisi DITOLAK lulus; butir checklist Bagian 7 SKILL.md yang relevan (C2, C3, C6, C9, C14) dilaporkan dengan bukti.
+Commit: "feat: owner cashier account management"
+```
+
 ## Prompt 11 — Poles akhir & kesiapan presentasi
 
 > **Model:** utama **Claude Sonnet 5.5 (High)** · cadangan Gemini 4 Argon (High).

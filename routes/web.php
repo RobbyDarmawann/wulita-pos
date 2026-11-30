@@ -7,6 +7,7 @@ use App\Livewire\Cashier\RedemptionHistory as CashierRedemptionHistory;
 use App\Livewire\Cashier\Redemptions as CashierRedemptions;
 use App\Livewire\Cashier\Shifts as CashierShifts;
 use App\Livewire\Cashier\Transactions as CashierTransactions;
+use App\Livewire\Management\Cashiers\Index as CashiersIndex;
 use App\Livewire\Management\Categories\Index as CategoriesIndex;
 use App\Livewire\Management\Dashboard as ManagementDashboard;
 use App\Livewire\Management\Members\Index as MembersIndex;
@@ -65,7 +66,7 @@ Route::middleware(['forbid_guard:member', 'auth:web', 'role:pemilik'])
         Route::get('/member', MembersIndex::class)->name('member');
         Route::get('/member/{member}', MemberPointHistory::class)->name('member.poin');
 
-        Route::view('/akun-kasir', 'management.placeholder', ['title' => 'Akun Kasir'])->name('akun-kasir');
+        Route::get('/akun-kasir', CashiersIndex::class)->name('akun-kasir');
         Route::get('/laporan', SalesReport::class)->name('laporan');
         Route::get('/laporan-penukaran', RedemptionReport::class)->name('laporan-penukaran');
     });
