@@ -8,10 +8,13 @@ use App\Livewire\Cashier\Redemptions as CashierRedemptions;
 use App\Livewire\Cashier\Shifts as CashierShifts;
 use App\Livewire\Cashier\Transactions as CashierTransactions;
 use App\Livewire\Management\Categories\Index as CategoriesIndex;
+use App\Livewire\Management\Dashboard as ManagementDashboard;
 use App\Livewire\Management\Members\Index as MembersIndex;
 use App\Livewire\Management\Members\PointHistory as MemberPointHistory;
 use App\Livewire\Management\Products\Editor as ProductEditor;
 use App\Livewire\Management\Products\Index as ProductsIndex;
+use App\Livewire\Management\Reports\RedemptionReport;
+use App\Livewire\Management\Reports\SalesReport;
 use App\Livewire\Member\Catalog as MemberCatalog;
 use App\Livewire\Member\Home as MemberHome;
 use App\Livewire\Member\Redemptions as MemberRedemptions;
@@ -49,7 +52,7 @@ Route::middleware(['forbid_guard:member', 'auth:web', 'role:pemilik'])
     ->prefix('pemilik')
     ->name('pemilik.')
     ->group(function () {
-        Route::view('/', 'management.placeholder', ['title' => 'Dashboard'])->name('dashboard');
+        Route::get('/', ManagementDashboard::class)->name('dashboard');
 
         Route::get('/kategori', CategoriesIndex::class)->name('kategori');
         Route::get('/produk', ProductsIndex::class)->name('produk');
@@ -59,9 +62,8 @@ Route::middleware(['forbid_guard:member', 'auth:web', 'role:pemilik'])
         Route::get('/member/{member}', MemberPointHistory::class)->name('member.poin');
 
         Route::view('/akun-kasir', 'management.placeholder', ['title' => 'Akun Kasir'])->name('akun-kasir');
-        Route::view('/laporan', 'management.placeholder', ['title' => 'Laporan Penjualan'])->name('laporan');
-        Route::view('/laporan-penukaran', 'management.placeholder', ['title' => 'Laporan Penukaran'])
-            ->name('laporan-penukaran');
+        Route::get('/laporan', SalesReport::class)->name('laporan');
+        Route::get('/laporan-penukaran', RedemptionReport::class)->name('laporan-penukaran');
     });
 
 Route::middleware(['forbid_guard:member', 'auth:web', 'role:kasir'])

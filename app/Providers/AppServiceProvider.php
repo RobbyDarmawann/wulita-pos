@@ -36,5 +36,9 @@ class AppServiceProvider extends ServiceProvider
         Gate::define('access-cashier-area', function (?Authenticatable $actor): bool {
             return $actor instanceof User && $actor->is_active && $actor->role === Role::Kasir;
         });
+
+        Gate::define('access-owner-area', function (?Authenticatable $actor): bool {
+            return $actor instanceof User && $actor->is_active && $actor->role === Role::Pemilik;
+        });
     }
 }
