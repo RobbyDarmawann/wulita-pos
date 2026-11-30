@@ -4,16 +4,15 @@ namespace App\Livewire\Cashier;
 
 use App\Actions\Loyalty\CreateRedemption;
 use App\Actions\Loyalty\ProcessRedemption;
+use App\Actions\Loyalty\QueryEligibleRedemptionProducts;
 use App\Actions\Security\ThrottleSensitiveSearch;
 use App\Enums\RedemptionStatus;
 use App\Livewire\Concerns\ValidatesRedemptionInputs;
 use App\Models\Member;
-use App\Models\Product;
 use App\Models\Redemption;
 use App\Models\User;
 use DomainException;
 use Illuminate\Contracts\View\View;
-use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Layout;
 use Livewire\Attributes\Locked;
@@ -64,6 +63,13 @@ class Redemptions extends Component
 
         $this->activeRedemptionId = $redemption->id;
         $this->voucherCodeInput = '';
+    }
+
+    public function scanVoucherQr(string $scannedCode, ThrottleSensitiveSearch $throttle): void
+    {
+        $this->authorize('process', Redemption::class);
+        $this->voucherCodeInput = $scannedCode;
+        $this->lookupVoucher($throttle);
     }
 
     public function searchMember(ThrottleSensitiveSearch $throttle): void
@@ -146,7 +152,7 @@ class Redemptions extends Component
         }
     }
 
-    public function render(): View
+    public function render(QueryEligibleRedemptionProducts $eligibleProductsQuery): View
     {
         $this->authorize('viewAny', Redemption::class);
         $activeRedemption = $this->activeRedemptionId !== null
@@ -159,22 +165,7 @@ class Redemptions extends Component
         return view('livewire.cashier.redemptions', [
             'activeRedemption' => $activeRedemption,
             'selectedMember' => $selectedMember,
-            'eligibleProducts' => $selectedMember ? $this->loadEligibleProducts($selectedMember) : collect(),
+            'eligibleProducts' => $selectedMember ? $eligibleProductsQuery->execute($selectedMember) : collect(),
         ]);
-    }
-
-    /** @return Collection<int, Product> */
-    private function loadEligibleProducts(Member $member): Collection
-    {
-        return Product::query()
-            ->where('is_redeemable', true)
-            ->where('point_price', '<=', $member->points_balance)
-            ->select(['id', 'name', 'image', 'stock', 'point_price', 'min_level'])
-            ->with('variants:id,product_id,name,stock')
-            ->orderBy('point_price')
-            ->orderBy('name')
-            ->get()
-            ->filter(fn (Product $p): bool => $member->level->meets($p->min_level) && $p->totalStock() > 0)
-            ->values();
     }
 }

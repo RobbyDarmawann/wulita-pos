@@ -57,6 +57,21 @@
                 Nomor {{ $notFoundPhone }} belum terdaftar sebagai member.
             </p>
         @endif
+
+        @if ($errors->has('memberCode'))
+            <p class="mt-1 text-xs text-wulita-danger" role="alert">
+                {{ $errors->first('memberCode') }}
+            </p>
+        @endif
+
+        <div class="mt-2">
+            @include('partials.qr-scanner-box', [
+                'buttonLabel' => 'Scan QR Member',
+                'actionName' => 'attachByQrCode',
+                'manualInputId' => 'phoneInput',
+                'readerId' => 'qr-reader-member',
+            ])
+        </div>
     @endif
 
     <x-ui.confirm-modal

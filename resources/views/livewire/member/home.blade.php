@@ -63,6 +63,13 @@
         </div>
     </section>
 
+    <x-ui.card>
+        @include('partials.member-qr-card', [
+            'memberCode' => $member->member_code,
+            'qrSvg' => $memberQrSvg,
+        ])
+    </x-ui.card>
+
     <div class="grid grid-cols-2 gap-3">
         <x-ui.button variant="secondary" size="lg" :href="route('member.transaksi')" class="w-full">
             Riwayat Transaksi

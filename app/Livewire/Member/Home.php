@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Member;
 
+use App\Actions\Loyalty\GenerateQrSvg;
 use App\Enums\RedemptionStatus;
 use App\Models\Member;
 use App\Models\Redemption;
@@ -17,7 +18,7 @@ use Livewire\Component;
 #[Title('Beranda Member')]
 class Home extends Component
 {
-    public function render(): View
+    public function render(GenerateQrSvg $qrGenerator): View
     {
         $this->authorizeForUser(Auth::guard('member')->user(), 'access-member-area');
 
@@ -30,6 +31,7 @@ class Home extends Component
 
         return view('livewire.member.home', [
             'member' => $member,
+            'memberQrSvg' => $qrGenerator->execute($member->member_code, 168),
             'progressText' => $member->level->progressText($member->total_transactions),
             'waitingCount' => (clone $waitingQuery)->count(),
             'waitingVouchers' => $this->loadWaitingVouchers($waitingQuery),

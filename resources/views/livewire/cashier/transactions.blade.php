@@ -14,6 +14,10 @@
             </x-slot:action>
         </x-ui.empty-state>
     @else
+        <div wire:ignore hidden>
+            @vite('resources/js/modules/qr-scanner.js')
+        </div>
+
         <div class="flex flex-wrap items-center justify-between gap-2">
             <h1 class="text-xl font-semibold text-wulita-dark">Transaksi</h1>
             <p class="text-xs text-wulita-text-secondary">

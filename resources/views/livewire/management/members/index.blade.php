@@ -13,6 +13,10 @@
         <x-ui.alert variant="success">{{ $successMessage }}</x-ui.alert>
     @endif
 
+    @if ($errors->has('memberId'))
+        <x-ui.alert variant="danger">{{ $errors->first('memberId') }}</x-ui.alert>
+    @endif
+
     @if ($showRegisterForm)
         <livewire:staff.register-member />
     @endif
@@ -40,7 +44,7 @@
 
     <p
         wire:loading.delay
-        wire:target="applySearch,resetSearch,previousPage,nextPage"
+        wire:target="applySearch,resetSearch,previousPage,nextPage,showMemberQr"
         class="text-sm text-wulita-text-secondary"
     >Memuat data…</p>
 
@@ -90,9 +94,19 @@
                         {{ $member->total_transactions }}
                     </td>
                     <td class="px-4 py-3">
-                        <x-ui.button variant="ghost" :href="route('pemilik.member.poin', $member)">
-                            Riwayat Poin
-                        </x-ui.button>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <x-ui.button
+                                variant="secondary"
+                                wire:click="showMemberQr({{ $member->id }})"
+                                target="showMemberQr({{ $member->id }})"
+                            >
+                                <x-ui.icons.qr-code class="size-4.5 shrink-0" />
+                                <span>Lihat QR</span>
+                            </x-ui.button>
+                            <x-ui.button variant="ghost" :href="route('pemilik.member.poin', $member)">
+                                Riwayat Poin
+                            </x-ui.button>
+                        </div>
                     </td>
                 </tr>
             @endforeach
@@ -100,4 +114,25 @@
 
         <x-ui.pagination :paginator="$members" />
     @endif
+
+    <x-ui.confirm-modal
+        name="qr-member-pemilik"
+        title="QR Identitas Member"
+        confirm-label="Tutup"
+        cancel-label="Tutup"
+    >
+        @if ($selectedQr)
+            <div class="flex flex-col gap-3">
+                <p class="break-words text-sm text-wulita-dark">
+                    Member: <strong class="font-semibold">{{ $selectedQr['member']->name }}</strong>
+                </p>
+                @include('partials.member-qr-card', [
+                    'memberCode' => $selectedQr['member']->member_code,
+                    'qrSvg' => $selectedQr['qrSvg'],
+                    'caption' => 'Isi QR hanya memuat kode unik member di atas (tanpa nomor HP atau data pribadi).',
+                ])
+            </div>
+        @endif
+        <x-slot:confirm></x-slot:confirm>
+    </x-ui.confirm-modal>
 </div>
