@@ -166,6 +166,7 @@ return [
         'username' => 'username',
         'email' => 'email',
         'password' => 'kata sandi',
+        'password_confirmation' => 'konfirmasi kata sandi',
         'role' => 'peran',
         'is_active' => 'status aktif',
         'category_id' => 'kategori',

@@ -43,6 +43,16 @@
             <x-ui.button type="submit" variant="primary" size="lg" class="w-full" busy="sending">
                 Masuk
             </x-ui.button>
+            <div class="border-t border-wulita-border pt-3">
+                <x-ui.button
+                    variant="ghost"
+                    size="lg"
+                    :href="route('member.register')"
+                    class="w-full underline underline-offset-4"
+                >
+                    Belum punya akun? Daftar
+                </x-ui.button>
+            </div>
         </form>
     </x-ui.card>
 </x-layouts::guest>

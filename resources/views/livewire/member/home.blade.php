@@ -4,6 +4,12 @@
         description="Ringkasan keanggotaan, poin, dan progres level Anda di Wulita Handmade."
     />
 
+    @if (session('member_welcome'))
+        <x-ui.alert variant="success">
+            <span class="break-words">{{ session('member_welcome') }}</span>
+        </x-ui.alert>
+    @endif
+
     <x-ui.card class="flex flex-col gap-4">
         <div class="flex items-start justify-between gap-3">
             <div class="min-w-0">

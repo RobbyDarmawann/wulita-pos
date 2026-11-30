@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Livewire\Forms;
 
 use App\Models\Member;
+use App\Support\MemberRegistrationRules;
 use Closure;
 use Livewire\Form;
 
@@ -27,19 +28,10 @@ class MemberRegistrationForm extends Form
      */
     public function rules(): array
     {
-        return [
-            'name' => ['required', 'string', 'max:100'],
-            'phone' => [
-                'bail',
-                'required',
-                'string',
-                'regex:/^[0-9]+$/',
-                'min:9',
-                'max:20',
-                $this->uniquePhoneRule(),
-            ],
-            'password' => ['required', 'string', 'min:6', 'max:255'],
-        ];
+        $rules = MemberRegistrationRules::baseRules();
+        $rules['phone'][] = $this->uniquePhoneRule();
+
+        return $rules;
     }
 
     /**
@@ -47,17 +39,7 @@ class MemberRegistrationForm extends Form
      */
     public function messages(): array
     {
-        return [
-            'name.required' => 'Nama member wajib diisi.',
-            'name.max' => 'Nama member paling banyak 100 karakter.',
-            'phone.required' => 'Nomor HP wajib diisi.',
-            'phone.regex' => 'Nomor HP hanya boleh berisi angka tanpa spasi atau tanda hubung.',
-            'phone.min' => 'Nomor HP minimal 9 angka.',
-            'phone.max' => 'Nomor HP paling banyak 20 angka.',
-            'password.required' => 'Kata sandi awal wajib diisi.',
-            'password.min' => 'Kata sandi awal minimal 6 karakter.',
-            'password.max' => 'Kata sandi awal paling banyak 255 karakter.',
-        ];
+        return MemberRegistrationRules::baseMessages('Kata sandi awal');
     }
 
     public function resetForm(): void

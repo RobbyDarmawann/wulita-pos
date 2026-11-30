@@ -144,6 +144,28 @@ Selesai bila: member bronze berbelanja Rp150.500 menerima 150 poin dan saldonya 
 Commit: "feat: point earning with level multiplier and automatic level-up"
 ```
 
+## Prompt 5B (Sisipan) — Pendaftaran mandiri member
+
+> **Model:** utama **Claude Sonnet 5.5 (High)** · cadangan Gemini 4 Argon (High).
+> Sisipan atas keputusan developer 30 Nov 2026 — dijalankan sesudah Prompt 5 ter-commit, sebelum Prompt 6.
+
+```
+Kamu bekerja pada proyek Laravel "Wulita POS". Baca RANCANGAN.md (fitur pelanggan Bagian 3.3, aturan identitas Bagian 5 butir 9) dan SKILL.md (terutama K1, K2, K3, K5, K12, K18, Bagian 4D–4E) sebelum menulis kode, lalu tulis rencana file sesuai P2.
+
+Keputusan developer yang melandasi sesi ini: pendaftaran member TIDAK lagi hanya dari sisi staf — pelanggan kini boleh mendaftar sendiri. Pendaftaran oleh kasir/pemilik yang sudah ada TIDAK berubah dan TIDAK dihapus.
+
+Tugas sesi ini — PENDAFTARAN MANDIRI MEMBER:
+1. Tambahkan catatan revisi bertanggal di akhir RANCANGAN.md dengan teks persis: "Catatan Revisi — 30 Nov 2026 (keputusan developer): Pendaftaran member kini dapat dilakukan mandiri oleh pelanggan melalui halaman /member/daftar, selain oleh kasir/pemilik seperti sebelumnya. Seluruh aturan identitas lain (nomor HP unik sebagai identitas, member_code WLT- + 6 karakter, kata sandi awal) tidak berubah." Jangan mengubah isi RANCANGAN.md selain penambahan catatan ini.
+2. Halaman publik /member/daftar (hanya untuk tamu; member yang sudah login diarahkan ke /member): form nama + nomor HP + kata sandi + konfirmasi kata sandi, memakai layout yang ada dan komponen x-ui.*. Halaman login member (/member/login) mendapat tautan "Belum punya akun? Daftar"; halaman daftar memuat tautan "Sudah punya akun? Masuk".
+3. Pembuatan member memakai SATU Action yang sama dengan pendaftaran sisi staf (ekstrak logika pendaftaran yang ada menjadi Action bersama bila belum ada — pendaftaran staf dan pendaftaran mandiri tidak boleh memiliki logika buat-member yang berbeda): validasi server (K3) identik, member_code dibangkitkan otomatis di dalam transaksi database, nomor HP unik. Satu-satunya perbedaan: pesan nomor duplikat di halaman publik bersifat generik ("Nomor HP sudah terdaftar. Silakan masuk, atau hubungi kasir bila ini nomor Anda.") dan TIDAK boleh memuat nama pemilik nomor; pesan di sisi staf tetap seperti sekarang.
+4. Pendaftaran mandiri adalah aksi sensitif (K12): batasi percobaan memakai RateLimiter di dalam aksinya (maksimal 5 percobaan per menit per kombinasi nomor HP + IP), dengan pesan Bahasa Indonesia yang jelas bila batas tercapai.
+5. Sesudah pendaftaran berhasil: member langsung login otomatis memakai guard "member" dengan regenerasi sesi (K18), lalu diarahkan ke beranda member (/member) dengan pesan sambutan. Kata sandi tersimpan ter-hash seperti pendaftaran staf; tidak ada kata sandi yang dicatat ke log (K14).
+
+Batasan: jangan mengubah alur pendaftaran sisi staf, login member, atau data member yang sudah ada. Tidak ada verifikasi OTP/SMS di sesi ini. Laporan akhir WAJIB disampaikan utuh di akhir sesi mengikuti format P5 SKILL.md (7 butir FINAL REPORT + butir checklist Bagian 7 yang dirujuk gerbang prompt ini, satu per satu dengan bukti perintah dan hasil sebenarnya) — laporan ini diteruskan developer ke peninjau eksternal untuk diverifikasi, jadi tulis apa adanya, termasuk kegagalan dan hal yang belum diuji.
+Selesai bila: tamu dapat mendaftar sendiri dan langsung masuk ke beranda member dengan member_code terbit otomatis; pendaftaran dengan nomor HP yang sudah terdaftar ditolak dengan pesan generik tanpa nama pemilik nomor; kata sandi dan konfirmasi yang tidak sama ditolak; batas RateLimiter terbukti menahan percobaan berlebih; pendaftaran oleh kasir tetap berjalan seperti sebelumnya (seluruh test lama lulus); butir checklist Bagian 7 SKILL.md yang relevan (C2, C3, C7, C15) dilaporkan dengan bukti.
+Commit: "feat: member self-registration"
+```
+
 ## Prompt 6 — Penukaran poin: voucher & pemrosesan di kasir (Model B)
 
 > **Model:** utama **Claude Sonnet 5.5 (High)** · cadangan Gemini 4 Argon (High).

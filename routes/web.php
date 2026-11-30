@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Auth\MemberLoginController;
+use App\Http\Controllers\Auth\MemberRegisterController;
 use App\Http\Controllers\Auth\StaffLoginController;
 use App\Http\Controllers\HomeController;
 use App\Livewire\Cashier\History as CashierHistory;
@@ -28,6 +29,8 @@ Route::prefix('member')->name('member.')->group(function () {
     Route::middleware(['forbid_guard:web', 'guest:member'])->group(function () {
         Route::get('/login', [MemberLoginController::class, 'create'])->name('login');
         Route::post('/login', [MemberLoginController::class, 'store'])->name('login.store');
+        Route::get('/daftar', [MemberRegisterController::class, 'create'])->name('register');
+        Route::post('/daftar', [MemberRegisterController::class, 'store'])->name('register.store');
     });
 
     Route::middleware(['forbid_guard:web', 'auth:member'])->group(function () {

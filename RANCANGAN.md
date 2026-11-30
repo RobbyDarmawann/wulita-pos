@@ -119,3 +119,5 @@ Catatan skema: harga & nama produk di `transaction_items` disimpan sebagai snaps
 
 ## 9. Referensi Desain UI
 Identitas visual mengikuti sistem Wulita sebelumnya: font **Poppins**, warna utama **amber-700 `#B45309`**, latar **ivory `#FCF9F1`**, teks **charcoal brown `#2D241E`**. Token warna ini terdefinisi paling rapi di versi Next.js (`app/globals.css`: `--wulita-primary`, `--wulita-bg`, `--wulita-dark`) — pakai itu sebagai acuan token; struktur komponen & pola Blade/Livewire mengikuti versi Laravel. Layar kasir adalah pengecualian: tata letaknya utilitarian (grid produk besar, tombol besar, keranjang selalu terlihat), tidak meniru halaman etalase.
+
+Catatan Revisi — 30 Nov 2026 (keputusan developer): Pendaftaran member kini dapat dilakukan mandiri oleh pelanggan melalui halaman /member/daftar, selain oleh kasir/pemilik seperti sebelumnya. Seluruh aturan identitas lain (nomor HP unik sebagai identitas, member_code WLT- + 6 karakter, kata sandi awal) tidak berubah.
