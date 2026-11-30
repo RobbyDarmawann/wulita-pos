@@ -1,0 +1,107 @@
+<section aria-labelledby="judul-produk" class="flex min-w-0 flex-col gap-3 md:min-h-0 md:flex-1">
+    <h2 id="judul-produk" class="sr-only">Daftar produk</h2>
+
+    <x-ui.input
+        label="Cari produk"
+        name="search"
+        type="search"
+        wire:model.live.debounce.300ms="search"
+        x-on:focus-product-search.window="$el.focus()"
+        maxlength="100"
+        placeholder="Ketik awal nama produk…"
+        autocomplete="off"
+        autofocus
+    />
+
+    @if ($notice)
+        <x-ui.alert variant="warning">{{ $notice }}</x-ui.alert>
+    @endif
+
+    <p wire:loading.delay wire:target="search,previousPage,nextPage" class="text-sm text-wulita-text-secondary">
+        Memuat data…
+    </p>
+
+    <div class="flex flex-col gap-3 md:min-h-0 md:flex-1 md:overflow-y-auto">
+        @if ($products->isEmpty())
+            <x-ui.empty-state icon="cube">
+                @if (trim($search) !== '')
+                    Tidak ada produk berawalan "{{ $search }}". Periksa ejaan atau kosongkan pencarian.
+                @else
+                    Belum ada produk di master data. Minta pemilik toko menambahkan produk terlebih dahulu.
+                @endif
+            </x-ui.empty-state>
+        @else
+            <div class="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
+                @foreach ($products as $product)
+                    @php
+                        $stock = $product->totalStock();
+                        $variantCount = $product->variants->count();
+                    @endphp
+                    <x-ui.button
+                        variant="tile"
+                        size="tile"
+                        wire:click="selectProduct({{ $product->id }})"
+                        wire:loading.attr="disabled"
+                        wire:target="selectProduct"
+                        :disabled="$stock <= 0"
+                        :aria-label="$product->name . ($stock <= 0 ? ', stok habis' : '')"
+                    >
+                        @include('partials.image-thumb', [
+                            'src' => $product->thumbnailUrl(),
+                            'alt' => '',
+                            'size' => 'card',
+                            'eager' => $loop->index < 4,
+                        ])
+                        <span class="line-clamp-2 break-words font-medium text-wulita-dark">{{ $product->name }}</span>
+                        <span class="font-semibold text-wulita-dark">
+                            <x-ui.money :amount="$product->finalPrice()" />
+                        </span>
+                        <span class="text-xs text-wulita-text-secondary">
+                            @if ($stock <= 0)
+                                Stok habis
+                            @elseif ($variantCount > 0)
+                                {{ $variantCount }} varian · stok {{ $stock }}
+                            @else
+                                Stok {{ $stock }}
+                            @endif
+                        </span>
+                    </x-ui.button>
+                @endforeach
+            </div>
+
+            <x-ui.pagination :paginator="$products" />
+        @endif
+    </div>
+
+    <x-ui.confirm-modal
+        name="pilih-varian"
+        :title="$chooser ? 'Pilih varian: ' . $chooser['name'] : 'Pilih varian'"
+        confirm-label="Pilih"
+        cancel-label="Batal"
+        wire:ignore.self
+    >
+        @if ($chooser)
+            <div class="flex flex-col gap-2">
+                @foreach ($chooser['variants'] as $variant)
+                    <x-ui.button
+                        variant="secondary"
+                        size="lg"
+                        class="w-full justify-between"
+                        wire:click="selectVariant({{ $variant['id'] }})"
+                        target="selectVariant"
+                        :disabled="$variant['stock'] <= 0"
+                    >
+                        <span class="min-w-0 truncate">{{ $variant['name'] }}</span>
+                        <span class="flex shrink-0 items-center gap-2">
+                            <x-ui.money :amount="$variant['price']" />
+                            <span class="text-xs">
+                                {{ $variant['stock'] > 0 ? 'Stok ' . $variant['stock'] : 'Habis' }}
+                            </span>
+                        </span>
+                    </x-ui.button>
+                @endforeach
+            </div>
+        @endif
+        <x-slot:confirm></x-slot:confirm>
+    </x-ui.confirm-modal>
+</section>

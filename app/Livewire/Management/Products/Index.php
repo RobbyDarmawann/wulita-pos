@@ -5,6 +5,7 @@ namespace App\Livewire\Management\Products;
 use App\Actions\Catalog\DeleteProduct;
 use App\Models\Category;
 use App\Models\Product;
+use DomainException;
 use Illuminate\Contracts\View\View;
 use Livewire\Attributes\Locked;
 use Livewire\Attributes\Url;
@@ -24,18 +25,25 @@ class Index extends Component
     #[Locked]
     public ?int $deleteId = null;
 
+    #[Locked]
+    public ?string $errorMessage = null;
+
     public function updatedSearch(): void
     {
+        $this->authorize('viewAny', Product::class);
         $this->resetPage();
     }
 
     public function updatedCategoryFilter(): void
     {
+        $this->authorize('viewAny', Product::class);
         $this->resetPage();
     }
 
     public function confirmDelete(int $id): void
     {
+        $this->authorize('viewAny', Product::class);
+        $this->errorMessage = null;
         $this->deleteId = $id;
         $this->dispatch('open-confirm-modal', name: 'delete-product');
     }
@@ -44,9 +52,16 @@ class Index extends Component
     {
         $product = Product::findOrFail($this->deleteId);
         $this->authorize('delete', $product);
+        $this->errorMessage = null;
 
-        $action->execute($product);
-        $this->deleteId = null;
+        try {
+            $action->execute($product);
+        } catch (DomainException $exception) {
+            $this->errorMessage = $exception->getMessage();
+        } finally {
+            $this->deleteId = null;
+            $this->dispatch('close-confirm-modal');
+        }
     }
 
     public function render(): View

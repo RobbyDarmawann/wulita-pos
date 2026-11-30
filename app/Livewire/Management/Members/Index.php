@@ -2,11 +2,10 @@
 
 namespace App\Livewire\Management\Members;
 
+use App\Actions\Security\ThrottleSensitiveSearch;
 use App\Models\Member;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\RateLimiter;
-use Illuminate\Validation\ValidationException;
 use Livewire\Attributes\Locked;
 use Livewire\Attributes\On;
 use Livewire\Component;
@@ -15,10 +14,6 @@ use Livewire\WithPagination;
 class Index extends Component
 {
     use WithPagination;
-
-    private const SEARCH_LIMIT = 30;
-
-    private const SEARCH_DECAY_SECONDS = 60;
 
     public string $searchInput = '';
 
@@ -56,7 +51,7 @@ class Index extends Component
         $this->resetPage();
     }
 
-    public function applySearch(): void
+    public function applySearch(ThrottleSensitiveSearch $throttle): void
     {
         $this->authorize('viewAny', Member::class);
         $this->validate(
@@ -67,7 +62,7 @@ class Index extends Component
         $term = trim($this->searchInput);
 
         if ($term !== '') {
-            $this->enforceSearchThrottle();
+            $throttle->execute('member-search:' . Auth::id(), 'searchInput', 'member');
         }
 
         $this->appliedSearch = $term;
@@ -103,21 +98,5 @@ class Index extends Component
         return view('livewire.management.members.index', [
             'members' => $members,
         ]);
-    }
-
-    private function enforceSearchThrottle(): void
-    {
-        // Pencarian data pribadi pelanggan dibatasi 30 kali per menit per pengguna di dalam aksi (K12).
-        $key = 'member-search:' . Auth::id();
-
-        if (RateLimiter::tooManyAttempts($key, self::SEARCH_LIMIT)) {
-            $seconds = RateLimiter::availableIn($key);
-
-            throw ValidationException::withMessages([
-                'searchInput' => "Terlalu banyak pencarian member. Coba lagi dalam {$seconds} detik.",
-            ]);
-        }
-
-        RateLimiter::hit($key, self::SEARCH_DECAY_SECONDS);
     }
 }

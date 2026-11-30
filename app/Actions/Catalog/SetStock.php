@@ -7,7 +7,7 @@ namespace App\Actions\Catalog;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
 
-// Satu-satunya penulis kolom stock; mengunci baris agar dua kasir tidak menimpa (K9).
+// Penulis stok absolut dari form pemilik; pengurangan karena penjualan lewat Sale\DecreaseStock (K9).
 class SetStock
 {
     public function execute(Model $model, int $stock): void

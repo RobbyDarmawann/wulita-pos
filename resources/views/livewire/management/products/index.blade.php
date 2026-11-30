@@ -5,6 +5,10 @@
         </x-slot:actions>
     </x-ui.page-header>
 
+    @if ($errorMessage)
+        <x-ui.alert variant="danger">{{ $errorMessage }}</x-ui.alert>
+    @endif
+
     {{-- Filter & Pencarian --}}
     <div class="flex flex-col gap-3 md:flex-row">
         <div class="flex-1">

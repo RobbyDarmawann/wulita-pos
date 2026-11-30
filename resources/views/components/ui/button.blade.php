@@ -19,11 +19,20 @@
         ],
         'ghost' => ['text-wulita-dark', 'hover:bg-wulita-primary-soft'],
         'danger' => ['bg-wulita-danger text-wulita-surface', 'hover:bg-wulita-danger/90 active:bg-wulita-danger/80'],
+        'tile' => [
+            'border border-wulita-border bg-wulita-surface text-wulita-dark',
+            'hover:border-wulita-primary hover:bg-wulita-primary-softer',
+        ],
     ];
     // Ukuran md 40px hanya di laptop berpenunjuk halus; tablet & HP tetap 44px (R7).
-    $sizes = ['md' => 'h-11 px-4 xl:pointer-fine:h-10', 'lg' => 'h-11 px-5'];
+    // 'tile' = kartu produk kasir; seluruh kartu menjadi target klik ≥ 44px (S8).
+    $sizes = [
+        'md' => 'inline-flex items-center justify-center h-11 px-4 xl:pointer-fine:h-10',
+        'lg' => 'inline-flex items-center justify-center h-11 px-5',
+        'tile' => 'flex h-full w-full flex-col items-stretch justify-start p-2 text-left',
+    ];
     $classes = implode(' ', [
-        'inline-flex min-w-11 items-center justify-center gap-2 rounded-lg text-sm font-medium',
+        'min-w-11 gap-2 rounded-lg text-sm font-medium',
         'disabled:cursor-not-allowed disabled:opacity-60',
         ...$variants[$variant],
         $sizes[$size],

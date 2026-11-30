@@ -37,4 +37,20 @@ class ShiftService
 
         return $shift;
     }
+
+    /**
+     * Wajib dipanggil di dalam DB::transaction; mengunci shift agar tidak ditutup di tengah penyimpanan.
+     */
+    public function lockActiveShift(User $cashier): Shift
+    {
+        $shift = Shift::query()->openFor($cashier)->lockForUpdate()->first();
+
+        if ($shift === null) {
+            throw new DomainException(
+                'Belum ada shift terbuka. Buka shift terlebih dahulu sebelum memproses transaksi.',
+            );
+        }
+
+        return $shift;
+    }
 }

@@ -7,6 +7,10 @@
         </x-slot:actions>
     </x-ui.page-header>
 
+    @if ($errorMessage)
+        <x-ui.alert variant="danger">{{ $errorMessage }}</x-ui.alert>
+    @endif
+
     @if ($editing)
         <x-ui.card>
             <form wire:submit="save" class="flex flex-col gap-4">

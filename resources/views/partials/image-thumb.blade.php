@@ -2,6 +2,7 @@
     'src' => null,
     'alt' => '',
     'size' => 'md',
+    'eager' => false,
 ])
 
 @php
@@ -13,7 +14,8 @@
     ];
 @endphp
 
-<div @class([
+{{-- span (bukan div) agar sah dipakai di dalam elemen tombol kartu produk kasir. --}}
+<span @class([
     'flex shrink-0 items-center justify-center overflow-hidden rounded-lg bg-wulita-bg',
     $sizes[$size],
 ])>
@@ -23,11 +25,11 @@
             alt="{{ $alt }}"
             width="96"
             height="96"
-            loading="lazy"
+            loading="{{ $eager ? 'eager' : 'lazy' }}"
             decoding="async"
             class="aspect-square h-full w-full object-cover"
         >
     @else
         <x-ui.icons.photo class="size-5 text-wulita-text-secondary" />
     @endif
-</div>
+</span>

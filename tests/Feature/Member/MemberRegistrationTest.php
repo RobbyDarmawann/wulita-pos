@@ -2,8 +2,9 @@
 
 namespace Tests\Feature\Member;
 
+use App\Actions\Shift\OpenShift;
 use App\Enums\Level;
-use App\Livewire\Cashier\Transactions as CashierTransactions;
+use App\Livewire\Cashier\MemberPicker;
 use App\Livewire\Management\Members\Index as MembersIndex;
 use App\Livewire\Staff\RegisterMember;
 use App\Models\Member;
@@ -56,17 +57,18 @@ class MemberRegistrationTest extends TestCase
     public function test_cashier_can_register_member_using_same_button_and_component(): void
     {
         $cashier = User::factory()->kasir()->create();
+        app(OpenShift::class)->execute($cashier);
         $this->actingAs($cashier);
 
         $this->get('/kasir/transaksi')
             ->assertOk()
-            ->assertSee('Daftarkan Member');
+            ->assertSee('Daftarkan Member Baru');
 
-        Livewire::test(CashierTransactions::class)
-            ->call('openRegisterForm')
-            ->assertSet('showRegisterForm', true);
+        Livewire::test(MemberPicker::class)
+            ->call('openRegisterModal')
+            ->assertDispatched('open-confirm-modal', name: 'daftar-member-kasir');
 
-        Livewire::test(RegisterMember::class)
+        Livewire::test(RegisterMember::class, ['compact' => true])
             ->set('form.name', 'Rahmat Hidayat')
             ->set('form.phone', '085211223344')
             ->set('form.password', 'rahasia1')
