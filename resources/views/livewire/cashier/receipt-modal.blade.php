@@ -64,6 +64,10 @@
                             <x-ui.money :amount="$transaction->change_amount" />
                         </dd>
                     @endif
+                    @if ($transaction->member)
+                        <dt class="text-wulita-text-secondary">Poin Didapat</dt>
+                        <dd class="text-right font-medium">+{{ $transaction->points_earned }} poin</dd>
+                    @endif
                 </dl>
 
                 <p class="pt-1 text-center text-xs text-wulita-text-secondary">

@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Enums\Level;
 use Database\Factories\MemberFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 
 class Member extends Authenticatable
@@ -37,5 +38,13 @@ class Member extends Authenticatable
             'points_balance' => 'integer',
             'total_transactions' => 'integer',
         ];
+    }
+
+    /**
+     * @return HasMany<PointHistory, $this>
+     */
+    public function pointHistories(): HasMany
+    {
+        return $this->hasMany(PointHistory::class);
     }
 }

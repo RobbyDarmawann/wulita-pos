@@ -123,11 +123,11 @@ class CheckoutSaleTest extends TestCase
         $this->assertSame(2, $variant->fresh()?->stock);
     }
 
-    public function test_sale_with_member_links_to_member_and_keeps_points_zero_in_prompt_four(): void
+    public function test_sale_with_member_links_to_member_and_credits_earned_points(): void
     {
         $cashier = User::factory()->kasir()->create();
         app(OpenShift::class)->execute($cashier);
-        $member = Member::factory()->create();
+        $member = Member::factory()->bronze()->create();
         $product = Product::factory()->create(['price' => 60000, 'stock' => 5]);
 
         $transaction = app(CheckoutSale::class)->execute(
@@ -140,7 +140,8 @@ class CheckoutSaleTest extends TestCase
         );
 
         $this->assertSame($member->id, $transaction->member_id);
-        $this->assertSame(0, $transaction->points_earned);
+        $this->assertSame(60, $transaction->points_earned);
+        $this->assertSame(60, $member->fresh()?->points_balance);
     }
 
     public function test_exceeding_stock_rolls_back_all_items_and_saves_no_transaction(): void

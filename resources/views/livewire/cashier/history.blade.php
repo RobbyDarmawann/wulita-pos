@@ -38,7 +38,16 @@
                         {{ $transaction->created_at->format('H:i') }} WITA
                     </td>
                     <td class="px-4 py-3 text-wulita-dark">
-                        {{ $transaction->member ? $transaction->member->name : 'Umum' }}
+                        @if ($transaction->member)
+                            <div class="flex min-w-0 flex-col">
+                                <span class="break-words">{{ $transaction->member->name }}</span>
+                                <span class="text-xs text-wulita-text-secondary">
+                                    +{{ $transaction->points_earned }} poin
+                                </span>
+                            </div>
+                        @else
+                            Umum
+                        @endif
                     </td>
                     <td class="whitespace-nowrap px-4 py-3 text-wulita-dark">
                         {{ $transaction->payment_method->label() }}

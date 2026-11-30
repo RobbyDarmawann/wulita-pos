@@ -75,4 +75,12 @@ class Transaction extends Model
     {
         return $query->where('user_id', $cashier->id);
     }
+
+    /**
+     * @return HasMany<PointHistory, $this>
+     */
+    public function pointHistories(): HasMany
+    {
+        return $this->hasMany(PointHistory::class);
+    }
 }

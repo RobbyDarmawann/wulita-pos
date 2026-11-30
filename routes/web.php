@@ -8,6 +8,7 @@ use App\Livewire\Cashier\Shifts as CashierShifts;
 use App\Livewire\Cashier\Transactions as CashierTransactions;
 use App\Livewire\Management\Categories\Index as CategoriesIndex;
 use App\Livewire\Management\Members\Index as MembersIndex;
+use App\Livewire\Management\Members\PointHistory as MemberPointHistory;
 use App\Livewire\Management\Products\Editor as ProductEditor;
 use App\Livewire\Management\Products\Index as ProductsIndex;
 use App\Livewire\Member\Catalog as MemberCatalog;
@@ -47,6 +48,7 @@ Route::middleware(['forbid_guard:member', 'auth:web', 'role:pemilik'])
         Route::get('/produk/tambah', ProductEditor::class)->name('produk.tambah');
         Route::get('/produk/{product}/ubah', ProductEditor::class)->name('produk.ubah');
         Route::get('/member', MembersIndex::class)->name('member');
+        Route::get('/member/{member}', MemberPointHistory::class)->name('member.poin');
 
         Route::view('/akun-kasir', 'management.placeholder', ['title' => 'Akun Kasir'])->name('akun-kasir');
         Route::view('/laporan', 'management.placeholder', ['title' => 'Laporan Penjualan'])->name('laporan');

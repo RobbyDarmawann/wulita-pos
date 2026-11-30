@@ -32,9 +32,10 @@ class History extends Component
         /** @var User $cashier */
         $cashier = Auth::guard('web')->user();
 
+        $cols = ['id', 'code', 'user_id', 'member_id', 'total', 'points_earned', 'payment_method', 'status'];
         $transactions = Transaction::query()
             ->forCashier($cashier)
-            ->select(['id', 'code', 'user_id', 'member_id', 'total', 'payment_method', 'status', 'created_at'])
+            ->select([...$cols, 'created_at'])
             ->with('member:id,name')
             ->withCount('items')
             ->orderByDesc('created_at')

@@ -64,12 +64,18 @@
             'Level',
             ['label' => 'Saldo Poin', 'align' => 'right'],
             ['label' => 'Total Transaksi', 'align' => 'right'],
+            'Aksi',
         ]">
             @foreach ($members as $member)
                 <tr class="hover:bg-wulita-primary-softer">
                     <td class="px-4 py-3">
                         <div class="flex min-w-0 flex-col">
-                            <span class="break-words font-medium text-wulita-dark">{{ $member->name }}</span>
+                            <a
+                                href="{{ route('pemilik.member.poin', $member) }}"
+                                class="break-words font-medium text-wulita-primary-hover underline
+                                    decoration-wulita-border-strong underline-offset-4
+                                    hover:text-wulita-primary-active"
+                            >{{ $member->name }}</a>
                             <span class="text-xs text-wulita-text-secondary">{{ $member->member_code }}</span>
                         </div>
                     </td>
@@ -82,6 +88,11 @@
                     </td>
                     <td class="whitespace-nowrap px-4 py-3 text-right text-wulita-text-secondary">
                         {{ $member->total_transactions }}
+                    </td>
+                    <td class="px-4 py-3">
+                        <x-ui.button variant="ghost" :href="route('pemilik.member.poin', $member)">
+                            Riwayat Poin
+                        </x-ui.button>
                     </td>
                 </tr>
             @endforeach
