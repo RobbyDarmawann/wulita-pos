@@ -228,6 +228,33 @@ Selesai bila: angka dashboard cocok dengan data transaksi yang dibuat manual unt
 Commit: "feat: owner dashboard and sales/redemption reports with Excel export"
 ```
 
+## Prompt 7B (Sisipan) — Seeder data operasional demo (transaksi & penukaran historis)
+
+> **Model:** utama **Claude Sonnet 5.5 (High)** · cadangan Gemini 4 Argon (High).
+> Sisipan atas permintaan developer 30 Nov 2026 — dijalankan sesudah Prompt 7 ter-commit, sebelum Prompt 8. Tujuannya: mengisi database lokal dengan data operasional yang konsisten agar dashboard, kedua laporan, dan ekspor Excel Prompt 7 dapat diverifikasi dengan data sungguhan (ekspor saat ini hanya berisi baris judul karena belum ada transaksi pada rentang tanggalnya).
+
+```
+Kamu bekerja pada proyek Laravel "Wulita POS". Baca RANCANGAN.md (aturan poin & level Bagian 5, alur 4.1–4.3, skema Bagian 7) dan SKILL.md (terutama K5, K7, K8, K9, Bagian 6) sebelum menulis kode, lalu tulis rencana file sesuai P2.
+
+Tugas sesi ini — SEEDER DATA OPERASIONAL DEMO (hanya seeder + test-nya; JANGAN mengubah kode fitur apa pun):
+1. Buat `database/seeders/DemoOperationalSeeder.php` yang dijalankan manual lewat `php artisan db:seed --class=DemoOperationalSeeder`. Penjagaan lingkungan sama seperti StafSeeder (K7): menolak berjalan bila `app()->isLocal()` bernilai false. Seluruh proses berjalan di dalam SATU DB::transaction — bila pemeriksaan konsistensi di butir 5 gagal, seeder melempar pengecualian dan tidak meninggalkan data setengah jadi.
+2. Idempoten dengan sentinel: bila member demo ber-nomor HP `081299990001` sudah ada, seeder berhenti dan mencetak pesan bahwa data operasional demo sudah terpasang (untuk mengulang dari nol: `php artisan migrate:fresh --seed` lalu jalankan seeder ini lagi). Gunakan benih acak tetap (mis. `mt_srand(20261130)`) agar hasil setiap pemasangan dari nol identik dan dapat ditinjau.
+3. Data yang dibuat (semua tanggal/waktu zona Asia/Makassar, tersebar 21 hari terakhir termasuk HARI INI beberapa transaksi agar kartu "hari ini" dashboard menyala):
+   a. Satu akun kasir demo tambahan `kasir2` (password `password`, khusus lokal) di samping `kasir1` yang sudah ada.
+   b. Katalog demo (firstOrCreate berdasarkan nama): ±10 produk kerajinan Gorontalo realistis pada kategori yang ada/dibuat (Kalung, Gelang, Gantungan Kunci, Tas Anyaman) — minimal 3 produk bervarian, minimal 4 produk aktif penukaran poin (harga poin & min_level campuran Bronze/Silver/Gold), stok awal besar (40–120). Foto boleh kosong; tampilan tanpa foto harus tetap rapi.
+   c. Enam member demo (nomor HP 081299990001 s/d 081299990006, password `member123`) dengan riwayat belanja yang DIGENERASI KRONOLOGIS hari per hari, bukan diatur manual: jumlah transaksi per member bervariasi (mis. ±38, ±24, ±17, ±12, ±6, ±2) sehingga level akhir mereka campuran Gold/Silver/Bronze yang MUNCUL dari hitungan transaksi, bukan disetel langsung.
+   d. Satu shift per kasir per hari aktif (dibuka pagi, ditutup malam; shift kasir1 HARI INI dibiarkan terbuka agar developer bisa langsung bertransaksi).
+   e. Transaksi penjualan mengikuti simulasi kronologis yang sama: 1–4 item per transaksi (kuantitas 1–3, snapshot nama/harga dari produk/varian), kode format `TRX-YYYYMMDD-XXXX` unik, ±65% transaksi terkait member demo (sisanya "Umum"), pembayaran ±70% tunai (uang diterima dibulatkan ke atas ke kelipatan 5.000/10.000 dengan kembalian yang benar) dan ±30% QRIS (tanpa kolom uang), status lunas. Stok produk/varian dikurangi mengikuti penjualan di dalam simulasi; susun agar di akhir ada produk berstok ≤ 5 dan satu produk habis (stok 0) untuk daftar "Stok Menipis" dashboard, dan stok tidak pernah negatif.
+   f. Poin dihitung PERSIS rumus sistem (floor(total/1000) × pengali level member PADA SAAT transaksi itu, level naik sesudah transaksi yang memicunya): setiap transaksi member menulis point_histories "Poin belanja <kode>" dan memperbarui points_balance, total_transactions, dan level member secara bertahap di dalam simulasi.
+   g. Penukaran poin disisipkan pada hari-hari sesudah saldo member mencukupi: ±8 penukaran berstatus terpakai (point_histories negatif "Tukar poin: <nama produk>", stok berkurang 1, user_id = kasir pemroses, processed_at terisi), 3 voucher berstatus menunggu (tanpa catatan poin), dan 1 voucher dibatalkan. Saldo member tidak boleh negatif pada titik mana pun dalam simulasi.
+4. Sesudah simulasi, seeder menjalankan pemeriksaan konsistensi dan mencetak ringkasan ke konsol (jumlah produk/member/transaksi/penukaran, rentang tanggal, total omzet): untuk SETIAP member demo — points_balance == jumlah point_histories-nya, level == level dari total_transactions-nya; tidak ada stok negatif; tidak ada saldo negatif.
+5. Tulis `tests/Feature/DemoOperationalSeederTest.php` yang menjalankan seeder pada database uji dan membuktikan: transaksi demo ada untuk hari ini dan bulan berjalan; invariant butir 4 berlaku untuk seluruh member demo; penukaran terpakai memiliki catatan poin negatif yang cocok; menjalankan seeder kedua kali adalah no-op (jumlah baris tidak berubah).
+
+Batasan: jangan mengubah DemoSeeder bawaan Prompt 10 yang direncanakan, jangan mengubah kode fitur/migrasi/skema, dan jangan menjalankan seeder ini pada database uji di luar test-nya. Laporan akhir WAJIB disampaikan utuh di akhir sesi mengikuti format P5 SKILL.md (7 butir FINAL REPORT + butir checklist Bagian 7 yang dirujuk gerbang prompt ini, satu per satu dengan bukti perintah dan hasil sebenarnya) — laporan ini diteruskan developer ke peninjau eksternal untuk diverifikasi, jadi tulis apa adanya, termasuk kegagalan dan hal yang belum diuji.
+Selesai bila: satu perintah `php artisan db:seed --class=DemoOperationalSeeder` pada database lokal menghasilkan data operasional yang lolos seluruh pemeriksaan konsistensi (ringkasan konsol ditampilkan di laporan); dashboard /pemilik menampilkan angka nyata bukan nol; ekspor Excel laporan penjualan & penukaran berisi baris data sesuai filter; menjalankan seeder kedua kali tidak menggandakan data; butir checklist Bagian 7 SKILL.md yang relevan (C4, C12, C14) dilaporkan dengan bukti.
+Commit: "chore: operational demo data seeder for reports verification"
+```
+
 ## Prompt 8 — Kelengkapan area member
 
 > **Model:** utama **Claude Sonnet 5.5 (High)** · cadangan Gemini 4 Argon (High).
