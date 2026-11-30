@@ -41,6 +41,14 @@ class Member extends Authenticatable
     }
 
     /**
+     * @return HasMany<Transaction, $this>
+     */
+    public function transactions(): HasMany
+    {
+        return $this->hasMany(Transaction::class);
+    }
+
+    /**
      * @return HasMany<PointHistory, $this>
      */
     public function pointHistories(): HasMany

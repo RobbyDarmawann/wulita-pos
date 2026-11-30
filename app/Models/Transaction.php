@@ -77,6 +77,15 @@ class Transaction extends Model
     }
 
     /**
+     * @param  Builder<self>  $query
+     * @return Builder<self>
+     */
+    public function scopeForMember(Builder $query, Member $member): Builder
+    {
+        return $query->where('member_id', $member->id);
+    }
+
+    /**
      * @return HasMany<PointHistory, $this>
      */
     public function pointHistories(): HasMany

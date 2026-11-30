@@ -29,6 +29,12 @@ return [
             'label' => 'Penukaran',
             'icon' => 'gift',
         ],
+        [
+            'route' => 'member.transaksi',
+            'active' => ['member.transaksi', 'member.poin'],
+            'label' => 'Riwayat',
+            'icon' => 'clock',
+        ],
     ],
 
 ];

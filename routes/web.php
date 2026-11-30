@@ -17,7 +17,9 @@ use App\Livewire\Management\Reports\RedemptionReport;
 use App\Livewire\Management\Reports\SalesReport;
 use App\Livewire\Member\Catalog as MemberCatalog;
 use App\Livewire\Member\Home as MemberHome;
+use App\Livewire\Member\Points as MemberPoints;
 use App\Livewire\Member\Redemptions as MemberRedemptions;
+use App\Livewire\Member\Transactions as MemberTransactions;
 use App\Livewire\Member\Vouchers as MemberVouchers;
 use App\Livewire\PublicCatalog;
 use Illuminate\Support\Facades\Route;
@@ -44,6 +46,8 @@ Route::prefix('member')->name('member.')->group(function () {
         Route::get('/katalog', MemberCatalog::class)->name('katalog');
         Route::get('/penukaran', MemberRedemptions::class)->name('penukaran');
         Route::get('/voucher', MemberVouchers::class)->name('voucher');
+        Route::get('/transaksi', MemberTransactions::class)->name('transaksi');
+        Route::get('/poin', MemberPoints::class)->name('poin');
         Route::post('/logout', [LoginController::class, 'destroyMember'])->name('logout');
     });
 });

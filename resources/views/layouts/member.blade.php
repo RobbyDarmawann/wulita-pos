@@ -36,7 +36,7 @@
         class="sticky bottom-0 z-(--wulita-z-sticky) border-t border-wulita-border bg-wulita-surface-warm"
     >
         <div
-            class="mx-auto grid min-h-(--wulita-bottom-nav-height) w-full max-w-md grid-cols-3 gap-2 px-4 py-2"
+            class="mx-auto grid min-h-(--wulita-bottom-nav-height) w-full max-w-md grid-cols-4 gap-1 px-2 py-2"
         >
             @foreach (config('navigation.member') as $item)
                 @php($active = request()->routeIs($item['active'] ?? $item['route']))
