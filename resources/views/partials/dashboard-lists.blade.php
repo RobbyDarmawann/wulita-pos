@@ -63,6 +63,11 @@
         @if ($topProducts === [])
             <x-ui.empty-state icon="chart-bar">
                 Belum ada penjualan pada bulan {{ $monthLabel }}. Produk terlaris akan tampil setelah transaksi masuk.
+                <x-slot:action>
+                    <x-ui.button variant="secondary" :href="route('pemilik.laporan')">
+                        Buka Laporan Penjualan
+                    </x-ui.button>
+                </x-slot:action>
             </x-ui.empty-state>
         @else
             <x-ui.table :columns="[

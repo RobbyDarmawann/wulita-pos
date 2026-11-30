@@ -8,10 +8,12 @@ use App\Models\Product;
 use DomainException;
 use Illuminate\Contracts\View\View;
 use Livewire\Attributes\Locked;
+use Livewire\Attributes\Title;
 use Livewire\Attributes\Url;
 use Livewire\Component;
 use Livewire\WithPagination;
 
+#[Title('Produk')]
 class Index extends Component
 {
     use WithPagination;
@@ -37,6 +39,14 @@ class Index extends Component
     public function updatedCategoryFilter(): void
     {
         $this->authorize('viewAny', Product::class);
+        $this->resetPage();
+    }
+
+    public function resetFilters(): void
+    {
+        $this->authorize('viewAny', Product::class);
+        $this->search = '';
+        $this->categoryFilter = '';
         $this->resetPage();
     }
 

@@ -5,6 +5,8 @@
     'categoryFilter' => '',
     'showExactStock' => false,
     'gridClass' => 'grid-cols-2 gap-3',
+    'emptyActionLabel' => null,
+    'emptyActionHref' => null,
 ])
 
 <div class="flex flex-col gap-6">
@@ -43,6 +45,13 @@
                 </x-slot:action>
             @else
                 Belum ada produk di katalog saat ini. Silakan periksa kembali nanti.
+                @if ($emptyActionLabel && $emptyActionHref)
+                    <x-slot:action>
+                        <x-ui.button variant="secondary" :href="$emptyActionHref">
+                            {{ $emptyActionLabel }}
+                        </x-ui.button>
+                    </x-slot:action>
+                @endif
             @endif
         </x-ui.empty-state>
     @else

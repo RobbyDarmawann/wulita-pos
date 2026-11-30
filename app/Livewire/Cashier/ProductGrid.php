@@ -34,6 +34,14 @@ class ProductGrid extends Component
         $this->resetPage();
     }
 
+    public function clearSearch(): void
+    {
+        $this->authorize('create', Transaction::class);
+        $this->search = '';
+        $this->resetErrorBag('search');
+        $this->resetPage();
+    }
+
     public function selectProduct(int $productId): void
     {
         $this->authorize('create', Transaction::class);

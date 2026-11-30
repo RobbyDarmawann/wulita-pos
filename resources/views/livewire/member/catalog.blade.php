@@ -11,5 +11,7 @@
         'categoryFilter' => $categoryFilter,
         'showExactStock' => true,
         'gridClass' => 'grid-cols-2 gap-3',
+        'emptyActionLabel' => 'Kembali ke Beranda',
+        'emptyActionHref' => route('member.beranda'),
     ])
 </div>

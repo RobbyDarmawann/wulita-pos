@@ -1,4 +1,4 @@
-<div>
+<div class="flex flex-col gap-6">
     <x-ui.page-header :title="$productId ? 'Ubah Produk' : 'Tambah Produk'">
         <x-slot:actions>
             <x-ui.button variant="secondary" :href="route('pemilik.produk')">Kembali ke Daftar</x-ui.button>
@@ -29,7 +29,8 @@
                     id="form-description"
                     wire:model="form.description"
                     rows="3"
-                    class="w-full rounded-lg border border-wulita-text-secondary bg-wulita-surface px-3 py-2 text-sm text-wulita-dark placeholder:text-wulita-text-secondary"
+                    class="w-full rounded-lg border border-wulita-text-secondary bg-wulita-surface px-3 py-2 text-sm
+                        text-wulita-dark placeholder:text-wulita-text-secondary"
                     placeholder="Deskripsi produk (opsional)"
                 ></textarea>
                 @error('form.description')
@@ -54,33 +55,31 @@
                 </x-ui.alert>
             @endunless
 
-            <div class="flex flex-col gap-1">
-                <label for="form-image-upload" class="text-sm font-medium text-wulita-dark">Foto Produk</label>
+            <x-ui.input
+                label="Foto Produk"
+                name="form.image"
+                id="form-image-upload"
+                type="file"
+                wire:model="form.image"
+                accept=".jpg,.jpeg,.png,.webp"
+            >
                 @if ($product?->image && ! $form->image)
-                    <div class="flex items-center gap-3">
-                        @include('partials.image-thumb', [
-                            'src' => $product->thumbnailUrl(),
-                            'alt' => $product->name,
-                            'size' => 'md',
-                        ])
-                        <span class="text-xs text-wulita-text-secondary">Foto saat ini</span>
-                    </div>
+                    <x-slot:before>
+                        <div class="flex items-center gap-3 pb-1">
+                            @include('partials.image-thumb', [
+                                'src' => $product->thumbnailUrl(),
+                                'alt' => $product->name,
+                                'size' => 'md',
+                            ])
+                            <span class="text-xs text-wulita-text-secondary">Foto saat ini</span>
+                        </div>
+                    </x-slot:before>
                 @endif
-                <input
-                    id="form-image-upload"
-                    type="file"
-                    wire:model="form.image"
-                    accept=".jpg,.jpeg,.png,.webp"
-                    class="text-sm text-wulita-dark file:mr-3 file:rounded-lg file:border-0 file:bg-wulita-primary-soft file:px-3 file:py-2 file:text-sm file:font-medium file:text-wulita-primary-active"
-                >
-                @error('form.image')
-                    <p class="text-sm text-wulita-danger">{{ $message }}</p>
-                @enderror
-            </div>
+            </x-ui.input>
 
-            {{-- Bagian Penukaran Poin --}}
             <div class="border-t border-wulita-border pt-4">
                 <h2 class="mb-3 text-base font-semibold text-wulita-dark">Penukaran Poin</h2>
+                {{-- Satu-satunya kontrol kotak centang biner di seluruh aplikasi (4D, belum berulang 3x). --}}
                 <div class="flex items-center gap-3">
                     <input
                         id="form-redeemable"

@@ -22,32 +22,13 @@ class SaveProduct
     }
 
     /**
-     * @param array<string, mixed> $data
+     * @param  array<string, mixed>  $data
      */
     public function execute(array $data, ?UploadedFile $image = null, ?Product $product = null): Product
     {
-        return DB::transaction(function () use ($data, $image, $product) {
+        return DB::transaction(function () use ($data, $image, $product): Product {
             $product ??= new Product();
-
-            $product->category_id = $data['category_id'];
-            $product->name = $data['name'];
-            $product->slug = $this->makeSlug->execute(
-                $data['name'],
-                Product::class,
-                $product->id,
-            );
-            $product->description = $data['description'] ?? null;
-            $product->price = (int) $data['price'];
-            $product->discount_price = isset($data['discount_price']) && $data['discount_price'] !== ''
-                ? (int) $data['discount_price']
-                : null;
-
-            // Kolom penukaran poin.
-            $product->is_redeemable = (bool) ($data['is_redeemable'] ?? false);
-            $product->point_price = $product->is_redeemable
-                ? (int) ($data['point_price'] ?? 0)
-                : null;
-            $product->min_level = $data['min_level'] ?? 'bronze';
+            $this->fillAttributes($product, $data);
 
             if ($image) {
                 if ($product->image) {
@@ -65,5 +46,24 @@ class SaveProduct
 
             return $product;
         });
+    }
+
+    /**
+     * @param  array<string, mixed>  $data
+     */
+    private function fillAttributes(Product $product, array $data): void
+    {
+        $product->category_id = $data['category_id'];
+        $product->name = $data['name'];
+        $product->slug = $this->makeSlug->execute($data['name'], Product::class, $product->id);
+        $product->description = $data['description'] ?? null;
+        $product->price = (int) $data['price'];
+        $product->discount_price = isset($data['discount_price']) && $data['discount_price'] !== ''
+            ? (int) $data['discount_price']
+            : null;
+
+        $product->is_redeemable = (bool) ($data['is_redeemable'] ?? false);
+        $product->point_price = $product->is_redeemable ? (int) ($data['point_price'] ?? 0) : null;
+        $product->min_level = $data['min_level'] ?? 'bronze';
     }
 }

@@ -99,6 +99,17 @@
         @if ($shifts->isEmpty())
             <x-ui.empty-state>
                 Belum ada riwayat shift untuk akun Anda. Tekan tombol "Buka Shift" saat mulai bertugas.
+                <x-slot:action>
+                    @if ($activeShift === null)
+                        <x-ui.button variant="secondary" wire:click="openShift" target="openShift">
+                            Buka Shift Pertama
+                        </x-ui.button>
+                    @else
+                        <x-ui.button variant="secondary" :href="route('kasir.transaksi')">
+                            Ke Layar Transaksi
+                        </x-ui.button>
+                    @endif
+                </x-slot:action>
             </x-ui.empty-state>
         @else
             <x-ui.table :columns="['Tanggal', 'Jam Buka', 'Jam Tutup', 'Status']">

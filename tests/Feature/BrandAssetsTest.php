@@ -60,7 +60,8 @@ class BrandAssetsTest extends TestCase
             $this->actingAs($user)->get("/{$role}")->assertOk()->assertSee($layer, false);
         }
 
-        $this->assertStringContainsString($layer, Blade::render('<x-layouts::member title="Uji">isi</x-layouts::member>'));
+        $rendered = Blade::render('<x-layouts::member title="Uji">isi</x-layouts::member>');
+        $this->assertStringContainsString($layer, $rendered);
     }
 
     public function test_login_panel_keeps_bead_pattern_separate_from_page_pos_pattern(): void

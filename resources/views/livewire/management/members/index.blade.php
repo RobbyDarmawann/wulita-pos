@@ -59,6 +59,13 @@
                 </x-slot:action>
             @else
                 Belum ada member terdaftar. Daftarkan member pertama saat pelanggan berkunjung ke toko.
+                @if (! $showRegisterForm)
+                    <x-slot:action>
+                        <x-ui.button variant="secondary" wire:click="openRegisterForm" target="openRegisterForm">
+                            Daftarkan Member Pertama
+                        </x-ui.button>
+                    </x-slot:action>
+                @endif
             @endif
         </x-ui.empty-state>
     @else

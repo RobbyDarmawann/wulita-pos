@@ -1,4 +1,4 @@
-<div>
+<div class="flex flex-col gap-6">
     <x-ui.page-header title="Kategori" description="Kelola kategori produk.">
         <x-slot:actions>
             @if (! $this->editing)
@@ -23,19 +23,14 @@
                     wire:model="form.name"
                     :value="$form->name"
                 />
-                <div class="flex flex-col gap-1">
-                    <label for="form-image" class="text-sm font-medium text-wulita-dark">Foto Kategori</label>
-                    <input
-                        id="form-image"
-                        type="file"
-                        wire:model="form.image"
-                        accept=".jpg,.jpeg,.png,.webp"
-                        class="text-sm text-wulita-dark file:mr-3 file:rounded-lg file:border-0 file:bg-wulita-primary-soft file:px-3 file:py-2 file:text-sm file:font-medium file:text-wulita-primary-active"
-                    >
-                    @error('form.image')
-                        <p class="text-sm text-wulita-danger">{{ $message }}</p>
-                    @enderror
-                </div>
+                <x-ui.input
+                    label="Foto Kategori"
+                    name="form.image"
+                    id="form-image"
+                    type="file"
+                    wire:model="form.image"
+                    accept=".jpg,.jpeg,.png,.webp"
+                />
                 <div class="flex gap-3">
                     <x-ui.button type="submit" target="save">Simpan</x-ui.button>
                     <x-ui.button variant="ghost" wire:click="cancelEdit" target="cancelEdit">Batal</x-ui.button>
@@ -47,6 +42,11 @@
     @if ($categories->isEmpty() && ! $editing)
         <x-ui.empty-state>
             Belum ada kategori. Tambahkan kategori pertama untuk mulai mengatur produk.
+            <x-slot:action>
+                <x-ui.button variant="secondary" wire:click="$set('editing', true)" target="$set">
+                    Tambah Kategori Pertama
+                </x-ui.button>
+            </x-slot:action>
         </x-ui.empty-state>
     @elseif ($categories->isNotEmpty())
         <x-ui.table :columns="['Foto', 'Nama', ['label' => 'Jumlah Produk', 'align' => 'right'], 'Aksi']">
@@ -83,7 +83,7 @@
     <x-ui.confirm-modal
         name="delete-category"
         title="Hapus Kategori"
-        confirm-label="Hapus"
+        confirm-label="Hapus Kategori"
         confirm-action="delete"
         wire:ignore.self
     >

@@ -8,9 +8,11 @@ use App\Models\Category;
 use App\Models\Product;
 use Illuminate\Contracts\View\View;
 use Livewire\Attributes\Locked;
+use Livewire\Attributes\Title;
 use Livewire\Component;
 use Livewire\WithFileUploads;
 
+#[Title('Kelola Produk')]
 class Editor extends Component
 {
     use WithFileUploads;
@@ -58,14 +60,10 @@ class Editor extends Component
         session()->flash('success', 'Produk berhasil disimpan.');
     }
 
-    public function removeImage(): void
-    {
-        $this->form->image = null;
-    }
-
     public function render(): View
     {
-        $product = $this->productId ? Product::find($this->productId) : null;
+        $product = $this->productId ? Product::findOrFail($this->productId) : null;
+        $this->authorize($product ? 'update' : 'create', $product ?? Product::class);
 
         return view('livewire.management.products.editor', [
             'categories' => Category::query()->orderBy('name')->pluck('name', 'id'),

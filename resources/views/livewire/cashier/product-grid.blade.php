@@ -26,8 +26,18 @@
             <x-ui.empty-state icon="cube">
                 @if (trim($search) !== '')
                     Tidak ada produk berawalan "{{ $search }}". Periksa ejaan atau kosongkan pencarian.
+                    <x-slot:action>
+                        <x-ui.button variant="secondary" wire:click="clearSearch" target="clearSearch">
+                            Tampilkan Semua Produk
+                        </x-ui.button>
+                    </x-slot:action>
                 @else
                     Belum ada produk di master data. Minta pemilik toko menambahkan produk terlebih dahulu.
+                    <x-slot:action>
+                        <x-ui.button variant="secondary" :href="route('kasir.shift')">
+                            Kembali ke Shift
+                        </x-ui.button>
+                    </x-slot:action>
                 @endif
             </x-ui.empty-state>
         @else

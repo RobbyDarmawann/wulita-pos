@@ -9,10 +9,12 @@ use App\Models\Category;
 use DomainException;
 use Illuminate\Contracts\View\View;
 use Livewire\Attributes\Locked;
+use Livewire\Attributes\Title;
 use Livewire\Component;
 use Livewire\WithFileUploads;
 use Livewire\WithPagination;
 
+#[Title('Kategori')]
 class Index extends Component
 {
     use WithFileUploads;

@@ -25,7 +25,9 @@ class Variants extends Component
 
     public function mount(int $productId): void
     {
-        $this->productId = $productId;
+        $product = Product::findOrFail($productId);
+        $this->authorize('update', $product);
+        $this->productId = $product->id;
     }
 
     public function save(SaveVariant $action): void
@@ -59,12 +61,14 @@ class Variants extends Component
 
     public function cancelEdit(): void
     {
+        $this->authorize('update', Product::findOrFail($this->productId));
         $this->form->resetForm();
         $this->editing = false;
     }
 
     public function confirmDelete(int $id): void
     {
+        $this->authorize('update', Product::findOrFail($this->productId));
         $this->deleteId = $id;
         $this->dispatch('open-confirm-modal', name: 'delete-variant');
     }
@@ -81,6 +85,8 @@ class Variants extends Component
 
     public function render(): View
     {
+        $this->authorize('update', Product::findOrFail($this->productId));
+
         return view('livewire.management.products.variants', [
             'variants' => ProductVariant::where('product_id', $this->productId)
                 ->orderBy('name')

@@ -1,4 +1,4 @@
-<div>
+<div class="flex flex-col gap-6">
     <x-ui.page-header title="Produk" description="Kelola daftar produk toko.">
         <x-slot:actions>
             <x-ui.button :href="route('pemilik.produk.tambah')">Tambah Produk</x-ui.button>
@@ -9,33 +9,48 @@
         <x-ui.alert variant="danger">{{ $errorMessage }}</x-ui.alert>
     @endif
 
-    {{-- Filter & Pencarian --}}
-    <div class="flex flex-col gap-3 md:flex-row">
-        <div class="flex-1">
-            <input
-                type="search"
-                wire:model.live.debounce.300ms="search"
-                placeholder="Cari nama produk…"
-                class="h-11 w-full rounded-lg border border-wulita-text-secondary bg-wulita-surface px-3 text-sm text-wulita-dark placeholder:text-wulita-text-secondary"
-            >
-        </div>
-        <select
+    <div class="grid grid-cols-1 gap-3 md:grid-cols-2">
+        <x-ui.input
+            label="Cari Produk"
+            name="search"
+            id="owner-product-search"
+            type="search"
+            wire:model.live.debounce.300ms="search"
+            maxlength="100"
+            placeholder="Cari nama produk…"
+        />
+        <x-ui.select
+            label="Kategori"
+            name="categoryFilter"
+            id="owner-product-category"
+            placeholder="Semua Kategori"
+            :options="$categories"
             wire:model.live="categoryFilter"
-            class="h-11 rounded-lg border border-wulita-text-secondary bg-wulita-surface px-3 text-sm text-wulita-dark"
-        >
-            <option value="">Semua Kategori</option>
-            @foreach ($categories as $id => $name)
-                <option value="{{ $id }}">{{ $name }}</option>
-            @endforeach
-        </select>
+        />
     </div>
+
+    <p
+        wire:loading.delay
+        wire:target="search,categoryFilter,resetFilters,previousPage,nextPage"
+        class="text-sm text-wulita-text-secondary"
+    >Memuat data…</p>
 
     @if ($products->isEmpty())
         <x-ui.empty-state>
-            @if ($search || $categoryFilter)
-                Tidak ada produk yang cocok dengan pencarian atau filter.
+            @if ($search !== '' || $categoryFilter !== '')
+                Tidak ada produk yang cocok dengan pencarian atau kategori yang dipilih.
+                <x-slot:action>
+                    <x-ui.button variant="secondary" wire:click="resetFilters" target="resetFilters">
+                        Tampilkan Semua Produk
+                    </x-ui.button>
+                </x-slot:action>
             @else
                 Belum ada produk. Tambahkan produk pertama untuk mulai berjualan.
+                <x-slot:action>
+                    <x-ui.button variant="secondary" :href="route('pemilik.produk.tambah')">
+                        Tambah Produk Pertama
+                    </x-ui.button>
+                </x-slot:action>
             @endif
         </x-ui.empty-state>
     @else
@@ -65,7 +80,9 @@
                         <div class="flex min-w-0 flex-col">
                             <span class="truncate font-medium text-wulita-dark">{{ $product->name }}</span>
                             @if ($product->is_redeemable)
-                                <x-ui.badge variant="bronze" class="mt-1 w-fit">Bisa ditukar poin</x-ui.badge>
+                                <span class="text-xs font-medium text-wulita-primary-hover">
+                                    Bisa ditukar poin ({{ $product->point_price }} poin)
+                                </span>
                             @endif
                         </div>
                     </td>
@@ -105,7 +122,7 @@
     <x-ui.confirm-modal
         name="delete-product"
         title="Hapus Produk"
-        confirm-label="Hapus"
+        confirm-label="Hapus Produk"
         confirm-action="delete"
         wire:ignore.self
     >

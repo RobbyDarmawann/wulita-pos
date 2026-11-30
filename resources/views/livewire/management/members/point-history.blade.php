@@ -41,6 +41,11 @@
     @if ($histories->isEmpty())
         <x-ui.empty-state>
             Belum ada riwayat perubahan poin untuk member "{{ $member->name }}".
+            <x-slot:action>
+                <x-ui.button variant="secondary" :href="route('pemilik.member')">
+                    Kembali ke Daftar Member
+                </x-ui.button>
+            </x-slot:action>
         </x-ui.empty-state>
     @else
         <x-ui.table :columns="[
