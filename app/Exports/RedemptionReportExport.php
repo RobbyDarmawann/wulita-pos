@@ -6,14 +6,17 @@ namespace App\Exports;
 
 use App\Actions\Report\BuildRedemptionReport;
 use App\Actions\Report\ResolveReportDateRange;
+use App\Exports\Concerns\StylesReportTable;
 use App\Models\Redemption;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Collection;
 use Maatwebsite\Excel\Concerns\FromCollection;
+use Maatwebsite\Excel\Concerns\ShouldAutoSize;
 use Maatwebsite\Excel\Concerns\WithColumnFormatting;
 use Maatwebsite\Excel\Concerns\WithCustomValueBinder;
 use Maatwebsite\Excel\Concerns\WithHeadings;
 use Maatwebsite\Excel\Concerns\WithMapping;
+use Maatwebsite\Excel\Concerns\WithStyles;
 use Maatwebsite\Excel\Concerns\WithTitle;
 use PhpOffice\PhpSpreadsheet\Cell\Cell;
 use PhpOffice\PhpSpreadsheet\Cell\DataType;
@@ -22,12 +25,15 @@ use PhpOffice\PhpSpreadsheet\Cell\DefaultValueBinder;
 // Kelas ekspor terpisah untuk Laporan Penukaran Poin sesuai Bagian 2 SKILL.md dan K17.
 class RedemptionReportExport extends DefaultValueBinder implements
     FromCollection,
+    ShouldAutoSize,
     WithColumnFormatting,
     WithCustomValueBinder,
     WithHeadings,
     WithMapping,
+    WithStyles,
     WithTitle
 {
+    use StylesReportTable;
     public function __construct(
         private readonly CarbonImmutable $start,
         private readonly CarbonImmutable $end,

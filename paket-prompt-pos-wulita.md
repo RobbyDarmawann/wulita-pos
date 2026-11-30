@@ -255,6 +255,29 @@ Selesai bila: satu perintah `php artisan db:seed --class=DemoOperationalSeeder` 
 Commit: "chore: operational demo data seeder for reports verification"
 ```
 
+## Prompt 7C (Sisipan) — Styling tabel ekspor Excel
+
+> **Model:** utama **Claude Sonnet 5.5 (High)** · cadangan Gemini 4 Argon (High).
+> Sisipan atas permintaan developer 30 Nov 2026 — dijalankan sesudah Prompt 7B ter-commit, sebelum Prompt 8. Latar: ekspor Excel Prompt 7 datanya sudah benar dan terproteksi K17, tetapi tampilannya polos — belum ada garis tabel dan baris judul belum berwarna.
+
+```
+Kamu bekerja pada proyek Laravel "Wulita POS". Baca SKILL.md (terutama S4, K17, Bagian 2 untuk maatwebsite/excel, dan Bagian 6) sebelum menulis kode, lalu tulis rencana file sesuai P2.
+
+Tugas sesi ini — STYLING EKSPOR EXCEL (hanya menyentuh `app/Exports/SalesReportExport.php`, `app/Exports/RedemptionReportExport.php`, satu tempat styling bersama yang baru bila diperlukan, dan test ekspor yang ada):
+1. Terapkan styling tabel yang IDENTIK pada kedua kelas ekspor:
+   a. Baris judul (baris 1): isian warna solid `#B45309` (token `--wulita-primary`), huruf tebal berwarna putih `#FFFFFF`, perataan tengah horizontal dan tengah vertikal.
+   b. Seluruh rentang tabel (baris judul + semua baris data): garis tepi tipis (`thin`) pada keempat sisi setiap sel, mengikuti garis tabel standar laporan.
+   c. Baris data: latar putih polos (tanpa isian warna selang-seling), huruf warna bawaan gelap.
+   d. Lebar kolom menyesuaikan isi (auto-size) agar tabel terbaca rapi.
+2. Definisikan styling di SATU tempat bersama yang dipakai kedua ekspor (mis. trait/concern bersama) — jangan menyalin blok styling yang sama ke dua kelas.
+3. JANGAN mengubah isi, urutan kolom, filter, atau perlindungan yang sudah ada: kolom angka tetap `TYPE_NUMERIC` berformat `#,##0` (S4) dan penetral formula injection `WithCustomValueBinder` (K17) tetap bekerja persis seperti Prompt 7. Seluruh test Prompt 7 harus tetap lulus tanpa dilemahkan.
+4. Perluas test ekspor yang ada agar membuktikan styling dari berkas `.xlsx` unduhan asli via `IOFactory::load`: sel judul memiliki isian `#B45309` dan huruf putih tebal; sel data contoh memiliki garis tepi tipis; sel total tetap bertipe numerik; string berawalan `=` tetap bertipe string (K17 tidak regresi).
+
+Batasan: jangan mengubah halaman laporan, dashboard, atau fitur lain; jangan memasang paket baru. Laporan akhir WAJIB disampaikan utuh di akhir sesi mengikuti format P5 SKILL.md (7 butir FINAL REPORT + butir checklist Bagian 7 yang dirujuk gerbang prompt ini, satu per satu dengan bukti perintah dan hasil sebenarnya) — laporan ini diteruskan developer ke peninjau eksternal untuk diverifikasi, jadi tulis apa adanya, termasuk kegagalan dan hal yang belum diuji.
+Selesai bila: kedua ekspor menghasilkan tabel bergaris dengan baris judul amber #B45309 berhuruf putih tebal dan isi berlatar putih; test styling + seluruh test lama lulus; developer dapat mengekspor ulang laporan November dan melihat tabelnya berformat; butir checklist Bagian 7 SKILL.md yang relevan (C6, C11, C12, C14) dilaporkan dengan bukti.
+Commit: "feat: styled Excel report exports"
+```
+
 ## Prompt 8 — Kelengkapan area member
 
 > **Model:** utama **Claude Sonnet 5.5 (High)** · cadangan Gemini 4 Argon (High).

@@ -6,15 +6,18 @@ namespace App\Exports;
 
 use App\Actions\Report\BuildSalesReport;
 use App\Actions\Report\ResolveReportDateRange;
+use App\Exports\Concerns\StylesReportTable;
 use App\Models\Transaction;
 use App\Models\TransactionItem;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Collection;
 use Maatwebsite\Excel\Concerns\FromCollection;
+use Maatwebsite\Excel\Concerns\ShouldAutoSize;
 use Maatwebsite\Excel\Concerns\WithColumnFormatting;
 use Maatwebsite\Excel\Concerns\WithCustomValueBinder;
 use Maatwebsite\Excel\Concerns\WithHeadings;
 use Maatwebsite\Excel\Concerns\WithMapping;
+use Maatwebsite\Excel\Concerns\WithStyles;
 use Maatwebsite\Excel\Concerns\WithTitle;
 use PhpOffice\PhpSpreadsheet\Cell\Cell;
 use PhpOffice\PhpSpreadsheet\Cell\DataType;
@@ -23,12 +26,15 @@ use PhpOffice\PhpSpreadsheet\Cell\DefaultValueBinder;
 // Satu kelas ekspor khusus Laporan Penjualan sesuai Bagian 2 SKILL.md, S4, dan K17.
 class SalesReportExport extends DefaultValueBinder implements
     FromCollection,
+    ShouldAutoSize,
     WithColumnFormatting,
     WithCustomValueBinder,
     WithHeadings,
     WithMapping,
+    WithStyles,
     WithTitle
 {
+    use StylesReportTable;
     public function __construct(
         private readonly CarbonImmutable $start,
         private readonly CarbonImmutable $end,

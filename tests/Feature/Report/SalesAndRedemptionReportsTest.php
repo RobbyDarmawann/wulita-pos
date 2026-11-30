@@ -22,6 +22,9 @@ use Illuminate\Support\Facades\DB;
 use Livewire\Livewire;
 use PhpOffice\PhpSpreadsheet\Cell\DataType;
 use PhpOffice\PhpSpreadsheet\IOFactory;
+use PhpOffice\PhpSpreadsheet\Style\Alignment;
+use PhpOffice\PhpSpreadsheet\Style\Border;
+use PhpOffice\PhpSpreadsheet\Style\Fill;
 use PhpOffice\PhpSpreadsheet\Worksheet\Worksheet;
 use Tests\TestCase;
 
@@ -237,6 +240,7 @@ class SalesAndRedemptionReportsTest extends TestCase
         $this->assertSame(DataType::TYPE_NUMERIC, $salesSheet->getCell('H2')->getDataType());
         $this->assertSame(150_500, $salesSheet->getCell('H2')->getValue());
         $this->assertSame('#,##0', $salesSheet->getStyle('H2')->getNumberFormat()->getFormatCode());
+        $this->assertReportTableStyles($salesSheet, 'H');
 
         $redemptionComponent = Livewire::actingAs($owner)
             ->test(RedemptionReport::class)
@@ -256,8 +260,27 @@ class SalesAndRedemptionReportsTest extends TestCase
         $this->assertSame('=1+1 — @SUM(A1:A2)', $redemptionSheet->getCell('D2')->getValue());
         $this->assertSame(DataType::TYPE_NUMERIC, $redemptionSheet->getCell('E2')->getDataType());
         $this->assertSame(45, $redemptionSheet->getCell('E2')->getValue());
+        $this->assertSame('#,##0', $redemptionSheet->getStyle('E2')->getNumberFormat()->getFormatCode());
         $this->assertSame(DataType::TYPE_STRING, $redemptionSheet->getCell('F2')->getDataType());
         $this->assertSame('-1+1', $redemptionSheet->getCell('F2')->getValue());
+        $this->assertReportTableStyles($redemptionSheet, 'F');
+    }
+
+    public function test_empty_date_range_excel_export_still_renders_styled_header_row(): void
+    {
+        $owner = User::factory()->pemilik()->create();
+
+        $emptyExport = Livewire::actingAs($owner)
+            ->test(SalesReport::class)
+            ->set('startDate', '2025-01-01')
+            ->set('endDate', '2025-01-02')
+            ->call('applyFilter')
+            ->call('exportExcel');
+
+        $sheet = $this->loadDownloadedSheet($emptyExport->effects['download']['content']);
+        $this->assertSame(1, $sheet->getHighestRow());
+        $this->assertHeaderCellStyled($sheet, 'A1');
+        $this->assertHeaderCellStyled($sheet, 'H1');
     }
 
     public function test_non_owners_are_forbidden_from_reports_and_excel_exports(): void
@@ -279,6 +302,45 @@ class SalesAndRedemptionReportsTest extends TestCase
         $member = Member::factory()->create();
         $this->actingAs($member, 'member')->get('/pemilik/laporan')->assertForbidden();
         $this->actingAs($member, 'member')->get('/pemilik/laporan-penukaran')->assertForbidden();
+    }
+
+    private function assertReportTableStyles(Worksheet $sheet, string $lastCol): void
+    {
+        $this->assertHeaderCellStyled($sheet, 'A1');
+        $this->assertHeaderCellStyled($sheet, $lastCol . '1');
+
+        foreach (['A2', $lastCol . '2'] as $dataCoord) {
+            $dataStyle = $sheet->getStyle($dataCoord);
+            $this->assertSame(Fill::FILL_SOLID, $dataStyle->getFill()->getFillType());
+            $this->assertSame('FFFFFF', strtoupper($dataStyle->getFill()->getStartColor()->getRGB()));
+            $this->assertFalse($dataStyle->getFont()->getBold());
+            $this->assertSame('2D241E', strtoupper($dataStyle->getFont()->getColor()->getRGB()));
+            $this->assertAllFourBordersThin($sheet, $dataCoord);
+        }
+
+        $this->assertGreaterThan(0, $sheet->getColumnDimension('A')->getWidth());
+        $this->assertGreaterThan(0, $sheet->getColumnDimension($lastCol)->getWidth());
+    }
+
+    private function assertHeaderCellStyled(Worksheet $sheet, string $coordinate): void
+    {
+        $style = $sheet->getStyle($coordinate);
+        $this->assertSame(Fill::FILL_SOLID, $style->getFill()->getFillType());
+        $this->assertSame('B45309', strtoupper($style->getFill()->getStartColor()->getRGB()));
+        $this->assertTrue($style->getFont()->getBold());
+        $this->assertSame('FFFFFF', strtoupper($style->getFont()->getColor()->getRGB()));
+        $this->assertSame(Alignment::HORIZONTAL_CENTER, $style->getAlignment()->getHorizontal());
+        $this->assertSame(Alignment::VERTICAL_CENTER, $style->getAlignment()->getVertical());
+        $this->assertAllFourBordersThin($sheet, $coordinate);
+    }
+
+    private function assertAllFourBordersThin(Worksheet $sheet, string $coordinate): void
+    {
+        $borders = $sheet->getStyle($coordinate)->getBorders();
+        $this->assertSame(Border::BORDER_THIN, $borders->getTop()->getBorderStyle());
+        $this->assertSame(Border::BORDER_THIN, $borders->getBottom()->getBorderStyle());
+        $this->assertSame(Border::BORDER_THIN, $borders->getLeft()->getBorderStyle());
+        $this->assertSame(Border::BORDER_THIN, $borders->getRight()->getBorderStyle());
     }
 
     private function loadDownloadedSheet(string $base64Content): Worksheet
