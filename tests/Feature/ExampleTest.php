@@ -2,15 +2,19 @@
 
 namespace Tests\Feature;
 
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class ExampleTest extends TestCase
 {
-    /**
-     * Halaman awal kini mengalihkan tamu ke login (Prompt 0 butir 8), bukan halaman welcome.
-     */
-    public function test_root_redirects_guest_to_login(): void
+    use RefreshDatabase;
+
+    public function test_root_displays_public_catalog_for_guest(): void
     {
-        $this->get('/')->assertRedirect('/login');
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('Katalog Produk')
+            ->assertSee('Masuk')
+            ->assertSee('Daftar');
     }
 }

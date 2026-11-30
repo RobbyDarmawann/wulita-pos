@@ -64,7 +64,7 @@
                 <x-ui.button
                     variant="ghost"
                     size="lg"
-                    :href="route('member.login')"
+                    :href="route('login')"
                     class="w-full underline underline-offset-4"
                 >
                     Sudah punya akun? Masuk

@@ -46,8 +46,8 @@ class MemberRegistrationTest extends TestCase
 
         auth('web')->logout();
 
-        $this->post('/member/login', [
-            'phone' => '081234567890',
+        $this->post('/login', [
+            'identifier' => '081234567890',
             'password' => 'member123',
         ])->assertRedirect('/member');
 

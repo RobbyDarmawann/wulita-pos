@@ -4,86 +4,12 @@
         description="Lihat produk kerajinan Wulita Handmade beserta ketersediaan stok di toko."
     />
 
-    <div class="flex flex-col gap-3">
-        <x-ui.input
-            label="Cari Produk"
-            name="search"
-            type="search"
-            wire:model.live.debounce.300ms="search"
-            maxlength="100"
-            placeholder="Ketik nama produk…"
-        />
-        <x-ui.select
-            label="Kategori"
-            name="categoryFilter"
-            placeholder="Semua Kategori"
-            :options="$categories"
-            wire:model.live="categoryFilter"
-        />
-    </div>
-
-    <p
-        wire:loading.delay
-        wire:target="search,categoryFilter,resetFilters,previousPage,nextPage"
-        class="text-sm text-wulita-text-secondary"
-    >Memuat data…</p>
-
-    @if ($products->isEmpty())
-        <x-ui.empty-state>
-            @if ($search !== '' || $categoryFilter !== '')
-                Tidak ada produk yang cocok dengan pencarian atau kategori yang dipilih.
-                <x-slot:action>
-                    <x-ui.button variant="secondary" wire:click="resetFilters" target="resetFilters">
-                        Tampilkan Semua Produk
-                    </x-ui.button>
-                </x-slot:action>
-            @else
-                Belum ada produk di katalog saat ini. Silakan periksa kembali nanti.
-            @endif
-        </x-ui.empty-state>
-    @else
-        <div class="grid grid-cols-2 gap-3">
-            @foreach ($products as $product)
-                @php
-                    $totalStock = $product->totalStock();
-                    $stockBadge = $product->catalogStockStatus();
-                @endphp
-                <x-ui.card class="flex min-w-0 flex-col gap-2">
-                    @include('partials.image-thumb', [
-                        'src' => $product->thumbnailUrl(),
-                        'alt' => $product->name,
-                        'size' => 'card',
-                    ])
-
-                    <span class="truncate text-xs text-wulita-text-secondary">
-                        {{ $product->category->name }}
-                    </span>
-
-                    <h2 class="line-clamp-2 break-words text-sm font-semibold text-wulita-dark">
-                        {{ $product->name }}
-                    </h2>
-
-                    <div class="mt-auto flex flex-col pt-1">
-                        @if ($product->discount_price)
-                            <span class="text-xs text-wulita-text-secondary line-through">
-                                <x-ui.money :amount="$product->price" />
-                            </span>
-                        @endif
-                        <span class="text-sm font-semibold text-wulita-dark">
-                            <x-ui.money :amount="$product->finalPrice()" />
-                        </span>
-                    </div>
-
-                    <div class="flex flex-wrap items-center justify-between gap-1 pt-1">
-                        <x-ui.badge :value="$stockBadge" />
-                        <span class="text-xs text-wulita-text-secondary">
-                            {{ $totalStock > 0 ? 'Stok ' . $totalStock : 'Stok habis' }}
-                        </span>
-                    </div>
-                </x-ui.card>
-            @endforeach
-        </div>
-
-        <x-ui.pagination :paginator="$products" />
-    @endif
+    @include('partials.catalog-browser', [
+        'products' => $products,
+        'categories' => $categories,
+        'search' => $search,
+        'categoryFilter' => $categoryFilter,
+        'showExactStock' => true,
+        'gridClass' => 'grid-cols-2 gap-3',
+    ])
 </div>

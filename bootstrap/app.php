@@ -2,6 +2,7 @@
 
 use App\Http\Middleware\EnsureUserHasRole;
 use App\Http\Middleware\ForbidGuard;
+use App\Models\User;
 use Illuminate\Contracts\Auth\Middleware\AuthenticatesRequests;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -24,17 +25,21 @@ return Application::configure(basePath: dirname(__DIR__))
         // Jalankan ForbidGuard sesudah StartSession tetapi sebelum Authenticate agar lintas-guard menghasilkan 403.
         $middleware->prependToPriorityList(AuthenticatesRequests::class, ForbidGuard::class);
 
-        $middleware->redirectGuestsTo(
-            fn (Request $request) => $request->is('member', 'member/*')
-                ? route('member.login')
-                : route('login'),
-        );
+        $middleware->redirectGuestsTo(fn () => route('login'));
 
-        $middleware->redirectUsersTo(
-            fn () => Auth::guard('member')->check()
-                ? route('member.beranda')
-                : route('home'),
-        );
+        $middleware->redirectUsersTo(function () {
+            $staff = Auth::guard('web')->user();
+
+            if ($staff instanceof User) {
+                return route($staff->role->homeRoute());
+            }
+
+            if (Auth::guard('member')->check()) {
+                return route('member.beranda');
+            }
+
+            return route('home');
+        });
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

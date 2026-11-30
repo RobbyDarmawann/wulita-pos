@@ -290,8 +290,8 @@ class CashierRedemptionProcessTest extends TestCase
 
     public function test_denied_access_and_history_query_economy(): void
     {
-        $this->get('/member/penukaran')->assertRedirect('/member/login');
-        $this->get('/member/voucher')->assertRedirect('/member/login');
+        $this->get('/member/penukaran')->assertRedirect('/login');
+        $this->get('/member/voucher')->assertRedirect('/login');
         $this->get('/kasir/penukaran')->assertRedirect('/login');
         $this->get('/kasir/riwayat-penukaran')->assertRedirect('/login');
 

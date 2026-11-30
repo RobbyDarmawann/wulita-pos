@@ -25,11 +25,11 @@ class MemberSelfRegistrationTest extends TestCase
             ->assertSee('Kata sandi')
             ->assertSee('Konfirmasi kata sandi')
             ->assertSee('Sudah punya akun? Masuk')
-            ->assertSee(route('member.login'));
+            ->assertSee(route('login'));
 
-        $this->get('/member/login')
+        $this->get('/login')
             ->assertOk()
-            ->assertSee('Belum punya akun? Daftar')
+            ->assertSee('Belum punya akun? Daftar sebagai pelanggan')
             ->assertSee(route('member.register'));
     }
 

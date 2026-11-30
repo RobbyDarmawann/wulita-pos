@@ -105,6 +105,7 @@ class RoleAccessTest extends TestCase
 
     public function test_logged_in_user_opening_login_page_is_sent_to_own_area(): void
     {
-        $this->actingAs(User::factory()->kasir()->create())->get('/login')->assertRedirect('/');
+        $this->actingAs(User::factory()->pemilik()->create())->get('/login')->assertRedirect('/pemilik');
+        $this->actingAs(User::factory()->kasir()->create())->get('/login')->assertRedirect('/kasir');
     }
 }

@@ -12,7 +12,11 @@ class StaffLoginTest extends TestCase
 
     public function test_login_page_is_shown_in_indonesian(): void
     {
-        $this->get('/login')->assertOk()->assertSee('Masuk Staf')->assertSee('Kata sandi');
+        $this->get('/login')
+            ->assertOk()
+            ->assertSee('Username atau Nomor HP')
+            ->assertSee('Kata Sandi')
+            ->assertSee('Pemilik & kasir masuk dengan username; pelanggan masuk dengan nomor HP.');
     }
 
     public function test_owner_logs_in_to_owner_area_with_new_session_id(): void
@@ -21,7 +25,8 @@ class StaffLoginTest extends TestCase
         $this->get('/login');
         $oldSessionId = session()->getId();
 
-        $this->post('/login', ['username' => 'pemilik', 'password' => 'password'])->assertRedirect('/pemilik');
+        $this->post('/login', ['identifier' => 'pemilik', 'password' => 'password'])
+            ->assertRedirect('/pemilik');
 
         $this->assertAuthenticatedAs($owner);
         $this->assertNotSame($oldSessionId, session()->getId());
@@ -31,7 +36,8 @@ class StaffLoginTest extends TestCase
     {
         $cashier = User::factory()->kasir()->create(['username' => 'kasir1']);
 
-        $this->post('/login', ['username' => 'kasir1', 'password' => 'password'])->assertRedirect('/kasir');
+        $this->post('/login', ['identifier' => 'kasir1', 'password' => 'password'])
+            ->assertRedirect('/kasir');
 
         $this->assertAuthenticatedAs($cashier);
     }
@@ -41,17 +47,21 @@ class StaffLoginTest extends TestCase
         User::factory()->create(['username' => 'kasir1']);
 
         $this->from('/login')
-            ->post('/login', ['username' => 'kasir1', 'password' => 'salah-total'])
+            ->post('/login', ['identifier' => 'kasir1', 'password' => 'salah-total'])
             ->assertRedirect('/login')
-            ->assertSessionHasErrors(['username' => 'Username atau kata sandi salah.']);
+            ->assertSessionHasErrors([
+                'identifier' => 'Username atau Nomor HP atau kata sandi salah.',
+            ]);
 
         $this->assertGuest();
     }
 
-    public function test_unknown_username_shows_the_same_generic_message(): void
+    public function test_unknown_identifier_shows_the_same_generic_message(): void
     {
-        $this->post('/login', ['username' => 'tidak-ada', 'password' => 'password'])
-            ->assertSessionHasErrors(['username' => 'Username atau kata sandi salah.']);
+        $this->post('/login', ['identifier' => 'tidak-ada', 'password' => 'password'])
+            ->assertSessionHasErrors([
+                'identifier' => 'Username atau Nomor HP atau kata sandi salah.',
+            ]);
 
         $this->assertGuest();
     }
@@ -60,8 +70,10 @@ class StaffLoginTest extends TestCase
     {
         User::factory()->inactive()->create(['username' => 'kasir-lama']);
 
-        $this->post('/login', ['username' => 'kasir-lama', 'password' => 'password'])
-            ->assertSessionHasErrors(['username' => 'Username atau kata sandi salah.']);
+        $this->post('/login', ['identifier' => 'kasir-lama', 'password' => 'password'])
+            ->assertSessionHasErrors([
+                'identifier' => 'Username atau Nomor HP atau kata sandi salah.',
+            ]);
 
         $this->assertGuest();
     }
@@ -71,14 +83,15 @@ class StaffLoginTest extends TestCase
         User::factory()->create(['username' => 'kasir1']);
 
         for ($attempt = 1; $attempt <= 5; $attempt++) {
-            $this->post('/login', ['username' => 'kasir1', 'password' => 'salah']);
+            $this->post('/login', ['identifier' => 'kasir1', 'password' => 'salah']);
         }
 
-        $this->post('/login', ['username' => 'kasir1', 'password' => 'password'])->assertSessionHasErrors('username');
+        $this->post('/login', ['identifier' => 'kasir1', 'password' => 'password'])
+            ->assertSessionHasErrors('identifier');
 
         $this->assertStringStartsWith(
             'Terlalu banyak percobaan masuk. Coba lagi dalam',
-            session('errors')->first('username'),
+            session('errors')->first('identifier'),
         );
         $this->assertGuest();
     }
@@ -86,15 +99,17 @@ class StaffLoginTest extends TestCase
     public function test_empty_form_shows_indonesian_validation_messages(): void
     {
         $this->post('/login', [])->assertSessionHasErrors([
-            'username' => 'Username wajib diisi.',
+            'identifier' => 'Username atau nomor HP wajib diisi.',
             'password' => 'Kata sandi wajib diisi.',
         ]);
     }
 
-    public function test_too_long_username_is_rejected_in_indonesian(): void
+    public function test_too_long_identifier_is_rejected_in_indonesian(): void
     {
-        $this->post('/login', ['username' => str_repeat('a', 51), 'password' => 'password'])
-            ->assertSessionHasErrors(['username' => 'Username paling banyak 50 karakter.']);
+        $this->post('/login', ['identifier' => str_repeat('a', 51), 'password' => 'password'])
+            ->assertSessionHasErrors([
+                'identifier' => 'Username atau nomor HP paling banyak 50 karakter.',
+            ]);
     }
 
     public function test_logout_is_post_only_and_locks_protected_pages(): void

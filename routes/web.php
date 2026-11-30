@@ -1,9 +1,7 @@
 <?php
 
-use App\Http\Controllers\Auth\MemberLoginController;
+use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\MemberRegisterController;
-use App\Http\Controllers\Auth\StaffLoginController;
-use App\Http\Controllers\HomeController;
 use App\Livewire\Cashier\History as CashierHistory;
 use App\Livewire\Cashier\RedemptionHistory as CashierRedemptionHistory;
 use App\Livewire\Cashier\Redemptions as CashierRedemptions;
@@ -18,21 +16,22 @@ use App\Livewire\Member\Catalog as MemberCatalog;
 use App\Livewire\Member\Home as MemberHome;
 use App\Livewire\Member\Redemptions as MemberRedemptions;
 use App\Livewire\Member\Vouchers as MemberVouchers;
+use App\Livewire\PublicCatalog;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', HomeController::class)->name('home');
+Route::get('/', PublicCatalog::class)->middleware('guest:web,member')->name('home');
 
-Route::middleware(['forbid_guard:member', 'guest:web'])->group(function () {
-    Route::get('/login', [StaffLoginController::class, 'create'])->name('login');
-    Route::post('/login', [StaffLoginController::class, 'store'])->name('login.store');
+Route::middleware('guest:web,member')->group(function () {
+    Route::get('/login', [LoginController::class, 'create'])->name('login');
+    Route::post('/login', [LoginController::class, 'store'])->name('login.store');
 });
 
-Route::post('/logout', [StaffLoginController::class, 'destroy'])->middleware('auth:web')->name('logout');
+Route::post('/logout', [LoginController::class, 'destroyStaff'])->middleware('auth:web')->name('logout');
+
+Route::get('/member/login', fn () => redirect()->route('login'));
 
 Route::prefix('member')->name('member.')->group(function () {
     Route::middleware(['forbid_guard:web', 'guest:member'])->group(function () {
-        Route::get('/login', [MemberLoginController::class, 'create'])->name('login');
-        Route::post('/login', [MemberLoginController::class, 'store'])->name('login.store');
         Route::get('/daftar', [MemberRegisterController::class, 'create'])->name('register');
         Route::post('/daftar', [MemberRegisterController::class, 'store'])->name('register.store');
     });
@@ -42,7 +41,7 @@ Route::prefix('member')->name('member.')->group(function () {
         Route::get('/katalog', MemberCatalog::class)->name('katalog');
         Route::get('/penukaran', MemberRedemptions::class)->name('penukaran');
         Route::get('/voucher', MemberVouchers::class)->name('voucher');
-        Route::post('/logout', [MemberLoginController::class, 'destroy'])->name('logout');
+        Route::post('/logout', [LoginController::class, 'destroyMember'])->name('logout');
     });
 });
 

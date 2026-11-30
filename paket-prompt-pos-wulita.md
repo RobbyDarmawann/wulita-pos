@@ -188,6 +188,28 @@ Selesai bila: member membuat voucher dan saldonya TIDAK berubah; kasir memproses
 Commit: "feat: point redemption vouchers processed by cashier (Model B)"
 ```
 
+## Prompt 6B (Sisipan) — Halaman awal publik & login terpadu
+
+> **Model:** utama **Claude Sonnet 5.5 (High)** · cadangan Gemini 4 Argon (High).
+> Sisipan atas keputusan developer 30 Nov 2026 — dijalankan sesudah Prompt 6 ter-commit, sebelum Prompt 7.
+
+```
+Kamu bekerja pada proyek Laravel "Wulita POS". Baca RANCANGAN.md (fitur aktor Bagian 3, aturan identitas Bagian 5 butir 9, dan Catatan Revisi di akhir dokumen) dan SKILL.md (terutama K1, K2, K3, K5, K12, K15, K18, Bagian 4D–4E) sebelum menulis kode, lalu tulis rencana file sesuai P2.
+
+Keputusan developer yang melandasi sesi ini: (1) halaman awal untuk tamu adalah katalog publik yang bisa dilihat tanpa login; (2) login KETIGA peran disatukan dalam SATU halaman & SATU form di /login — pemilik & kasir masuk dengan username, pelanggan masuk dengan nomor HP, TANPA kolom username baru di tabel members dan TANPA mengubah guard yang ada ("web" untuk staf, "member" untuk pelanggan tetap terpisah di balik layar); (3) pendaftaran tetap khusus pelanggan.
+
+Tugas sesi ini — HALAMAN AWAL PUBLIK & LOGIN TERPADU:
+1. Tambahkan catatan revisi bertanggal di akhir RANCANGAN.md dengan teks persis: "Catatan Revisi — 30 Nov 2026 (keputusan developer): Login ketiga peran disatukan dalam satu halaman /login (pemilik & kasir memakai username, pelanggan memakai nomor HP); halaman /member/login dihapus dan dialihkan ke /login. Halaman awal / untuk tamu kini menampilkan katalog publik tanpa login. Pendaftaran tetap khusus pelanggan melalui /member/daftar." Jangan mengubah isi RANCANGAN.md selain penambahan catatan ini.
+2. Halaman awal publik: tamu yang membuka / melihat katalog publik (bukan diarahkan ke login) — grid produk aktif memakai sumber data & komponen yang sama dengan katalog member (ekstrak menjadi bersama bila masih terpisah, jangan menulis query katalog kedua yang berbeda): foto thumbnail, nama, harga final, filter per kategori, dan penanda ketersediaan kasar "Tersedia"/"Habis" (jangan tampilkan angka stok persis ke publik). Tanpa tombol beli/keranjang dalam bentuk apa pun. Di atasnya ada bilah navigasi publik: logo Wulita, tautan "Masuk" (ke /login) dan tombol "Daftar" (ke /member/daftar). Pengguna yang sudah login membuka / tetap diarahkan ke areanya masing-masing seperti perilaku Prompt 0.
+3. Login terpadu di /login (halaman login staf yang sudah ada diubah menjadi satu-satunya halaman login): SATU form berisi satu kolom "Username atau Nomor HP" + kolom "Kata Sandi" + tombol "Masuk", teks petunjuk kecil "Pemilik & kasir masuk dengan username; pelanggan masuk dengan nomor HP.", dan tautan "Belum punya akun? Daftar sebagai pelanggan" ke /member/daftar. Logika autentikasi tinggal di SATU Action (bukan di controller): normalisasi identifier → cari staf berdasarkan username; bila ditemukan, percobaan login HANYA ke akun staf itu (guard "web"); bila tidak ditemukan, cari member berdasarkan nomor HP dan percobaan login hanya ke member itu (guard "member"). Hormati pemeriksaan akun nonaktif yang sudah berlaku pada masing-masing akun. Sesudah berhasil: regenerasi sesi (K18) dan arahkan sesuai peran — pemilik ke /pemilik, kasir ke /kasir, member ke /member.
+4. Keamanan login terpadu (K12, K18): RateLimiter SATU pintu — maksimal 5 percobaan gagal per menit per kombinasi identifier + IP untuk kedua jalur. SEMUA kegagalan (identifier tidak dikenal, kata sandi salah, akun nonaktif) menampilkan pesan generik yang sama persis: "Username atau Nomor HP atau kata sandi salah." — tidak boleh ada perbedaan pesan yang membocorkan jenis akun atau keberadaan akun.
+5. Hapus jalur login member terpisah: GET /member/login dialihkan (redirect) ke /login, pengalihan tamu dari area member kini menuju /login, dan implementasi controller/request login member lama dihapus (tidak boleh ada dua jalur login yang hidup). Tautan "Sudah punya akun? Masuk" di /member/daftar kini menuju /login. Perbarui test lama yang terdampak (login staf, login member, akses area) ke perilaku terpadu ini tanpa melemahkan matriks DITOLAK (K15): member tetap 403 di area staf, staf tetap terlarang di area member, tamu tetap dialihkan ke login dari area terproteksi.
+
+Batasan: jangan mengubah skema database (tidak ada kolom username untuk member), jangan menggabungkan kedua guard menjadi satu, jangan mengubah alur pendaftaran mandiri Prompt 5B selain tautan masuknya. Laporan akhir WAJIB disampaikan utuh di akhir sesi mengikuti format P5 SKILL.md (7 butir FINAL REPORT + butir checklist Bagian 7 yang dirujuk gerbang prompt ini, satu per satu dengan bukti perintah dan hasil sebenarnya) — laporan ini diteruskan developer ke peninjau eksternal untuk diverifikasi, jadi tulis apa adanya, termasuk kegagalan dan hal yang belum diuji.
+Selesai bila: tamu membuka / dan melihat katalog publik tanpa login; pemilik, kasir, dan pelanggan masing-masing dapat masuk dari form yang sama di /login dan mendarat di areanya; kata sandi salah untuk akun staf maupun member menghasilkan pesan generik yang identik; batas RateLimiter terpadu terbukti; /member/login mengalihkan ke /login; matriks DITOLAK lintas peran tetap lulus dan seluruh test (lama yang diperbarui + baru) hijau; butir checklist Bagian 7 SKILL.md yang relevan (C2, C3, C7, C15) dilaporkan dengan bukti.
+Commit: "feat: public catalog landing and unified login"
+```
+
 ## Prompt 7 — Dashboard & laporan pemilik + ekspor Excel
 
 > **Model:** utama **Claude Sonnet 5.5 (High)** · cadangan Gemini 4 Argon (High).

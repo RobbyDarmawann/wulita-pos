@@ -2,8 +2,7 @@
 
 namespace App\Livewire\Member;
 
-use App\Models\Category;
-use App\Models\Product;
+use App\Actions\Catalog\QueryCatalogProducts;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Layout;
@@ -44,29 +43,13 @@ class Catalog extends Component
         $this->resetPage();
     }
 
-    public function render(): View
+    public function render(QueryCatalogProducts $catalogQuery): View
     {
         $this->authorizeForUser(Auth::guard('member')->user(), 'access-member-area');
-        $term = trim($this->search);
 
-        $products = Product::query()
-            ->select(['id', 'category_id', 'name', 'price', 'discount_price', 'image', 'stock'])
-            ->with(['category:id,name', 'variants:id,product_id,stock'])
-            ->when($term !== '', function ($query) use ($term): void {
-                $query->where('name', 'like', $term . '%');
-            })
-            ->when(
-                $this->categoryFilter !== '' && ctype_digit($this->categoryFilter),
-                function ($query): void {
-                    $query->where('category_id', (int) $this->categoryFilter);
-                },
-            )
-            ->orderBy('name')
-            ->paginate(12);
-
-        return view('livewire.member.catalog', [
-            'products' => $products,
-            'categories' => Category::query()->orderBy('name')->pluck('name', 'id'),
-        ]);
+        return view(
+            'livewire.member.catalog',
+            $catalogQuery->execute($this->search, $this->categoryFilter),
+        );
     }
 }

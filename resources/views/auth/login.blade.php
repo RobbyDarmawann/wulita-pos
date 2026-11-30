@@ -10,7 +10,10 @@
             x-on:submit="sending = true"
         >
             @csrf
-            <x-ui.page-header title="Masuk Staf" description="Masuk sebagai pemilik atau kasir toko." />
+            <x-ui.page-header
+                title="Masuk"
+                description="Masuk untuk mengelola toko atau memantau keanggotaan Wulita Handmade."
+            />
             <img
                 src="{{ asset('images/elemen/pemisah-manik.svg') }}"
                 width="640"
@@ -20,22 +23,35 @@
                 class="mx-auto w-full max-w-xs"
             >
             <x-ui.input
-                label="Username"
-                name="username"
-                :value="old('username')"
+                label="Username atau Nomor HP"
+                name="identifier"
+                :value="old('identifier')"
                 autocomplete="username"
                 maxlength="50"
+                help="Pemilik & kasir masuk dengan username; pelanggan masuk dengan nomor HP."
                 required
                 autofocus
             />
             <x-ui.input
-                label="Kata sandi"
+                label="Kata Sandi"
                 name="password"
                 type="password"
                 autocomplete="current-password"
                 required
             />
-            <x-ui.button type="submit" variant="primary" size="lg" class="w-full" busy="sending">Masuk</x-ui.button>
+            <x-ui.button type="submit" variant="primary" size="lg" class="w-full" busy="sending">
+                Masuk
+            </x-ui.button>
+            <div class="border-t border-wulita-border pt-3">
+                <x-ui.button
+                    variant="ghost"
+                    size="lg"
+                    :href="route('member.register')"
+                    class="w-full underline underline-offset-4"
+                >
+                    Belum punya akun? Daftar sebagai pelanggan
+                </x-ui.button>
+            </div>
         </form>
     </x-ui.card>
 </x-layouts::guest>

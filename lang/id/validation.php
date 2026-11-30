@@ -163,6 +163,7 @@ return [
     'attributes' => [
         'name' => 'nama',
         'phone' => 'nomor HP',
+        'identifier' => 'username atau nomor HP',
         'username' => 'username',
         'email' => 'email',
         'password' => 'kata sandi',

@@ -32,14 +32,13 @@ class MemberAccessTest extends TestCase
             'kasir transaksi' => ['/kasir/transaksi'],
             'kasir penukaran' => ['/kasir/penukaran'],
             'kasir riwayat' => ['/kasir/riwayat'],
-            'login staf' => ['/login'],
         ];
     }
 
-    public function test_guest_is_redirected_from_member_area_to_member_login(): void
+    public function test_guest_is_redirected_from_member_area_to_unified_login(): void
     {
-        $this->get('/member')->assertRedirect('/member/login');
-        $this->get('/member/katalog')->assertRedirect('/member/login');
+        $this->get('/member')->assertRedirect('/login');
+        $this->get('/member/katalog')->assertRedirect('/login');
     }
 
     #[DataProvider('staffProtectedUrls')]
@@ -60,14 +59,12 @@ class MemberAccessTest extends TestCase
         Livewire::test(CashierTransactions::class)->assertForbidden();
     }
 
-    public function test_owner_and_cashier_are_forbidden_from_member_login_and_member_area(): void
+    public function test_owner_and_cashier_are_forbidden_from_member_area_and_self_register(): void
     {
         foreach ([User::factory()->pemilik()->create(), User::factory()->kasir()->create()] as $staff) {
             $this->actingAs($staff, 'web');
 
-            $this->get('/member/login')->assertForbidden();
-            $this->post('/member/login', ['phone' => '081234567890', 'password' => 'member123'])
-                ->assertForbidden();
+            $this->get('/member/daftar')->assertForbidden();
             $this->get('/member')->assertForbidden();
             $this->get('/member/katalog')->assertForbidden();
 
