@@ -5,6 +5,8 @@ use App\Http\Controllers\Auth\MemberRegisterController;
 use App\Http\Controllers\Auth\StaffLoginController;
 use App\Http\Controllers\HomeController;
 use App\Livewire\Cashier\History as CashierHistory;
+use App\Livewire\Cashier\RedemptionHistory as CashierRedemptionHistory;
+use App\Livewire\Cashier\Redemptions as CashierRedemptions;
 use App\Livewire\Cashier\Shifts as CashierShifts;
 use App\Livewire\Cashier\Transactions as CashierTransactions;
 use App\Livewire\Management\Categories\Index as CategoriesIndex;
@@ -14,6 +16,8 @@ use App\Livewire\Management\Products\Editor as ProductEditor;
 use App\Livewire\Management\Products\Index as ProductsIndex;
 use App\Livewire\Member\Catalog as MemberCatalog;
 use App\Livewire\Member\Home as MemberHome;
+use App\Livewire\Member\Redemptions as MemberRedemptions;
+use App\Livewire\Member\Vouchers as MemberVouchers;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', HomeController::class)->name('home');
@@ -36,6 +40,8 @@ Route::prefix('member')->name('member.')->group(function () {
     Route::middleware(['forbid_guard:web', 'auth:member'])->group(function () {
         Route::get('/', MemberHome::class)->name('beranda');
         Route::get('/katalog', MemberCatalog::class)->name('katalog');
+        Route::get('/penukaran', MemberRedemptions::class)->name('penukaran');
+        Route::get('/voucher', MemberVouchers::class)->name('voucher');
         Route::post('/logout', [MemberLoginController::class, 'destroy'])->name('logout');
     });
 });
@@ -65,6 +71,7 @@ Route::middleware(['forbid_guard:member', 'auth:web', 'role:kasir'])
     ->group(function () {
         Route::get('/', CashierShifts::class)->name('shift');
         Route::get('/transaksi', CashierTransactions::class)->name('transaksi');
-        Route::view('/penukaran', 'cashier.placeholder', ['title' => 'Penukaran Poin'])->name('penukaran');
+        Route::get('/penukaran', CashierRedemptions::class)->name('penukaran');
+        Route::get('/riwayat-penukaran', CashierRedemptionHistory::class)->name('riwayat-penukaran');
         Route::get('/riwayat', CashierHistory::class)->name('riwayat');
     });

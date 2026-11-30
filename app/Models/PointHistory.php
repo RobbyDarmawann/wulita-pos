@@ -41,10 +41,22 @@ class PointHistory extends Model
         return $this->belongsTo(Transaction::class);
     }
 
+    /**
+     * @return BelongsTo<Redemption, $this>
+     */
+    public function redemption(): BelongsTo
+    {
+        return $this->belongsTo(Redemption::class);
+    }
+
     public function referenceCode(): string
     {
         if ($this->relationLoaded('transaction') && $this->transaction !== null) {
             return $this->transaction->code;
+        }
+
+        if ($this->relationLoaded('redemption') && $this->redemption !== null) {
+            return $this->redemption->code;
         }
 
         return '—';

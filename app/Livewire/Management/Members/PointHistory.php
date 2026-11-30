@@ -31,7 +31,7 @@ class PointHistory extends Component
 
         $histories = $member->pointHistories()
             ->select(['id', 'transaction_id', 'redemption_id', 'amount', 'description', 'created_at'])
-            ->with('transaction:id,code')
+            ->with(['transaction:id,code', 'redemption:id,code'])
             ->orderByDesc('created_at')
             ->orderByDesc('id')
             ->paginate(15);

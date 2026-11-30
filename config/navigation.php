@@ -23,6 +23,12 @@ return [
     'member' => [
         ['route' => 'member.beranda', 'label' => 'Beranda', 'icon' => 'home'],
         ['route' => 'member.katalog', 'label' => 'Katalog', 'icon' => 'cube'],
+        [
+            'route' => 'member.penukaran',
+            'active' => ['member.penukaran', 'member.voucher'],
+            'label' => 'Penukaran',
+            'icon' => 'gift',
+        ],
     ],
 
 ];

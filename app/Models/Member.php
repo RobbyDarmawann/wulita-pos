@@ -47,4 +47,12 @@ class Member extends Authenticatable
     {
         return $this->hasMany(PointHistory::class);
     }
+
+    /**
+     * @return HasMany<Redemption, $this>
+     */
+    public function redemptions(): HasMany
+    {
+        return $this->hasMany(Redemption::class);
+    }
 }

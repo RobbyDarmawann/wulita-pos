@@ -6,12 +6,13 @@ namespace App\Actions\Catalog;
 
 use App\Actions\Media\DeleteStoredImage;
 use App\Models\Product;
+use App\Models\Redemption;
 use App\Models\TransactionItem;
 use DomainException;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\DB;
 
-// Hapus produk beserta gambar dan variannya bila belum pernah terjual (K8, keputusan FK opsi 1).
+// Hapus produk beserta gambar dan variannya bila belum pernah terjual/ditukar (K8, keputusan FK opsi 1).
 class DeleteProduct
 {
     public function __construct(
@@ -21,12 +22,7 @@ class DeleteProduct
 
     public function execute(Product $product): void
     {
-        if (TransactionItem::query()->where('product_id', $product->id)->exists()) {
-            throw new DomainException(
-                "Produk \"{$product->name}\" sudah tercatat pada riwayat penjualan dan tidak dapat dihapus.",
-            );
-        }
-
+        $this->ensureDeletable($product);
         $imagePath = $product->image;
 
         try {
@@ -42,6 +38,21 @@ class DeleteProduct
 
         if ($imagePath) {
             $this->deleteImage->execute($imagePath);
+        }
+    }
+
+    private function ensureDeletable(Product $product): void
+    {
+        if (TransactionItem::query()->where('product_id', $product->id)->exists()) {
+            throw new DomainException(
+                "Produk \"{$product->name}\" sudah tercatat pada riwayat penjualan dan tidak dapat dihapus.",
+            );
+        }
+
+        if (Redemption::query()->where('product_id', $product->id)->exists()) {
+            throw new DomainException(
+                "Produk \"{$product->name}\" sudah tercatat pada riwayat penukaran poin dan tidak dapat dihapus.",
+            );
         }
     }
 }

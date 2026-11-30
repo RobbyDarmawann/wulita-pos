@@ -2,7 +2,13 @@
     <x-ui.page-header
         title="Riwayat Transaksi"
         description="Daftar penjualan yang Anda proses dari seluruh shift kerja, termasuk cetak ulang struk."
-    />
+    >
+        <x-slot:actions>
+            <x-ui.button variant="secondary" :href="route('kasir.riwayat-penukaran')">
+                Riwayat Penukaran
+            </x-ui.button>
+        </x-slot:actions>
+    </x-ui.page-header>
 
     <p wire:loading.delay wire:target="previousPage,nextPage" class="text-sm text-wulita-text-secondary">
         Memuat data…

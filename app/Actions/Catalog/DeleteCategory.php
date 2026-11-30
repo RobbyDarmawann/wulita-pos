@@ -6,12 +6,13 @@ namespace App\Actions\Catalog;
 
 use App\Actions\Media\DeleteStoredImage;
 use App\Models\Category;
+use App\Models\Redemption;
 use App\Models\TransactionItem;
 use DomainException;
 use Illuminate\Database\QueryException;
 use Illuminate\Support\Facades\DB;
 
-// Hapus kategori beserta gambarnya bila tidak memuat produk yang sudah pernah terjual (K8, FK opsi 1).
+// Hapus kategori beserta gambarnya bila tidak memuat produk berhistori transaksi/penukaran (K8, FK opsi 1).
 class DeleteCategory
 {
     public function __construct(
@@ -21,17 +22,7 @@ class DeleteCategory
 
     public function execute(Category $category): void
     {
-        $hasSoldProduct = TransactionItem::query()
-            ->whereIn('product_id', $category->products()->select('id'))
-            ->exists();
-
-        if ($hasSoldProduct) {
-            throw new DomainException(
-                "Kategori \"{$category->name}\" memuat produk yang sudah pernah terjual "
-                . 'dan tidak dapat dihapus.',
-            );
-        }
-
+        $this->ensureDeletable($category);
         $imagePath = $category->image;
 
         try {
@@ -47,6 +38,23 @@ class DeleteCategory
 
         if ($imagePath) {
             $this->deleteImage->execute($imagePath);
+        }
+    }
+
+    private function ensureDeletable(Category $category): void
+    {
+        if (TransactionItem::query()->whereIn('product_id', $category->products()->select('id'))->exists()) {
+            throw new DomainException(
+                "Kategori \"{$category->name}\" memuat produk yang sudah pernah terjual "
+                . 'dan tidak dapat dihapus.',
+            );
+        }
+
+        if (Redemption::query()->whereIn('product_id', $category->products()->select('id'))->exists()) {
+            throw new DomainException(
+                "Kategori \"{$category->name}\" memuat produk pada riwayat penukaran poin "
+                . 'dan tidak dapat dihapus.',
+            );
         }
     }
 }

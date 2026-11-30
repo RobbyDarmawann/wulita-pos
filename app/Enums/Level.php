@@ -96,4 +96,10 @@ enum Level: string
         // Level member tidak pernah turun (RANCANGAN.md §4.3).
         return $candidate->rank() > $this->rank() ? $candidate : $this;
     }
+
+    public function meets(self $minimum): bool
+    {
+        // Syarat level produk penukaran bersifat minimum; Gold memenuhi seluruh syarat (RANCANGAN.md §5.4).
+        return $this->rank() >= $minimum->rank();
+    }
 }

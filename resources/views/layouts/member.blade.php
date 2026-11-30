@@ -36,16 +36,17 @@
         class="sticky bottom-0 z-(--wulita-z-sticky) border-t border-wulita-border bg-wulita-surface-warm"
     >
         <div
-            class="mx-auto grid min-h-(--wulita-bottom-nav-height) w-full max-w-md grid-cols-2 gap-2 px-4 py-2"
+            class="mx-auto grid min-h-(--wulita-bottom-nav-height) w-full max-w-md grid-cols-3 gap-2 px-4 py-2"
         >
             @foreach (config('navigation.member') as $item)
-                @php($active = request()->routeIs($item['route']))
+                @php($active = request()->routeIs($item['active'] ?? $item['route']))
                 <a
                     href="{{ route($item['route']) }}"
                     aria-label="{{ $item['label'] }}"
                     @if ($active) aria-current="page" @endif
                     @class([
-                        'flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-lg border-b-2 px-3 text-sm',
+                        'flex min-h-11 min-w-11 flex-col items-center justify-center gap-1 rounded-lg',
+                        'border-b-2 px-2 py-1 text-sm',
                         'border-wulita-primary bg-wulita-primary-soft font-semibold' => $active,
                         'text-wulita-primary-active' => $active,
                         'border-transparent text-wulita-text-secondary' => ! $active,
