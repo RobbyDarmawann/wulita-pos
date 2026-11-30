@@ -1,7 +1,7 @@
 <section
     aria-labelledby="judul-pembayaran"
     class="sticky bottom-0 z-(--wulita-z-sticky) shrink-0 border-t border-wulita-border-strong
-        bg-wulita-surface-warm p-3 md:static"
+        bg-wulita-surface-warm px-3 py-2 md:static md:p-3"
 >
     <h2 id="judul-pembayaran" class="sr-only">Ringkasan dan Pembayaran</h2>
 

@@ -26,9 +26,9 @@
             'text-sm text-wulita-dark file:mr-3 file:rounded-lg file:border-0' => $isFile,
             'file:bg-wulita-primary-soft file:px-3 file:py-2 file:text-sm file:font-medium' => $isFile,
             'file:text-wulita-primary-active' => $isFile,
-            'h-11 w-full rounded-lg border bg-wulita-surface px-3 text-sm text-wulita-dark' => ! $isFile,
+            'h-11 w-full rounded-lg border bg-wulita-surface-field px-3 text-sm text-wulita-dark' => ! $isFile,
             'placeholder:text-wulita-text-secondary' => ! $isFile,
-            'border-wulita-text-secondary' => ! $isFile && ! $error,
+            'border-wulita-border-strong hover:border-wulita-primary' => ! $isFile && ! $error,
             'border-wulita-danger' => ! $isFile && $error,
         ]) }}
     >

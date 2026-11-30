@@ -64,7 +64,7 @@
             </p>
         @endif
 
-        <div class="mt-2">
+        <div class="mt-1">
             @include('partials.qr-scanner-box', [
                 'buttonLabel' => 'Scan QR Member',
                 'actionName' => 'attachByQrCode',

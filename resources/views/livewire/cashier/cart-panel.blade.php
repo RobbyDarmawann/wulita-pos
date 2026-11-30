@@ -1,5 +1,5 @@
 <section aria-labelledby="judul-keranjang" class="flex min-h-0 flex-1 flex-col gap-2 px-3 py-2">
-    <div class="flex items-center justify-between gap-2">
+    <div class="flex shrink-0 items-center justify-between gap-2">
         <h2 id="judul-keranjang" class="text-sm font-semibold text-wulita-dark">Keranjang Belanja</h2>
         <span class="text-xs text-wulita-text-secondary">{{ count($lines) }} item</span>
     </div>
@@ -8,39 +8,39 @@
         <x-ui.alert variant="warning">{{ $notice }}</x-ui.alert>
     @endif
 
-    <div class="min-h-0 flex-1 overflow-y-auto">
+    <div class="min-h-0 flex-1 overflow-y-auto pr-1">
         @if ($lines === [])
-            <div class="flex h-full flex-col items-center justify-center gap-2 py-6 text-center">
+            <div class="flex h-full flex-col items-center justify-center gap-2 py-4 text-center">
                 <img
                     src="{{ asset('images/elemen/struk-belanja.svg') }}"
                     width="160"
                     height="160"
                     alt=""
                     decoding="async"
-                    class="aspect-square w-16"
+                    class="aspect-square w-14"
                 >
                 <p class="text-xs text-wulita-text-secondary">
                     Keranjang masih kosong. Klik produk di sebelah kiri untuk menambahkan.
                 </p>
             </div>
         @else
-            <ul
-                class="flex flex-col divide-y divide-wulita-border rounded-lg
-                    border border-wulita-border bg-wulita-surface"
-            >
+            <ul class="flex flex-col gap-2 pb-1">
                 @foreach ($lines as $line)
-                    <li wire:key="cart-{{ $line['key'] }}" class="flex flex-col gap-2 p-2">
+                    {{-- shrink-0 wajib agar Flexbox tidak menghimpit/memotong baris stepper & harga baris. --}}
+                    <li
+                        wire:key="cart-{{ $line['key'] }}"
+                        class="flex shrink-0 flex-col gap-2 rounded-lg border border-wulita-border
+                            bg-wulita-surface px-3 py-2"
+                    >
                         <div class="flex items-start justify-between gap-2">
-                            <div class="min-w-0">
-                                <p class="break-words text-sm font-medium text-wulita-dark">
+                            <div class="min-w-0 flex-1">
+                                <p class="line-clamp-2 break-words text-sm font-semibold text-wulita-dark">
                                     {{ $line['product']->name }}
                                 </p>
-                                @if ($line['variant'])
-                                    <p class="truncate text-xs text-wulita-text-secondary">
-                                        Varian: {{ $line['variant']->name }}
-                                    </p>
-                                @endif
-                                <p class="text-xs text-wulita-text-secondary">
+                                <p class="truncate text-xs text-wulita-text-secondary">
+                                    @if ($line['variant'])
+                                        {{ $line['variant']->name }} ·
+                                    @endif
                                     <x-ui.money :amount="$line['price']" /> / pcs
                                 </p>
                             </div>
@@ -55,7 +55,7 @@
                             </x-ui.button>
                         </div>
 
-                        <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center justify-between gap-2 border-t border-wulita-border pt-2">
                             <div class="flex items-center gap-1">
                                 <x-ui.button
                                     variant="secondary"
@@ -80,7 +80,7 @@
                                 </x-ui.button>
                             </div>
 
-                            <span class="text-sm font-semibold text-wulita-dark">
+                            <span class="whitespace-nowrap text-sm font-semibold text-wulita-primary-active">
                                 <x-ui.money :amount="$line['subtotal']" />
                             </span>
                         </div>
@@ -91,10 +91,12 @@
     </div>
 
     <div
-        class="flex items-center justify-between border-t border-wulita-border pt-2
+        class="flex shrink-0 items-center justify-between border-t border-wulita-border pt-2
             text-xs text-wulita-text-secondary"
     >
         <span>Subtotal Keranjang</span>
-        <span class="font-semibold text-wulita-dark"><x-ui.money :amount="$subtotal" /></span>
+        <span class="whitespace-nowrap font-semibold text-wulita-dark">
+            <x-ui.money :amount="$subtotal" />
+        </span>
     </div>
 </section>

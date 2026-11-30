@@ -32,28 +32,32 @@
 }
 
 :root {
-    color-scheme: light; /* tanpa mode gelap: cegah browser menggelapkan kontrol form sendiri */
+    color-scheme: light; /* hanya mode terang: cegah browser mengubah kontrol form sendiri */
 
+    /* Palet pasir pesisir hangat (coastal sand); warna primer Wulita #B45309 tetap dikunci. */
     --wulita-primary: #B45309;
     --wulita-primary-hover: #92400E;
     --wulita-primary-active: #78350F;
-    --wulita-primary-soft: #FEF3C7;
-    --wulita-primary-softer: #FFFBEB;
-    --wulita-bg: #FCF9F1;
-    --wulita-surface: #FFFFFF;
-    --wulita-surface-warm: #F5EFE3;
-    --wulita-dark: #2D241E;
-    --wulita-text-secondary: #6F6154;
-    --wulita-border: #E7DDD0;
-    --wulita-border-strong: #D6C7B2;
+    --wulita-primary-soft: #FEF4E2;
+    --wulita-primary-softer: #FDF9F0;
+    --wulita-bg: #FAF6EC;
+    --wulita-surface: #FFFEFA;
+    --wulita-surface-warm: #F2EBDC;
+    --wulita-surface-field: #FCF9F2;
+    --wulita-dark: #2B231D;
+    --wulita-text-secondary: #635649;
+    --wulita-border: #E6DEC9;
+    --wulita-border-strong: #D6C8B0;
 
-    /* Status dan lencana: varian hangat yang diredam, hanya memberi nama pada warna yang sudah ditetapkan. */
-    --wulita-success: #3E7C4F;
-    --wulita-success-soft: #EAF4EC;
+    /* Aksen pendukung pesisir terdokumentasi & warna status hangat yang lolos WCAG AA. */
+    --wulita-coastal: #2F5D62;
+    --wulita-coastal-soft: #E6F0F0;
+    --wulita-success: #356E46;
+    --wulita-success-soft: #E8F3EB;
     --wulita-warning: #D97706;
-    --wulita-danger: #9E2B25;
-    --wulita-danger-soft: #F9ECEB;
-    --wulita-silver-soft: #EFEAE3;
+    --wulita-danger: #9B2C26;
+    --wulita-danger-soft: #F9ECEA;
+    --wulita-silver-soft: #EDE7DC;
 
     /* Skala z-index: satu-satunya nilai z-index yang boleh dipakai aplikasi. */
     --wulita-z-content: 0;
@@ -93,7 +97,7 @@
     --radius-xl: 0.75rem; /* 12px: kartu */
     --shadow-*: initial;
     --drop-shadow-*: initial;
-    --shadow-wulita: 0 4px 16px rgba(45, 36, 30, 0.08); /* satu-satunya bayangan: modal dan dropdown */
+    --shadow-wulita: 0 8px 24px rgba(43, 35, 29, 0.08); /* satu-satunya bayangan: modal dan dropdown */
 }
 
 /* Utilitas warna dipetakan ke token di :root; nama token tidak berubah. */
@@ -106,10 +110,13 @@
     --color-wulita-bg: var(--wulita-bg);
     --color-wulita-surface: var(--wulita-surface);
     --color-wulita-surface-warm: var(--wulita-surface-warm);
+    --color-wulita-surface-field: var(--wulita-surface-field);
     --color-wulita-dark: var(--wulita-dark);
     --color-wulita-text-secondary: var(--wulita-text-secondary);
     --color-wulita-border: var(--wulita-border);
     --color-wulita-border-strong: var(--wulita-border-strong);
+    --color-wulita-coastal: var(--wulita-coastal);
+    --color-wulita-coastal-soft: var(--wulita-coastal-soft);
     --color-wulita-success: var(--wulita-success);
     --color-wulita-success-soft: var(--wulita-success-soft);
     --color-wulita-warning: var(--wulita-warning);

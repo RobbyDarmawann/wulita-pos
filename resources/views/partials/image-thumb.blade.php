@@ -6,11 +6,15 @@
 ])
 
 @php
+    $isWideTile = in_array($size, ['card', 'cashier'], true);
     $sizes = [
         'sm' => 'h-10 w-10',
         'md' => 'h-16 w-16',
         'lg' => 'h-24 w-24',
-        'card' => 'aspect-square w-full border border-wulita-border',
+        'card' => 'aspect-4/3 w-full border border-wulita-border',
+        'cashier' => $src
+            ? 'aspect-4/3 w-full border border-wulita-border'
+            : 'h-16 w-full border border-wulita-border',
     ];
 @endphp
 
@@ -23,13 +27,17 @@
         <img
             src="{{ $src }}"
             alt="{{ $alt }}"
-            width="96"
-            height="96"
+            width="{{ $isWideTile ? 240 : 96 }}"
+            height="{{ $isWideTile ? 180 : 96 }}"
             loading="{{ $eager ? 'eager' : 'lazy' }}"
             decoding="async"
-            class="aspect-square h-full w-full object-cover"
+            @class([
+                'h-full w-full object-cover',
+                'aspect-4/3' => $isWideTile,
+                'aspect-square' => ! $isWideTile,
+            ])
         >
     @else
-        <x-ui.icons.photo class="size-5 text-wulita-text-secondary" />
+        <x-ui.icons.photo class="size-6 text-wulita-text-secondary" />
     @endif
 </span>

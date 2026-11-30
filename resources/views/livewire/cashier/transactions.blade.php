@@ -1,4 +1,4 @@
-<div class="flex flex-col gap-4 md:min-h-0 md:flex-1">
+<div class="flex flex-col gap-3 md:min-h-0 md:flex-1">
     @if ($activeShift === null)
         <x-ui.page-header
             title="Transaksi"
@@ -30,7 +30,7 @@
 
             <aside
                 aria-label="Panel keranjang dan pembayaran"
-                class="flex flex-col rounded-xl border border-wulita-border bg-wulita-surface-warm
+                class="flex flex-col overflow-hidden rounded-xl border border-wulita-border bg-wulita-surface-warm
                     md:h-full md:min-h-0 md:w-80 md:shrink-0 xl:w-96"
             >
                 <livewire:cashier.member-picker />

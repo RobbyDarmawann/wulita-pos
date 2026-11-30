@@ -41,7 +41,7 @@
                 @endif
             </x-ui.empty-state>
         @else
-            <div class="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5">
+            <div class="grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-3 2xl:grid-cols-4">
                 @foreach ($products as $product)
                     @php
                         $stock = $product->totalStock();
@@ -59,21 +59,32 @@
                         @include('partials.image-thumb', [
                             'src' => $product->thumbnailUrl(),
                             'alt' => '',
-                            'size' => 'card',
+                            'size' => 'cashier',
                             'eager' => $loop->index < 4,
                         ])
-                        <span class="line-clamp-2 break-words font-medium text-wulita-dark">{{ $product->name }}</span>
-                        <span class="font-semibold text-wulita-dark">
-                            <x-ui.money :amount="$product->finalPrice()" />
+                        <span class="line-clamp-2 break-words text-base font-semibold text-wulita-dark">
+                            {{ $product->name }}
                         </span>
-                        <span class="text-xs text-wulita-text-secondary">
-                            @if ($stock <= 0)
-                                Stok habis
-                            @elseif ($variantCount > 0)
-                                {{ $variantCount }} varian · stok {{ $stock }}
-                            @else
-                                Stok {{ $stock }}
-                            @endif
+                        <span class="mt-auto flex flex-col gap-1 border-t border-wulita-border pt-2">
+                            <span class="flex flex-wrap items-baseline gap-2">
+                                <span class="whitespace-nowrap text-base font-bold text-wulita-primary-active">
+                                    <x-ui.money :amount="$product->finalPrice()" />
+                                </span>
+                                @if ($product->discount_price !== null)
+                                    <span class="whitespace-nowrap text-xs text-wulita-text-secondary line-through">
+                                        <x-ui.money :amount="$product->price" />
+                                    </span>
+                                @endif
+                            </span>
+                            <span class="text-xs text-wulita-text-secondary">
+                                @if ($stock <= 0)
+                                    Stok habis
+                                @elseif ($variantCount > 0)
+                                    {{ $variantCount }} varian · stok {{ $stock }}
+                                @else
+                                    Stok {{ $stock }}
+                                @endif
+                            </span>
                         </span>
                     </x-ui.button>
                 @endforeach

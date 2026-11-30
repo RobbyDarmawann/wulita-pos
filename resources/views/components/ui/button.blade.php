@@ -14,8 +14,8 @@
             'hover:bg-wulita-primary-hover active:bg-wulita-primary-active',
         ],
         'secondary' => [
-            'border border-wulita-primary bg-wulita-surface text-wulita-primary-hover',
-            'hover:bg-wulita-primary-soft hover:text-wulita-primary-active',
+            'border border-wulita-border-strong bg-wulita-surface text-wulita-primary-hover',
+            'hover:border-wulita-primary hover:bg-wulita-primary-soft hover:text-wulita-primary-active',
         ],
         'ghost' => ['text-wulita-dark', 'hover:bg-wulita-primary-soft'],
         'danger' => ['bg-wulita-danger text-wulita-surface', 'hover:bg-wulita-danger/90 active:bg-wulita-danger/80'],
@@ -29,7 +29,7 @@
     $sizes = [
         'md' => 'inline-flex items-center justify-center h-11 px-4 xl:pointer-fine:h-10',
         'lg' => 'inline-flex items-center justify-center h-11 px-5',
-        'tile' => 'flex h-full w-full flex-col items-stretch justify-start p-2 text-left',
+        'tile' => 'flex h-full w-full flex-col items-stretch justify-between gap-2 rounded-xl p-3 md:p-4 text-left',
     ];
     $classes = implode(' ', [
         'min-w-11 gap-2 rounded-lg text-sm font-medium',

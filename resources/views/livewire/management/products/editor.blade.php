@@ -29,8 +29,9 @@
                     id="form-description"
                     wire:model="form.description"
                     rows="3"
-                    class="w-full rounded-lg border border-wulita-text-secondary bg-wulita-surface px-3 py-2 text-sm
-                        text-wulita-dark placeholder:text-wulita-text-secondary"
+                    class="w-full rounded-lg border border-wulita-border-strong bg-wulita-surface-field px-3 py-2
+                        text-sm text-wulita-dark placeholder:text-wulita-text-secondary
+                        hover:border-wulita-primary"
                     placeholder="Deskripsi produk (opsional)"
                 ></textarea>
                 @error('form.description')
@@ -85,7 +86,8 @@
                         id="form-redeemable"
                         type="checkbox"
                         wire:model.live="form.is_redeemable"
-                        class="h-5 w-5 rounded-lg border-wulita-text-secondary text-wulita-primary"
+                        class="h-5 w-5 rounded-lg border-wulita-border-strong bg-wulita-surface-field
+                            text-wulita-primary"
                     >
                     <label for="form-redeemable" class="text-sm text-wulita-dark">
                         Produk ini bisa ditukar dengan poin
