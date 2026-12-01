@@ -4,6 +4,7 @@
     'id' => null,
     'type' => 'text',
     'help' => null,
+    'compact' => false,
 ])
 
 @php
@@ -11,10 +12,12 @@
     $error = $errors->first($name);
     $describedBy = trim(($help ? $id . '-help ' : '') . ($error ? $id . '-error' : ''));
     $isFile = $type === 'file';
+    $labelClass = $compact ? 'text-xs font-medium text-wulita-dark' : 'text-sm font-medium text-wulita-dark';
+    $heightClass = $compact ? 'h-11 xl:pointer-fine:h-10' : 'h-11';
 @endphp
 
 <div class="flex flex-col gap-1">
-    <label for="{{ $id }}" class="text-sm font-medium text-wulita-dark">{{ $label }}</label>
+    <label for="{{ $id }}" class="{{ $labelClass }}">{{ $label }}</label>
     {{ $before ?? '' }}
     <input
         id="{{ $id }}"
@@ -26,8 +29,8 @@
             'text-sm text-wulita-dark file:mr-3 file:rounded-lg file:border-0' => $isFile,
             'file:bg-wulita-primary-soft file:px-3 file:py-2 file:text-sm file:font-medium' => $isFile,
             'file:text-wulita-primary-active' => $isFile,
-            'h-11 w-full rounded-lg border bg-wulita-surface-field px-3 text-sm text-wulita-dark' => ! $isFile,
-            'placeholder:text-wulita-text-secondary' => ! $isFile,
+            "{$heightClass} w-full rounded-lg border bg-wulita-surface-field" => ! $isFile,
+            'px-3 text-sm text-wulita-dark placeholder:text-wulita-text-secondary' => ! $isFile,
             'border-wulita-border-strong hover:border-wulita-primary' => ! $isFile && ! $error,
             'border-wulita-danger' => ! $isFile && $error,
         ]) }}

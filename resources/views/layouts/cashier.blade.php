@@ -13,7 +13,7 @@
         <div class="relative min-h-0 min-w-0 flex-1">
             <div aria-hidden="true" class="pola-pos pointer-events-none absolute inset-0 opacity-5"></div>
             <main class="relative flex h-full min-h-0 flex-col overflow-y-auto">
-                <div class="flex min-h-0 w-full flex-1 flex-col gap-4 px-4 py-3 md:px-6 md:py-4">
+                <div class="flex min-h-0 w-full flex-1 flex-col gap-2 px-3 py-2 md:px-4">
                     {{ $slot }}
                 </div>
             </main>

@@ -1,11 +1,11 @@
 <section
     aria-labelledby="judul-pembayaran"
     class="sticky bottom-0 z-(--wulita-z-sticky) shrink-0 border-t border-wulita-border-strong
-        bg-wulita-surface-warm px-3 py-2 md:static md:p-3"
+        bg-wulita-surface-warm px-3 py-2 md:static"
 >
     <h2 id="judul-pembayaran" class="sr-only">Ringkasan dan Pembayaran</h2>
 
-    <div class="flex flex-col gap-2">
+    <div class="flex flex-col gap-1 md:gap-2">
         @if ($errorMessage)
             <x-ui.alert variant="danger">{{ $errorMessage }}</x-ui.alert>
         @endif
@@ -37,24 +37,39 @@
         </div>
 
         @if ($isCash)
-            <x-ui.input
-                label="Uang Diterima (Rp)"
-                name="amountPaidInput"
-                type="number"
-                inputmode="numeric"
-                min="0"
-                step="1"
-                wire:model.live.debounce.150ms="amountPaidInput"
-                placeholder="Contoh: 100000"
-            />
-            <div class="flex items-center justify-between text-xs">
-                @if ($total > 0 && $shortfall > 0 && $amountPaidInput !== '')
-                    <span class="text-wulita-danger">Kurang</span>
-                    <span class="font-semibold text-wulita-danger"><x-ui.money :amount="$shortfall" /></span>
-                @else
-                    <span class="text-wulita-text-secondary">Kembalian</span>
-                    <span class="font-semibold text-wulita-dark"><x-ui.money :amount="$changeAmount" /></span>
-                @endif
+            <div class="grid grid-cols-2 items-start gap-2">
+                <x-ui.input
+                    compact
+                    label="Uang Diterima (Rp)"
+                    name="amountPaidInput"
+                    type="number"
+                    inputmode="numeric"
+                    min="0"
+                    step="1"
+                    wire:model.live.debounce.150ms="amountPaidInput"
+                    placeholder="Contoh: 100000"
+                />
+                <div class="flex flex-col gap-1">
+                    @if ($total > 0 && $shortfall > 0 && $amountPaidInput !== '')
+                        <span class="text-xs font-medium text-wulita-danger">Kurang</span>
+                        <span
+                            class="flex h-11 items-center justify-end rounded-lg border border-wulita-danger
+                                bg-wulita-danger-soft px-3 text-sm font-semibold text-wulita-danger
+                                whitespace-nowrap xl:pointer-fine:h-10"
+                        >
+                            <x-ui.money :amount="$shortfall" />
+                        </span>
+                    @else
+                        <span class="text-xs font-medium text-wulita-dark">Kembalian</span>
+                        <span
+                            class="flex h-11 items-center justify-end rounded-lg border border-wulita-border
+                                bg-wulita-surface px-3 text-sm font-semibold text-wulita-dark
+                                whitespace-nowrap xl:pointer-fine:h-10"
+                        >
+                            <x-ui.money :amount="$changeAmount" />
+                        </span>
+                    @endif
+                </div>
             </div>
         @else
             <p

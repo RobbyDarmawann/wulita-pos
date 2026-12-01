@@ -1,7 +1,8 @@
-<section aria-labelledby="judul-produk" class="flex min-w-0 flex-col gap-3 md:min-h-0 md:flex-1">
+<section aria-labelledby="judul-produk" class="flex min-w-0 flex-col gap-2 md:min-h-0 md:flex-1">
     <h2 id="judul-produk" class="sr-only">Daftar produk</h2>
 
     <x-ui.input
+        compact
         label="Cari produk"
         name="search"
         type="search"
@@ -21,7 +22,7 @@
         Memuat data…
     </p>
 
-    <div class="flex flex-col gap-3 md:min-h-0 md:flex-1 md:overflow-y-auto">
+    <div class="flex flex-col gap-2 pr-1 md:min-h-0 md:flex-1 md:overflow-y-auto">
         @if ($products->isEmpty())
             <x-ui.empty-state icon="cube">
                 @if (trim($search) !== '')
@@ -41,7 +42,7 @@
                 @endif
             </x-ui.empty-state>
         @else
-            <div class="grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-3 2xl:grid-cols-4">
+            <div class="grid grid-cols-2 gap-2 lg:grid-cols-3 2xl:grid-cols-4">
                 @foreach ($products as $product)
                     @php
                         $stock = $product->totalStock();
@@ -60,13 +61,16 @@
                             'src' => $product->thumbnailUrl(),
                             'alt' => '',
                             'size' => 'cashier',
-                            'eager' => $loop->index < 4,
+                            'eager' => $loop->index < 6,
                         ])
                         <span class="line-clamp-2 break-words text-base font-semibold text-wulita-dark">
                             {{ $product->name }}
                         </span>
-                        <span class="mt-auto flex flex-col gap-1 border-t border-wulita-border pt-2">
-                            <span class="flex flex-wrap items-baseline gap-2">
+                        <span
+                            class="mt-auto flex flex-wrap items-baseline justify-between gap-x-2
+                                border-t border-wulita-border pt-1"
+                        >
+                            <span class="flex flex-wrap items-baseline gap-1">
                                 <span class="whitespace-nowrap text-base font-bold text-wulita-primary-active">
                                     <x-ui.money :amount="$product->finalPrice()" />
                                 </span>
@@ -76,11 +80,11 @@
                                     </span>
                                 @endif
                             </span>
-                            <span class="text-xs text-wulita-text-secondary">
+                            <span class="whitespace-nowrap text-xs text-wulita-text-secondary">
                                 @if ($stock <= 0)
                                     Stok habis
                                 @elseif ($variantCount > 0)
-                                    {{ $variantCount }} varian · stok {{ $stock }}
+                                    {{ $variantCount }} var · {{ $stock }}
                                 @else
                                     Stok {{ $stock }}
                                 @endif

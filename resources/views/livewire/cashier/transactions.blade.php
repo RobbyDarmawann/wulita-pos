@@ -1,4 +1,4 @@
-<div class="flex flex-col gap-3 md:min-h-0 md:flex-1">
+<div class="flex flex-col gap-2 md:min-h-0 md:flex-1">
     @if ($activeShift === null)
         <x-ui.page-header
             title="Transaksi"
@@ -18,20 +18,22 @@
             @vite('resources/js/modules/qr-scanner.js')
         </div>
 
-        <div class="flex flex-wrap items-center justify-between gap-2">
-            <h1 class="text-xl font-semibold text-wulita-dark">Transaksi</h1>
-            <p class="text-xs text-wulita-text-secondary">
-                Shift aktif sejak {{ $activeShift->opened_at->format('H:i') }} WITA
-            </p>
-        </div>
+        <div class="flex flex-col gap-3 md:min-h-0 md:flex-1 md:flex-row">
+            <div class="flex min-w-0 flex-col gap-2 md:min-h-0 md:flex-1">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <h1 class="text-xl font-semibold text-wulita-dark">Transaksi</h1>
+                    <p class="text-xs text-wulita-text-secondary">
+                        Shift aktif sejak {{ $activeShift->opened_at->format('H:i') }} WITA
+                    </p>
+                </div>
 
-        <div class="flex flex-col gap-4 md:min-h-0 md:flex-1 md:flex-row">
-            <livewire:cashier.product-grid />
+                <livewire:cashier.product-grid />
+            </div>
 
             <aside
                 aria-label="Panel keranjang dan pembayaran"
                 class="flex flex-col overflow-hidden rounded-xl border border-wulita-border bg-wulita-surface-warm
-                    md:h-full md:min-h-0 md:w-80 md:shrink-0 xl:w-96"
+                    md:h-full md:min-h-0 md:w-80 md:shrink-0 lg:w-96 xl:w-106"
             >
                 <livewire:cashier.member-picker />
                 <livewire:cashier.cart-panel />

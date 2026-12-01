@@ -3,18 +3,38 @@
     'actionName',
     'manualInputId',
     'readerId',
+    'buttonSize' => 'lg',
+    'secondaryAction' => null,
+    'secondaryLabel' => null,
 ])
 
 <div x-data="wulitaQrScanner(@js([$actionName, $manualInputId, $readerId]))" class="flex flex-col gap-2">
-    <x-ui.button
-        variant="secondary"
-        size="lg"
-        class="w-full"
-        x-on:click="toggleScanner()"
-    >
-        <x-ui.icons.qr-code class="size-5 shrink-0" />
-        <span x-text="isOpen ? 'Tutup Pemindai QR' : @js($buttonLabel)">{{ $buttonLabel }}</span>
-    </x-ui.button>
+    <div class="flex flex-wrap items-center gap-2">
+        <x-ui.button
+            variant="secondary"
+            :size="$buttonSize"
+            @class([
+                'w-full' => $secondaryAction === null,
+                'flex-1 px-3 text-xs' => $secondaryAction !== null,
+            ])
+            x-on:click="toggleScanner()"
+        >
+            <x-ui.icons.qr-code class="size-4.5 shrink-0" />
+            <span x-text="isOpen ? 'Tutup Pemindai QR' : @js($buttonLabel)">{{ $buttonLabel }}</span>
+        </x-ui.button>
+
+        @if ($secondaryAction && $secondaryLabel)
+            <x-ui.button
+                variant="ghost"
+                :size="$buttonSize"
+                class="px-3 text-xs"
+                wire:click="{{ $secondaryAction }}"
+                :target="$secondaryAction"
+            >
+                {{ $secondaryLabel }}
+            </x-ui.button>
+        @endif
+    </div>
 
     <div hidden x-bind:hidden="errorMessage === ''">
         <x-ui.alert variant="warning">

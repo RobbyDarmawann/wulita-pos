@@ -423,6 +423,31 @@ Selesai bila: LAPORAN-UJI-AKHIR.md ada dan lengkap dengan bukti per butir; matri
 Commit: "test: final E2E, access and security audit with release report"
 ```
 
+## Prompt 11C (Sisipan) — Penyeimbangan ulang layout layar transaksi kasir: produk lebih ringkas, keranjang lebih lebar
+
+> **Model:** utama **Claude Sonnet 5.5 (High)** · cadangan Gemini 4 Argon (High).
+> **Alasan sisipan:** Revisi visual pasca-GO atas umpan balik developer 2026-12-01 disertai tangkapan layar sesudah Prompt 11B: kartu produk kini besar dan terbaca serta baris keranjang tidak terpotong lagi, TETAPI daftar produk masih harus di-scroll panjang (hanya ±6 dari 12 produk terlihat) dan daftar transaksi (keranjang) diminta lebih lebar dan lega agar produk yang dibeli pelanggan terlihat penuh oleh kasir tanpa banyak scroll. Sisipan ini HANYA menyeimbangkan layout layar transaksi kasir — keputusan GO Prompt 12 untuk fungsi & keamanan tidak berubah, dan seluruh suite test wajib tetap lulus tanpa pelonggaran.
+
+```
+Kamu bekerja pada proyek Laravel "Wulita POS". Baca ulang RANCANGAN.md dan SKILL.md seluruhnya sebelum sesi ini, lalu tulis rencana file sesuai P2.
+
+Tugas sesi ini — PENYEIMBANGAN LAYOUT LAYAR TRANSAKSI KASIR (`/kasir/transaksi`) agar scroll berkurang dan isi lebih terlihat penuh (tanpa mengubah logika bisnis, hitungan, rute, otorisasi, maupun ukuran huruf nama/harga produk yang ditetapkan Prompt 11B):
+
+1. KARTU PRODUK LEBIH RINGKAS SECARA VERTIKAL (bukan huruf lebih kecil): padatkan tinggi kartu lewat jarak dan tile, bukan tipografi — kurangi padding kartu dan jarak antar kartu (gap lebih rapat), tile tanpa foto tetap ringkas (`h-16` atau lebih ramping), nama produk tetap `text-base font-semibold` line-clamp 2 dan harga tetap menonjol seperti hasil Prompt 11B. Target terukur: pada viewport 1280×720, grid produk menampilkan minimal 3 baris penuh (±9 produk) tanpa scroll pada area grid; pada layar lebar (2xl) grid menjadi 4 kolom. Kolom produk mendapat porsi layout lebih lebar daripada panel samping (panel samping berlebar tetap ±400–430px pada xl, sisa ruang untuk area produk).
+
+2. DAFTAR TRANSAKSI (KERANJANG) LEBIH LEBAR & LEGA: lebarkan panel samping sesuai butir 1 dan padatkan baris item keranjang secara vertikal (padding baris lebih rapat, stepper dan harga baris tetap sebaris dan utuh dengan `shrink-0` seperti Prompt 11B) sehingga pada 1280×720 minimal 4 item keranjang beserta baris Subtotal terlihat tanpa scroll internal keranjang; area scroll internal keranjang tetap ada untuk item ke-5 dan seterusnya. Bila perlu, rapatkan jarak vertikal panel Member (Opsional) agar ruang keranjang bertambah, tanpa menghapus fungsi apa pun.
+
+3. GERBANG LAMA TETAP BERLAKU: pada 1280×720 halaman tidak scroll (layout `h-dvh` dipertahankan), blok pembayaran (Total Bayar, pilihan Tunai/QRIS, Uang Diterima, Kembalian, tombol Bayar) selalu terlihat penuh, tidak ada scroll horizontal, target sentuh tombol stepper dan Bayar tetap ≥ 44px, dan tidak ada teks yang mengecil di bawah ukuran Prompt 11B.
+
+4. TANPA REGRESI: hanya token dan kelas layout yang berubah (tidak ada hex liar, tidak ada perubahan nilai token warna — bila nilai token terpaksa berubah, ukur ulang kontras WCAG dan laporkan); dropdown kustom dan ketiadaan dialog bawaan browser dari Prompt 11B tetap utuh; seluruh suite test lulus tanpa satu pun test lama dihapus/dilonggarkan; perluas `CoastalSandVisualRefreshTest` atau buat test baru yang mengunci kelas layout hasil sesi ini (jumlah kolom grid, lebar panel, kerapatan kartu) sebagaimana pola Prompt 11B.
+
+5. VERIFIKASI VISUAL: bila Chrome remote debugging aktif, jalankan pemeriksaan C15 nyata khusus `/kasir/transaksi` pada 1280×720 dan laporkan hasil sebenarnya (jumlah produk terlihat tanpa scroll, jumlah item keranjang terlihat, nilai konsol `scrollWidth <= clientWidth`); bila tidak aktif, laporkan `not tested` secara eksplisit sesuai P4 dan tulis langkah uji manual developer untuk menghitungnya sendiri.
+
+Batasan: perubahan hanya pada berkas tampilan layar transaksi kasir dan layout kasir (Blade komponen ProductGrid, CartPanel, MemberPicker, PaymentPanel, layout kasir, dan seperlunya `components.css`/`tokens.css` untuk jarak) — jangan menyentuh Action, Service, Policy, model, atau komponen Livewire PHP selain penyesuaian kelas tampilan. Laporan akhir WAJIB disampaikan utuh di akhir sesi mengikuti format P5 SKILL.md (7 butir FINAL REPORT + butir checklist Bagian 7 yang dirujuk gerbang prompt ini, satu per satu dengan bukti perintah dan hasil sebenarnya) — laporan ini diteruskan developer ke peninjau eksternal untuk diverifikasi, jadi tulis apa adanya, termasuk kegagalan dan hal yang belum diuji.
+Selesai bila: pada 1280×720 minimal 3 baris produk penuh terlihat tanpa scroll area grid dan minimal 4 item keranjang + Subtotal terlihat tanpa scroll internal, blok pembayaran selalu terlihat penuh dan halaman tidak scroll, seluruh suite test lulus tanpa pelonggaran; butir checklist Bagian 7 SKILL.md yang relevan (C7, C9, C11, C12, C15) dilaporkan dengan bukti.
+Commit: "fix: rebalance cashier transaction layout for less scrolling"
+```
+
 ---
 
 ## Sesudah semua prompt selesai

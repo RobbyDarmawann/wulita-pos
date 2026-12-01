@@ -118,9 +118,42 @@ class CoastalSandVisualRefreshTest extends TestCase
         $this->assertStringContainsString('text-base font-semibold text-wulita-dark', $html);
         $this->assertStringContainsString('h-16 w-full border border-wulita-border', $html);
         $this->assertSame(10, substr_count((string) $html, 'wire:key="cart-'));
-        $this->assertStringContainsString('flex shrink-0 flex-col gap-2 rounded-lg', $html);
+        $this->assertStringContainsString('flex shrink-0 flex-wrap items-center justify-between', $html);
         $this->assertStringContainsString('Total Bayar', $html);
         $this->assertStringContainsString('Rp350.000', $html);
+    }
+
+    public function test_cashier_transaction_layout_is_rebalanced_for_less_scrolling(): void
+    {
+        $cashier = User::factory()->kasir()->create();
+        app(OpenShift::class)->execute($cashier);
+
+        $photoProduct = Product::factory()->create(['image' => 'products/contoh.jpg', 'stock' => 6, 'price' => 45000]);
+        $plainProducts = Product::factory()->count(4)->create(['image' => null, 'stock' => 8, 'price' => 30000]);
+
+        $cart = [];
+        foreach ($plainProducts as $product) {
+            $cart[$product->id . '-0'] = ['product_id' => $product->id, 'variant_id' => null, 'qty' => 1];
+        }
+
+        $html = (string) $this->actingAs($cashier)
+            ->withSession(['kasir.keranjang' => $cart])
+            ->get('/kasir/transaksi')
+            ->assertOk()
+            ->getContent();
+
+        $this->assertStringContainsString('h-dvh', $html);
+        $this->assertStringContainsString('md:w-80 md:shrink-0 lg:w-96 xl:w-106', $html);
+        $this->assertStringContainsString('grid grid-cols-2 gap-2 lg:grid-cols-3 2xl:grid-cols-4', $html);
+        $this->assertStringContainsString('gap-1 rounded-xl p-2 md:px-3 md:py-2', $html);
+        $this->assertStringContainsString('h-20 w-full border border-wulita-border', $html);
+        $this->assertStringContainsString('text-base font-bold text-wulita-primary-active', $html);
+        $this->assertStringContainsString('h-11 w-11 px-0', $html);
+        $this->assertStringContainsString('Subtotal Keranjang', $html);
+        $this->assertStringContainsString('Scan QR Member', $html);
+        $this->assertStringContainsString('Daftarkan Member Baru', $html);
+        $this->assertStringContainsString('Kembalian', $html);
+        $this->assertNotNull($photoProduct->id);
     }
 
     public function test_orphan_placeholder_views_are_deleted(): void

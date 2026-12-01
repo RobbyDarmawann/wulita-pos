@@ -29,7 +29,11 @@
     $sizes = [
         'md' => 'inline-flex items-center justify-center h-11 px-4 xl:pointer-fine:h-10',
         'lg' => 'inline-flex items-center justify-center h-11 px-5',
-        'tile' => 'flex h-full w-full flex-col items-stretch justify-between gap-2 rounded-xl p-3 md:p-4 text-left',
+        'icon' => 'inline-flex items-center justify-center h-11 w-11 px-0',
+        'tile' => implode(' ', [
+            'flex h-full w-full flex-col items-stretch justify-between',
+            'gap-1 rounded-xl p-2 md:px-3 md:py-2 text-left',
+        ]),
     ];
     $classes = implode(' ', [
         'min-w-11 gap-2 rounded-lg text-sm font-medium',

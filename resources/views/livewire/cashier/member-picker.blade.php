@@ -1,23 +1,10 @@
 <section aria-labelledby="judul-member-kasir" class="shrink-0 border-b border-wulita-border px-3 py-2">
-    <div class="flex items-center justify-between gap-2">
-        <h2 id="judul-member-kasir" class="text-xs font-medium uppercase tracking-wide text-wulita-text-secondary">
-            Member (Opsional)
-        </h2>
-        @if (! $selectedMember)
-            <x-ui.button
-                variant="ghost"
-                wire:click="openRegisterModal"
-                target="openRegisterModal"
-            >
-                Daftarkan Member Baru
-            </x-ui.button>
-        @endif
-    </div>
+    <h2 id="judul-member-kasir" class="sr-only">Member (Opsional)</h2>
 
     @if ($selectedMember)
         <div
-            class="mt-1 flex items-center justify-between gap-2 rounded-lg
-                border border-wulita-border bg-wulita-surface px-3 py-2"
+            class="flex items-center justify-between gap-2 rounded-lg
+                border border-wulita-border bg-wulita-surface px-3 py-1"
         >
             <div class="min-w-0">
                 <div class="flex flex-wrap items-center gap-2">
@@ -35,10 +22,11 @@
             </x-ui.button>
         </div>
     @else
-        <form wire:submit="searchByPhone" class="mt-1 flex items-start gap-2">
+        <form wire:submit="searchByPhone" class="flex items-start gap-2">
             <div class="min-w-0 flex-1">
                 <x-ui.input
-                    label="Nomor HP Member"
+                    compact
+                    label="Nomor HP Member (Opsional)"
                     name="phoneInput"
                     type="tel"
                     inputmode="numeric"
@@ -70,6 +58,9 @@
                 'actionName' => 'attachByQrCode',
                 'manualInputId' => 'phoneInput',
                 'readerId' => 'qr-reader-member',
+                'buttonSize' => 'md',
+                'secondaryAction' => 'openRegisterModal',
+                'secondaryLabel' => 'Daftarkan Member Baru',
             ])
         </div>
     @endif
