@@ -30,47 +30,52 @@
         </x-ui.alert>
     @endif
 
-    <section
-        aria-label="Kartu level member"
-        @class(['flex flex-col gap-4 rounded-xl border border-l-4 p-4 md:p-6', $theme['surface']])
-    >
-        <div class="min-w-0">
-            <h2 class="break-words text-base font-semibold text-wulita-dark">{{ $member->name }}</h2>
-            <p class="text-xs font-medium">
-                {{ $member->phone }} · Kode {{ $member->member_code }}
-            </p>
-        </div>
-
-        <div @class(['flex flex-col gap-1 border-t pt-4', $theme['divider']])>
-            <p class="text-xs font-medium uppercase tracking-wide">Level Saat Ini</p>
-            <p class="text-2xl font-semibold">Level {{ $member->level->label() }}</p>
-            <p class="text-sm text-wulita-dark">{{ $progressText }}</p>
-        </div>
-
-        <div @class(['grid grid-cols-2 gap-4 border-t pt-4', $theme['divider']])>
-            <div class="flex flex-col gap-1">
-                <p class="text-xs font-medium uppercase tracking-wide">Saldo Poin</p>
-                <p class="whitespace-nowrap text-2xl font-semibold text-wulita-dark">
-                    {{ $member->points_balance }} poin
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-stretch">
+        <section
+            aria-label="Kartu level member"
+            @class([
+                'flex flex-col justify-between gap-4 rounded-xl border border-l-4 p-4 md:p-6 lg:col-span-7',
+                $theme['surface'],
+            ])
+        >
+            <div class="min-w-0">
+                <h2 class="break-words text-base font-semibold text-wulita-dark">{{ $member->name }}</h2>
+                <p class="text-xs font-medium">
+                    {{ $member->phone }} · Kode {{ $member->member_code }}
                 </p>
             </div>
-            <div class="flex flex-col gap-1">
-                <p class="text-xs font-medium uppercase tracking-wide">Total Transaksi</p>
-                <p class="whitespace-nowrap text-2xl font-semibold text-wulita-dark">
-                    {{ $member->total_transactions }}
-                </p>
+
+            <div @class(['flex flex-col gap-1 border-t pt-4', $theme['divider']])>
+                <p class="text-xs font-medium uppercase tracking-wide">Level Saat Ini</p>
+                <p class="text-2xl font-semibold">Level {{ $member->level->label() }}</p>
+                <p class="text-sm text-wulita-dark">{{ $progressText }}</p>
             </div>
-        </div>
-    </section>
 
-    <x-ui.card>
-        @include('partials.member-qr-card', [
-            'memberCode' => $member->member_code,
-            'qrSvg' => $memberQrSvg,
-        ])
-    </x-ui.card>
+            <div @class(['grid grid-cols-2 gap-4 border-t pt-4', $theme['divider']])>
+                <div class="flex flex-col gap-1">
+                    <p class="text-xs font-medium uppercase tracking-wide">Saldo Poin</p>
+                    <p class="whitespace-nowrap text-2xl font-semibold text-wulita-dark">
+                        {{ $member->points_balance }} poin
+                    </p>
+                </div>
+                <div class="flex flex-col gap-1">
+                    <p class="text-xs font-medium uppercase tracking-wide">Total Transaksi</p>
+                    <p class="whitespace-nowrap text-2xl font-semibold text-wulita-dark">
+                        {{ $member->total_transactions }}
+                    </p>
+                </div>
+            </div>
+        </section>
 
-    <div class="grid grid-cols-2 gap-3">
+        <x-ui.card class="flex flex-col justify-center lg:col-span-5">
+            @include('partials.member-qr-card', [
+                'memberCode' => $member->member_code,
+                'qrSvg' => $memberQrSvg,
+            ])
+        </x-ui.card>
+    </div>
+
+    <div class="grid grid-cols-2 gap-3 lg:max-w-lg">
         <x-ui.button variant="secondary" size="lg" :href="route('member.transaksi')" class="w-full">
             Riwayat Transaksi
         </x-ui.button>
@@ -101,12 +106,13 @@
                 </x-slot:action>
             </x-ui.empty-state>
         @else
-            <x-ui.card class="flex flex-col gap-3">
+            <x-ui.card class="grid grid-cols-1 gap-3 lg:grid-cols-2">
                 @foreach ($waitingVouchers as $voucher)
                     <div
                         @class([
                             'flex items-start justify-between gap-3',
-                            'border-t border-wulita-border pt-3' => ! $loop->first,
+                            'border-t border-wulita-border pt-3 lg:border-t-0 lg:pt-0' => ! $loop->first,
+                            'lg:rounded-lg lg:border lg:border-wulita-border lg:p-3',
                         ])
                     >
                         <div class="min-w-0">
@@ -126,7 +132,7 @@
                 @endforeach
             </x-ui.card>
 
-            <x-ui.button variant="primary" size="lg" :href="route('member.penukaran')" class="w-full">
+            <x-ui.button variant="primary" size="lg" :href="route('member.penukaran')" class="w-full lg:w-fit">
                 Tukar Poin di Katalog Penukaran
             </x-ui.button>
         @endif

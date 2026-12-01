@@ -5,7 +5,7 @@
         <form
             method="POST"
             action="{{ route('login.store') }}"
-            class="relative flex flex-col gap-4"
+            class="relative flex flex-col gap-3"
             x-data="{ sending: false }"
             x-on:submit="sending = true"
         >
@@ -20,7 +20,7 @@
                 height="56"
                 alt=""
                 decoding="async"
-                class="mx-auto w-full max-w-xs"
+                class="mx-auto w-full max-w-48"
             >
             <x-ui.input
                 label="Username atau Nomor HP"
@@ -42,10 +42,9 @@
             <x-ui.button type="submit" variant="primary" size="lg" class="w-full" busy="sending">
                 Masuk
             </x-ui.button>
-            <div class="flex flex-col gap-2 border-t border-wulita-border pt-4">
+            <div class="flex flex-col gap-2 border-t border-wulita-border pt-3">
                 <x-ui.button
                     variant="secondary"
-                    size="lg"
                     :href="route('home')"
                     class="w-full"
                 >
@@ -53,7 +52,6 @@
                 </x-ui.button>
                 <x-ui.button
                     variant="ghost"
-                    size="lg"
                     :href="route('member.register')"
                     class="w-full underline underline-offset-4"
                 >

@@ -77,12 +77,16 @@
                     </h2>
 
                     <div class="mt-auto flex flex-col pt-1">
-                        @if ($product->discount_price)
-                            <span class="text-xs text-wulita-text-secondary line-through">
+                        @if ($product->hasDiscount())
+                            <span class="whitespace-nowrap text-xs text-wulita-text-secondary line-through">
                                 <x-ui.money :amount="$product->price" />
                             </span>
                         @endif
-                        <span class="text-sm font-semibold text-wulita-dark">
+                        <span @class([
+                            'whitespace-nowrap text-sm',
+                            'font-bold text-wulita-primary-active' => $product->hasDiscount(),
+                            'font-semibold text-wulita-dark' => ! $product->hasDiscount(),
+                        ])>
                             <x-ui.money :amount="$product->finalPrice()" />
                         </span>
                     </div>

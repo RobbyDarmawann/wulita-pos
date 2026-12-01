@@ -10,7 +10,7 @@
         'search' => $search,
         'categoryFilter' => $categoryFilter,
         'showExactStock' => true,
-        'gridClass' => 'grid-cols-2 gap-3',
+        'gridClass' => 'grid-cols-2 gap-3 lg:grid-cols-3 xl:grid-cols-4',
         'emptyActionLabel' => 'Kembali ke Beranda',
         'emptyActionHref' => route('member.beranda'),
     ])

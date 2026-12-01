@@ -36,7 +36,7 @@ function parseJsonList(rawValue) {
     }
 }
 
-function buildScalesConfig(palette) {
+function buildScalesConfig(palette, hasPositiveValues) {
     const tickFont = { family: palette.fontSans, size: 12 };
 
     return {
@@ -47,18 +47,22 @@ function buildScalesConfig(palette) {
         },
         y: {
             beginAtZero: true,
+            // Cegah rentang 0..1 bawaan Chart.js saat semua omzet nol agar label tidak membulat jadi "Rp1".
+            suggestedMax: hasPositiveValues ? undefined : 100000,
             grid: { color: palette.border },
             border: { color: palette.border },
             ticks: {
                 color: palette.textSecondary,
                 font: tickFont,
+                precision: 0,
+                stepSize: hasPositiveValues ? undefined : 25000,
                 callback: (value) => formatRupiah(value),
             },
         },
     };
 }
 
-function buildChartOptions(palette, fullLabels, animationDuration) {
+function buildChartOptions(palette, fullLabels, animationDuration, hasPositiveValues) {
     return {
         responsive: true,
         maintainAspectRatio: false,
@@ -75,7 +79,7 @@ function buildChartOptions(palette, fullLabels, animationDuration) {
                 },
             },
         },
-        scales: buildScalesConfig(palette),
+        scales: buildScalesConfig(palette, hasPositiveValues),
     };
 }
 
@@ -89,6 +93,7 @@ function mountRevenueChart(canvas) {
     const labels = parseJsonList(canvas.dataset.labels);
     const fullLabels = parseJsonList(canvas.dataset.fullLabels);
     const values = parseJsonList(canvas.dataset.values).map((item) => Number(item) || 0);
+    const hasPositiveValues = values.some((value) => value > 0);
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     new Chart(canvas, {
@@ -104,7 +109,7 @@ function mountRevenueChart(canvas) {
                 maxBarThickness: 48,
             }],
         },
-        options: buildChartOptions(palette, fullLabels, reducedMotion ? 0 : 200),
+        options: buildChartOptions(palette, fullLabels, reducedMotion ? 0 : 200, hasPositiveValues),
     });
 }
 

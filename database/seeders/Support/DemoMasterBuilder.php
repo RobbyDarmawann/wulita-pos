@@ -13,9 +13,8 @@ use App\Models\ProductVariant;
 use App\Models\User;
 use Database\Seeders\StafSeeder;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Str;
 
-// Menyiapkan staf, kategori, 10 produk kerajinan Gorontalo, dan 6 member awal untuk simulasi demo.
+// Menyiapkan staf, 12 produk kanonik DemoCatalogDefinitions, dan 6 member awal untuk simulasi 21 hari.
 class DemoMasterBuilder
 {
     /** @return array<string, mixed> */
@@ -26,26 +25,32 @@ class DemoMasterBuilder
         // forceFill dipakai di seeder lokal karena role & is_active di luar $fillable (K5, K7).
         $kasir2 = User::query()->firstOrNew(['username' => 'kasir2']);
         $kasir2->forceFill([
-            'name' => 'Kasir 2',
-            'email' => 'kasir2@wulita.test',
-            'password' => 'password',
-            'role' => Role::Kasir,
-            'is_active' => true,
+            'name' => 'Kasir 2', 'email' => 'kasir2@wulita.test',
+            'password' => 'password', 'role' => Role::Kasir, 'is_active' => true,
         ])->save();
+
+        $definitions = new DemoCatalogDefinitions();
+        $categories = $this->seedCategories($definitions->categories());
 
         return [
             'cashiers' => ['kasir1' => $kasir1, 'kasir2' => $kasir2],
-            'skus' => $this->seedProducts($this->seedCategories()),
+            'skus' => $this->seedProducts($categories, $definitions->products()),
             'members' => $this->seedMembers(),
         ];
     }
 
-    /** @return array<string, Category> */
-    private function seedCategories(): array
+    /**
+     * @param  list<array{slug: string, name: string}>  $rows
+     * @return array<string, Category>
+     */
+    private function seedCategories(array $rows): array
     {
         $map = [];
-        foreach (['Kalung', 'Gelang', 'Gantungan Kunci', 'Tas Anyaman'] as $name) {
-            $map[$name] = Category::query()->firstOrCreate(['name' => $name], ['slug' => Str::slug($name)]);
+        foreach ($rows as $row) {
+            $map[$row['slug']] = Category::query()->updateOrCreate(
+                ['slug' => $row['slug']],
+                ['name' => $row['name'], 'image' => null],
+            );
         }
 
         return $map;
@@ -53,64 +58,65 @@ class DemoMasterBuilder
 
     /**
      * @param  array<string, Category>  $cats
+     * @param  list<array<string, mixed>>  $rows
      * @return array<string, array{product: Product, variant: ?ProductVariant}>
      */
-    private function seedProducts(array $cats): array
+    private function seedProducts(array $cats, array $rows): array
     {
         $skus = [];
-        foreach ($this->productSpecs() as $spec) {
-            $product = $this->upsertProduct($cats[$spec[1]]->id, $spec);
-            if ($spec[8] === []) {
-                $skus[$spec[0]] = ['product' => $product, 'variant' => null];
-                continue;
-            }
-            foreach ($spec[8] as [$vKey, $vName, $vStock]) {
+        $skuMap = $this->simulationSkuMap();
+        foreach ($rows as $row) {
+            $cfg = $skuMap[$row['slug']] ?? [];
+            $product = $this->upsertProduct($cats[$row['category']]->id, $row, $cfg['stock'] ?? null);
+            foreach ($row['variants'] as [$vName, $vPrice, $vStock]) {
+                $vCfg = $cfg['variants'][$vName] ?? null;
                 $variant = ProductVariant::query()->firstOrNew(['product_id' => $product->id, 'name' => $vName]);
-                $variant->forceFill(['price' => null, 'stock' => $vStock])->save();
-                $skus[$vKey] = ['product' => $product, 'variant' => $variant];
+                $variant->forceFill(['price' => $vPrice, 'stock' => $vCfg[1] ?? $vStock])->save();
+                if ($vCfg !== null) {
+                    $skus[$vCfg[0]] = ['product' => $product, 'variant' => $variant];
+                }
+            }
+            if (isset($cfg['key'])) {
+                $skus[$cfg['key']] = ['product' => $product, 'variant' => null];
             }
         }
 
         return $skus;
     }
 
-    /** @param array<int, mixed> $spec */
-    private function upsertProduct(int $catId, array $spec): Product
+    /** @param array<string, mixed> $row */
+    private function upsertProduct(int $catId, array $row, ?int $simStock): Product
     {
-        $product = Product::query()->firstOrNew(['name' => $spec[2]]);
+        // Memakai definisi harga & promo yang sama persis dengan DemoSeeder agar katalog tidak pernah terbelah.
+        $product = Product::query()->firstOrNew(['slug' => $row['slug']]);
         $product->forceFill([
-            'category_id' => $catId,
-            'slug' => Str::slug($spec[2]),
-            'description' => 'Kerajinan tangan khas Gorontalo produksi Wulita Handmade.',
-            'price' => $spec[3],
-            'discount_price' => $spec[4],
-            'image' => null,
-            'stock' => $spec[5],
-            'is_redeemable' => $spec[6] !== null,
-            'point_price' => $spec[6],
-            'min_level' => $spec[7],
+            'category_id' => $catId, 'name' => $row['name'], 'description' => $row['description'],
+            'price' => $row['price'], 'discount_price' => $row['discount_price'], 'image' => null,
+            'stock' => $simStock ?? $row['stock'], 'is_redeemable' => $row['point_price'] !== null,
+            'point_price' => $row['point_price'], 'min_level' => $row['min_level'],
         ])->save();
 
         return $product;
     }
 
-    /** @return list<array<int, mixed>> */
-    private function productSpecs(): array
+    /** @return array<string, array<string, mixed>> */
+    private function simulationSkuMap(): array
     {
         return [
-            ['p1', 'Kalung', 'Kalung Manik Karawo', 65_000, null, 0, 65, Level::Silver,
-                [['v1a', 'Cokelat Kayu', 80], ['v1b', 'Amber Hangat', 75]]],
-            ['p2', 'Gelang', 'Gelang Tenun Hulontalo', 35_000, null, 0, 35, Level::Bronze,
-                [['v2a', 'Ukuran Kecil', 90], ['v2b', 'Ukuran Sedang', 95], ['v2c', 'Ukuran Besar', 80]]],
-            ['p3', 'Tas Anyaman', 'Tas Anyaman Pandan Karawo', 145_000, 135_000, 0, 140, Level::Gold,
-                [['v3a', 'Natural Gading', 70], ['v3b', 'Marun Tanah', 44]]],
-            ['p4', 'Kalung', 'Kalung Etnik Biji Palem', 55_000, null, 100, null, Level::Bronze, []],
-            ['p5', 'Kalung', 'Kalung Liontin Tempurung Ukir', 75_000, 68_000, 85, 70, Level::Silver, []],
-            ['p6', 'Gelang', 'Gelang Manik Polahi', 28_000, null, 120, null, Level::Bronze, []],
-            ['p7', 'Gelang', 'Gelang Anyam Rotan Halus', 32_000, null, 110, null, Level::Bronze, []],
-            ['p8', 'Gantungan Kunci', 'Gantungan Kunci Upia Karanji', 20_000, null, 120, 25, Level::Bronze, []],
-            ['p9', 'Gantungan Kunci', 'Gantungan Kunci Miniatur Bele', 25_000, null, 42, null, Level::Bronze, []],
-            ['p10', 'Tas Anyaman', 'Tas Anyaman Eceng Gondok', 120_000, null, 40, null, Level::Bronze, []],
+            'gelang-tenun-hulontalo' => ['variants' => ['Merah Marun' => ['v1a', 85], 'Amber Hangat' => ['v1b', 80]]],
+            'peci-upia-karanji-gorontalo' => ['variants' => [
+                'Ukuran M' => ['v2a', 90], 'Ukuran L' => ['v2b', 95], 'Ukuran XL' => ['v2c', 80],
+            ]],
+            'tas-anyaman-pandan-karawo' => [
+                'variants' => ['Natural Gading' => ['v3a', 70], 'Cokelat Tanah' => ['v3b', 40]],
+            ],
+            'keranjang-rotan-bele-bulat' => ['key' => 'p4', 'stock' => 100],
+            'pouch-rajut-motif-pinang' => ['key' => 'p5', 'stock' => 85],
+            'dompet-anyam-eceng-gondok' => ['key' => 'p6', 'stock' => 120],
+            'topi-rajut-katun-tropis' => ['key' => 'p7', 'stock' => 110],
+            'gantungan-kunci-miniatur-bele' => ['key' => 'p8', 'stock' => 120],
+            'tatakan-piring-lontar-set' => ['key' => 'p9', 'stock' => 42],
+            'bros-kayu-hitam-sulam-karawo' => ['key' => 'p10', 'stock' => 40],
         ];
     }
 
@@ -131,13 +137,8 @@ class DemoMasterBuilder
         foreach ($rows as [$key, $phone, $name, $code]) {
             $member = new Member();
             $member->forceFill([
-                'name' => $name,
-                'phone' => $phone,
-                'password' => $hashedPassword,
-                'member_code' => $code,
-                'level' => Level::Bronze,
-                'points_balance' => 0,
-                'total_transactions' => 0,
+                'name' => $name, 'phone' => $phone, 'password' => $hashedPassword,
+                'member_code' => $code, 'level' => Level::Bronze, 'points_balance' => 0, 'total_transactions' => 0,
             ])->save();
             $members[$key] = $member;
         }

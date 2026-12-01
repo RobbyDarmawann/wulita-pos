@@ -4,7 +4,9 @@
         description="Daftar belanja Anda di toko Wulita Handmade beserta rincian itemnya."
     />
 
-    @include('partials.member-history-tabs', ['activeTab' => 'transactions'])
+    <div class="lg:max-w-xl">
+        @include('partials.member-history-tabs', ['activeTab' => 'transactions'])
+    </div>
 
     @if ($errors->has('transactionId'))
         <x-ui.alert variant="danger">{{ $errors->first('transactionId') }}</x-ui.alert>
@@ -28,7 +30,7 @@
             </x-slot:action>
         </x-ui.empty-state>
     @else
-        <div class="flex flex-col gap-4">
+        <div class="grid grid-cols-1 gap-4 lg:grid-cols-2 lg:items-start">
             @foreach ($transactions as $transaction)
                 @php
                     $isExpanded = $expandedTransactionId === $transaction->id

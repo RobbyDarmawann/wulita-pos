@@ -11,6 +11,7 @@ use App\Models\PointHistory;
 use App\Models\Product;
 use App\Models\ProductVariant;
 use Database\Seeders\Support\DemoCatalogDefinitions;
+use Database\Seeders\Support\DemoMemberHistorySeeder;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 use RuntimeException;
@@ -33,6 +34,7 @@ class DemoSeeder extends Seeder
             $categories = $this->seedCategories($definitions->categories());
             $this->seedProducts($categories, $definitions->products());
             $this->seedMembers($definitions->members());
+            app(DemoMemberHistorySeeder::class)->seed();
         });
     }
 

@@ -4,22 +4,26 @@
         description="Pilih produk hadiah dan buat voucher untuk ditunjukkan ke kasir di toko."
     />
 
-    @include('partials.member-redemption-tabs', [
-        'activeTab' => 'catalog',
-        'waitingCount' => $waitingCount,
-    ])
-
-    <x-ui.card class="flex items-center justify-between gap-3">
-        <div>
-            <p class="text-xs font-medium uppercase tracking-wide text-wulita-text-secondary">
-                Saldo Poin Anda
-            </p>
-            <p class="whitespace-nowrap text-2xl font-semibold text-wulita-dark">
-                {{ $member->points_balance }} poin
-            </p>
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-center">
+        <div class="lg:col-span-7">
+            @include('partials.member-redemption-tabs', [
+                'activeTab' => 'catalog',
+                'waitingCount' => $waitingCount,
+            ])
         </div>
-        <x-ui.badge :value="$member->level" class="shrink-0" />
-    </x-ui.card>
+
+        <x-ui.card class="flex items-center justify-between gap-3 lg:col-span-5">
+            <div>
+                <p class="text-xs font-medium uppercase tracking-wide text-wulita-text-secondary">
+                    Saldo Poin Anda
+                </p>
+                <p class="whitespace-nowrap text-2xl font-semibold text-wulita-dark">
+                    {{ $member->points_balance }} poin
+                </p>
+            </div>
+            <x-ui.badge :value="$member->level" class="shrink-0" />
+        </x-ui.card>
+    </div>
 
     @if ($errorBanner)
         <x-ui.alert variant="danger">{{ $errorBanner }}</x-ui.alert>
@@ -39,7 +43,7 @@
             </x-slot:action>
         </x-ui.empty-state>
     @else
-        <div class="grid grid-cols-1 gap-4">
+        <div class="grid grid-cols-1 gap-4 lg:grid-cols-2 xl:grid-cols-3">
             @foreach ($products as $product)
                 @php
                     $levelMet = $member->level->meets($product->min_level);
@@ -53,7 +57,7 @@
                             ->all()
                         : [];
                 @endphp
-                <x-ui.card class="flex flex-col gap-3">
+                <x-ui.card class="flex h-full flex-col justify-between gap-3">
                     <div class="flex items-start gap-3">
                         @include('partials.image-thumb', [
                             'src' => $product->thumbnailUrl(),

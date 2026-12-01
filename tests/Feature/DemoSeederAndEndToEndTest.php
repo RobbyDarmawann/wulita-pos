@@ -94,6 +94,9 @@ class DemoSeederAndEndToEndTest extends TestCase
             $this->assertCount(1, $ledgerRows);
             $this->assertSame(DemoSeeder::INITIAL_LEDGER_NOTE, $ledgerRows->first()->description);
             $this->assertSame($points, (int) $ledgerRows->sum('amount'));
+            $this->assertSame($txCount, Transaction::query()->where('member_id', $member->id)->count());
+            $earnedSum = (int) Transaction::query()->where('member_id', $member->id)->sum('points_earned');
+            $this->assertSame($points, $earnedSum);
         }
 
         // Katalog publik tamu menampilkan produk tanpa gambar rusak.
@@ -257,6 +260,7 @@ class DemoSeederAndEndToEndTest extends TestCase
             'products' => Product::query()->count(),
             'variants' => ProductVariant::query()->count(),
             'members' => Member::query()->count(),
+            'transactions' => Transaction::query()->count(),
             'point_histories' => PointHistory::query()->count(),
         ];
     }

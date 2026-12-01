@@ -63,9 +63,14 @@ class Product extends Model
         return $this->variants()->exists();
     }
 
+    public function hasDiscount(): bool
+    {
+        return $this->discount_price !== null && $this->discount_price < $this->price;
+    }
+
     public function finalPrice(): int
     {
-        return $this->discount_price ?? $this->price;
+        return $this->hasDiscount() ? (int) $this->discount_price : $this->price;
     }
 
     public function totalStock(): int

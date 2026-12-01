@@ -4,10 +4,12 @@
         description="Tunjukkan kode voucher atau QR di bawah kepada kasir saat mengambil produk di toko."
     />
 
-    @include('partials.member-redemption-tabs', [
-        'activeTab' => 'vouchers',
-        'waitingCount' => $vouchers->total(),
-    ])
+    <div class="lg:max-w-xl">
+        @include('partials.member-redemption-tabs', [
+            'activeTab' => 'vouchers',
+            'waitingCount' => $vouchers->total(),
+        ])
+    </div>
 
     @if (session('voucher_created'))
         <x-ui.alert variant="success">
@@ -37,9 +39,9 @@
             </x-slot:action>
         </x-ui.empty-state>
     @else
-        <div class="flex flex-col gap-4">
+        <div class="grid grid-cols-1 gap-4 lg:grid-cols-2 xl:grid-cols-3">
             @foreach ($vouchers as $voucher)
-                <x-ui.card class="flex flex-col gap-4">
+                <x-ui.card class="flex h-full flex-col justify-between gap-4">
                     <div class="flex items-start justify-between gap-3">
                         <div class="flex min-w-0 items-start gap-3">
                             @include('partials.image-thumb', [
