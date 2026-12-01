@@ -448,6 +448,70 @@ Selesai bila: pada 1280×720 minimal 3 baris produk penuh terlihat tanpa scroll 
 Commit: "fix: rebalance cashier transaction layout for less scrolling"
 ```
 
+## Prompt 11D (Sisipan) — Grid produk kasir sepadat POS minimarket: seluruh produk terlihat tanpa scroll
+
+> **Model:** utama **Claude Sonnet 5.5 (High)** · cadangan Gemini 4 Argon (High).
+> **Alasan sisipan:** Umpan balik developer 2026-12-01 22:38 disertai tangkapan layar sesudah Prompt 11C: target 11C sebenarnya tercapai (9 produk penuh terlihat, 4 item keranjang + seluruh panel pembayaran terlihat), tetapi developer meminta kepadatan maksimal ala layar kasir minimarket (Indomaret/Alfamart) — kartu produk jauh lebih ramping agar seluruh produk terlihat tanpa scroll sama sekali. **Keputusan developer ini menggantikan kunci tipografi grid produk dari Prompt 11B/11C khusus untuk grid produk kasir** (nama produk menjadi `text-sm`); seluruh area dan aturan lain tidak berubah.
+
+```
+Kamu bekerja pada proyek Laravel "Wulita POS". Baca ulang RANCANGAN.md dan SKILL.md seluruhnya sebelum sesi ini, lalu tulis rencana file sesuai P2.
+
+Tugas sesi ini — PADATKAN GRID PRODUK LAYAR TRANSAKSI KASIR (`/kasir/transaksi`) sampai sepadat layar kasir minimarket, tanpa mengubah logika bisnis, panel samping, maupun hasil Prompt 11C di luar grid produk:
+
+1. GRID PRODUK SEPADAT POS MINIMARKET: grid produk menjadi 4 kolom pada lg/xl dan 5–6 kolom pada 2xl; kartu dibuat ramping — padding `p-2`, tile tanpa foto `h-12`, tile foto `h-14` object-cover, nama produk `text-sm font-semibold` line-clamp 2, harga `text-sm font-bold` sebaris dengan teks stok `text-xs`. Target terukur: SELURUH 12 produk demo terlihat utuh tanpa scroll pada area grid di viewport 1280×720 (dan tetap seluruhnya terlihat pada 1600×900); scroll pada area grid baru muncul bila jumlah produk melebihi kapasitas tampil itu. Seluruh kartu tetap mudah diklik (tinggi kartu >= 44px dan area klik sebesar kartu penuh).
+
+2. YANG TIDAK BERUBAH: panel samping tetap `xl:w-106` (424px) dengan seluruh hasil Prompt 11C utuh — baris keranjang satu baris dengan stepper/hapus 44×44px, panel Member ringkas dua baris, panel pembayaran selalu terlihat penuh, layout `h-dvh` tanpa scroll halaman dan tanpa scroll horizontal; nilai `tokens.css` tidak diubah; dropdown kustom dan ketiadaan dialog bawaan browser tetap utuh; kolom pencarian produk tetap ada dan berfungsi seperti sekarang.
+
+3. TEST PENGUNCI DIPERBARUI, BUKAN DILONGGARKAN: perbarui test pengunci layout pada `CoastalSandVisualRefreshTest` agar mengunci kelas kepadatan baru sesi ini (jumlah kolom grid, tinggi tile, ukuran teks grid produk) menggantikan kunci tipografi grid produk Prompt 11B/11C yang memang digantikan keputusan developer; seluruh test lain tidak diubah dan suite penuh wajib lulus tanpa penghapusan/pelonggaran lain.
+
+4. VERIFIKASI VISUAL: bila Chrome remote debugging aktif, ukur nyata pada 1280×720 dan laporkan jumlah produk yang terlihat tanpa scroll (target 12); bila tidak aktif, laporkan `not tested` secara eksplisit sesuai P4 dan tulis langkah uji manual developer memakai skrip konsol penghitung yang sama seperti Prompt 11C dengan target `visibleProductsWithoutScroll >= 12`.
+
+Batasan: perubahan hanya pada berkas tampilan grid produk kasir (`product-grid.blade.php`, seperlunya `image-thumb.blade.php` varian kasir dan `transactions.blade.php` untuk kolom grid) plus test pengunci — jangan menyentuh CartPanel, MemberPicker, PaymentPanel, Action, Service, Policy, model, atau komponen Livewire PHP. Laporan akhir WAJIB disampaikan utuh di akhir sesi mengikuti format P5 SKILL.md (7 butir FINAL REPORT + butir checklist Bagian 7 yang dirujuk gerbang prompt ini, satu per satu dengan bukti perintah dan hasil sebenarnya) — laporan ini diteruskan developer ke peninjau eksternal untuk diverifikasi, jadi tulis apa adanya, termasuk kegagalan dan hal yang belum diuji.
+Selesai bila: pada 1280×720 seluruh 12 produk demo terlihat utuh tanpa scroll area grid dengan kartu sepadat POS minimarket, panel samping dan seluruh gerbang Prompt 11C tetap utuh, dan seluruh suite test lulus dengan test pengunci yang diperbarui; butir checklist Bagian 7 SKILL.md yang relevan (C7, C9, C11, C12, C15) dilaporkan dengan bukti.
+Commit: "fix: minimarket-density cashier product grid"
+```
+
+## Prompt 13 — Deployment ke Azure (revisi audit live, kesiapan produksi & runbook VM)
+
+> **Model:** utama **Claude Sonnet 5.5 (High)** · cadangan Gemini 4 Argon (High).
+> **Prasyarat:** Prompt 11C selesai, ter-audit, dan ter-commit; seluruh suite test lulus; semua perubahan ter-push ke GitHub. Keputusan **GO** Prompt 12 tetap berlaku dan deployment mengikuti Daftar Periksa Rilis Produksi di `LAPORAN-UJI-AKHIR.md`.
+> **Catatan penting:** Bagian A prompt ini diisi Feign dari hasil audit live-nya atas aplikasi yang berjalan (1 Des 2026, lewat browser developer). **Jangan jalankan prompt ini sebelum Bagian A terisi atau dinyatakan kosong oleh Feign.** Sesudah laporan P5 prompt ini diaudit Feign, barulah developer menjalankan langkah server di `DEPLOY-AZURE.md` sendiri.
+
+```
+Kamu bekerja pada proyek Laravel "Wulita POS". Baca ulang RANCANGAN.md dan SKILL.md seluruhnya (terutama P3, P4, P10, K7), ditambah bagian Daftar Periksa Rilis Produksi pada LAPORAN-UJI-AKHIR.md, lalu tulis rencana file sesuai P2.
+
+Tugas sesi ini — REVISI AUDIT LIVE, KESIAPAN PRODUKSI, DAN RUNBOOK DEPLOYMENT AZURE, kerjakan berurutan:
+
+BAGIAN A — REVISI AUDIT LIVE (diisi Feign; bila tertulis "tidak ada temuan", lewati bagian ini):
+BAGIAN A — REVISI AUDIT LIVE (diisi Feign dari audit live-nya sendiri lewat browser developer, 1 Des 2026 malam, jendela 1920×842; perbaiki satu per satu dengan laporan risiko P3 dan uji ulang, suite wajib tetap lulus):
+A1. Katalog tamu vs katalog member tidak konsisten untuk produk yang sama: katalog tamu menampilkan 12 produk dengan harga promo + harga coret (mis. Kalung Liontin Tempurung Ukir Rp70.000 coret Rp75.000), katalog member menampilkan 18 data dengan harga normal tanpa coret (Kalung yang sama Rp75.000). Selaraskan keduanya agar memakai query bersama dan aturan tampilan harga yang sama sesuai keputusan Prompt 6B; laporkan penyebab perbedaan jumlah produk dan harga itu pada laporan P3 sebelum memperbaikinya.
+A2. Data demo member tidak konsisten: beranda member Ilham Monoarfa (081200000002) menampilkan "Total Transaksi 15" dan kartu level Silver "15 transaksi", tetapi halaman riwayat transaksinya kosong. Perbaiki `DemoSeeder` agar member demo memiliki baris transaksi historis yang benar-benar sesuai dengan penghitung `total_transactions`-nya — JANGAN menurunkan penghitung atau mengubah saldo poin demo, karena skenario UJI-DEMO bergantung pada angka demo saat ini (Ilham Silver, saldo awal 480 poin); sesudah perubahan, seluruh langkah UJI-DEMO wajib tetap lulus dengan angka persis dan riwayat transaksi member demo tidak lagi kosong.
+A3. Grafik "Omzet 7 Hari Terakhir" di dashboard pemilik menampilkan label sumbu Y "Rp1" yang berulang saat seluruh nilai data nol. Perbaiki konfigurasi sumbu grafik (mis. nilai maksimum saran / langkah ticks) agar tampil wajar pada data serba nol maupun data berisi, tanpa mengubah data atau warna token grafik.
+A4. Dua perbaikan tampilan: (a) tautan "Lihat Katalog" di halaman /login berada di bawah lipatan pada viewport setinggi 842px — susun ulang agar terlihat tanpa scroll; (b) area member di layar desktop masih tampil seperti tampilan HP: wadah berupa kolom sempit di tengah (katalog hanya 2 kartu per baris pada 1920px, ruang kosong besar di kiri-kanan) dan navigasi bawah khas HP tetap dominan — ini juga keluhan langsung developer sesudah audit live. Sesuaikan area member agar responsif sungguhan: pada breakpoint lg ke atas wadah melebar mengikuti pola lebar area lain, katalog member menjadi 3–4 kolom per baris, halaman beranda/riwayat/poin/penukaran memakai susunan multi-kolom di desktop, dan navigasi member di desktop tampil sebagai bilah atas atau samping berisi tautan yang sama (Beranda, Katalog, Penukaran, Riwayat) — navigasi bawah hanya tampil di bawah lg. Tampilan dan perilaku pada lebar HP tidak berubah sama sekali; seluruh test lama tetap lulus (perbarui hanya test yang mengunci kelas layout member bila ada, dengan alasan tertulis di laporan).
+A5. Verifikasi ulang layar transaksi kasir sesudah Prompt 11C dan 11D pada viewport 1280×720 memakai skrip konsol penghitung dari laporan Prompt 11C dan laporkan angka sebenarnya (target: `visibleProductsWithoutScroll >= 12` sesudah 11D, `visibleCartItemsWithoutScroll >= 4`, `asideWidthPx` 424, tanpa scroll halaman) sebagai penutup C15 khusus layar kasir; bila Chrome remote debugging tetap tidak aktif, nyatakan `not tested` dan jangan mengarang angka.
+Perbaiki temuan Bagian A satu per satu dengan laporan risiko sebelumnya (P3) dan uji ulang sesudah tiap perbaikan; seluruh suite test wajib tetap lulus tanpa pelonggaran.
+
+BAGIAN B — KESIAPAN PRODUKSI DI REPO:
+1. Tutup temuan T-03 dari LAPORAN-UJI-AKHIR.md: tambahkan baris eksplisit `SESSION_SECURE_COOKIE` dan `SESSION_HTTP_ONLY` pada `.env.example` dengan nilai aman untuk produksi beserta komentar singkat berbahasa Indonesia.
+2. Tulis `DEPLOY-AZURE.md` di root proyek: runbook SATU JALUR LINEAR tanpa cabang yang dijalankan developer sendiri, langkah bernomor dari awal sampai aplikasi hidup, berisi tepat:
+   a. Portal Azure: buat Virtual Machine Ubuntu 24.04 LTS ukuran B1s, disk standar, aturan port masuk 22 (SSH), 80 (HTTP), 443 (HTTPS); catat IP publiknya.
+   b. SSH ke VM, lalu instalasi: Nginx, PHP versi >= 8.3 beserta ekstensi Laravel (mbstring, xml, curl, zip, mysql, gd, intl, bcmath), MySQL 8, Composer, Node.js LTS, dan Certbot untuk Nginx.
+   c. Buat database dan user MySQL khusus produksi (nama dan kata sandi diisi developer di server, tidak ditulis di file mana pun).
+   d. `git clone` repo proyek ke `/var/www/wulita-pos`; salin `.env.example` menjadi `.env` dan isi nilai produksi: APP_ENV=production, APP_DEBUG=false, APP_URL memakai alamat final, kredensial database produksi. Catatan urutan wajib tertulis: `SESSION_SECURE_COOKIE=true` diaktifkan hanya SESUDAH HTTPS hidup (sebelum itu `false` agar login tidak terkunci), `SESSION_HTTP_ONLY=true` sejak awal.
+   e. `composer install --no-dev --optimize-autoloader`, `npm ci`, `npm run build`, `php artisan key:generate`, `php artisan storage:link`, hak akses tulis `storage/` dan `bootstrap/cache/` untuk user web server, lalu `php artisan migrate` (BUKAN fresh/refresh, sesuai P10) sesudah cadangan awal dibuat.
+   f. Buat akun pemilik produksi lewat `php artisan tinker` (BUKAN StafSeeder/DemoSeeder — keduanya wajib tetap menolak berjalan di luar lingkungan local, K7); kata sandi kuat dipilih developer sendiri di server dan tidak ditulis di file/chat/laporan.
+   g. Konfigurasi Nginx: root menunjuk ke `public/`, `try_files` standar Laravel, PHP-FPM sesuai versi terpasang; uji konfigurasi dan muat ulang.
+   h. HTTPS: jalankan Certbot untuk domain/IP yang dipakai, aktifkan pengalihan HTTP ke HTTPS, lalu ubah `SESSION_SECURE_COOKIE=true` dan `php artisan config:cache`.
+   i. Daftar verifikasi akhir di server: halaman `/` tampil, login pemilik berhasil, dashboard dan grafiknya tampil, satu ekspor Excel terunduh valid, halaman 404 berbahasa Indonesia tampil, dan tidak ada akun demo (`pemilik`/`kasir1` berkatasandi `password`, member demo) yang aktif di produksi.
+   j. Catatan rollback: kembali ke commit sebelumnya (`git checkout`), `composer install`, dan `php artisan migrate:rollback` bila migrasi baru bermasalah, dengan cadangan database sebagai jaring terakhir.
+
+BAGIAN C — VERIFIKASI LOKAL SEBELUM DEPLOY: `php artisan test` lulus penuh pada MySQL `wulita_pos_test`, `npm run build` bersih, `./vendor/bin/pint --dirty --test` bersih, dan `git status` sesuai rencana file P2.
+
+Batasan: JANGAN menjalankan perintah apa pun ke server Azure dari sesi ini — sesi ini hanya menyiapkan repo dan runbook; langkah server dijalankan developer sendiri mengikuti DEPLOY-AZURE.md. Tidak ada kredensial produksi, token, atau kata sandi sungguhan di file mana pun yang dibuat/diubah sesi ini. Laporan akhir WAJIB disampaikan utuh di akhir sesi mengikuti format P5 SKILL.md (7 butir FINAL REPORT + butir checklist Bagian 7 yang dirujuk gerbang prompt ini, satu per satu dengan bukti perintah dan hasil sebenarnya) — laporan ini diteruskan developer ke peninjau eksternal untuk diverifikasi, jadi tulis apa adanya, termasuk kegagalan dan hal yang belum diuji.
+Selesai bila: Bagian A tuntas atau terkonfirmasi kosong; `.env.example` memuat baris sesi yang eksplisit; DEPLOY-AZURE.md lengkap satu jalur dari pembuatan VM sampai verifikasi akhir dan rollback; seluruh suite test lulus tanpa pelonggaran; butir checklist Bagian 7 SKILL.md yang relevan (C5, C11, C12) dilaporkan dengan bukti.
+Commit: "docs: Azure deployment runbook and production readiness"
+```
+
 ---
 
 ## Sesudah semua prompt selesai

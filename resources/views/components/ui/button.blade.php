@@ -32,7 +32,7 @@
         'icon' => 'inline-flex items-center justify-center h-11 w-11 px-0',
         'tile' => implode(' ', [
             'flex h-full w-full flex-col items-stretch justify-between',
-            'gap-1 rounded-xl p-2 md:px-3 md:py-2 text-left',
+            'gap-1 rounded-xl p-2 text-left',
         ]),
     ];
     $classes = implode(' ', [

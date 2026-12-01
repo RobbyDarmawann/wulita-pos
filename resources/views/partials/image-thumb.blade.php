@@ -13,8 +13,8 @@
         'lg' => 'h-24 w-24',
         'card' => 'aspect-4/3 w-full border border-wulita-border',
         'cashier' => $src
-            ? 'h-20 w-full border border-wulita-border'
-            : 'h-16 w-full border border-wulita-border',
+            ? 'h-14 w-full border border-wulita-border'
+            : 'h-12 w-full border border-wulita-border',
     ];
 @endphp
 
@@ -38,6 +38,10 @@
             ])
         >
     @else
-        <x-ui.icons.photo class="size-6 text-wulita-text-secondary" />
+        <x-ui.icons.photo @class([
+            'text-wulita-text-secondary',
+            'size-5' => in_array($size, ['sm', 'cashier'], true),
+            'size-6' => ! in_array($size, ['sm', 'cashier'], true),
+        ]) />
     @endif
 </span>

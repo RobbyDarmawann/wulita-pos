@@ -42,7 +42,7 @@
                 @endif
             </x-ui.empty-state>
         @else
-            <div class="grid grid-cols-2 gap-2 lg:grid-cols-3 2xl:grid-cols-4">
+            <div class="grid grid-cols-2 gap-2 lg:grid-cols-4 2xl:grid-cols-5">
                 @foreach ($products as $product)
                     @php
                         $stock = $product->totalStock();
@@ -63,15 +63,15 @@
                             'size' => 'cashier',
                             'eager' => $loop->index < 6,
                         ])
-                        <span class="line-clamp-2 break-words text-base font-semibold text-wulita-dark">
+                        <span class="line-clamp-2 break-words text-sm font-semibold text-wulita-dark">
                             {{ $product->name }}
                         </span>
                         <span
-                            class="mt-auto flex flex-wrap items-baseline justify-between gap-x-2
+                            class="mt-auto flex flex-wrap items-baseline justify-between gap-x-1
                                 border-t border-wulita-border pt-1"
                         >
                             <span class="flex flex-wrap items-baseline gap-1">
-                                <span class="whitespace-nowrap text-base font-bold text-wulita-primary-active">
+                                <span class="whitespace-nowrap text-sm font-bold text-wulita-primary-active">
                                     <x-ui.money :amount="$product->finalPrice()" />
                                 </span>
                                 @if ($product->discount_price !== null)

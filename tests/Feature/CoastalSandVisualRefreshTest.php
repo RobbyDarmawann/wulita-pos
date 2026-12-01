@@ -113,10 +113,10 @@ class CoastalSandVisualRefreshTest extends TestCase
             ->assertOk()
             ->getContent();
 
-        $this->assertStringContainsString('lg:grid-cols-3 2xl:grid-cols-4', $html);
-        $this->assertStringNotContainsString('2xl:grid-cols-5', $html);
-        $this->assertStringContainsString('text-base font-semibold text-wulita-dark', $html);
-        $this->assertStringContainsString('h-16 w-full border border-wulita-border', $html);
+        $this->assertStringContainsString('grid grid-cols-2 gap-2 lg:grid-cols-4 2xl:grid-cols-5', $html);
+        $this->assertStringNotContainsString('lg:grid-cols-3', $html);
+        $this->assertStringContainsString('line-clamp-2 break-words text-sm font-semibold text-wulita-dark', $html);
+        $this->assertStringContainsString('h-12 w-full border border-wulita-border', $html);
         $this->assertSame(10, substr_count((string) $html, 'wire:key="cart-'));
         $this->assertStringContainsString('flex shrink-0 flex-wrap items-center justify-between', $html);
         $this->assertStringContainsString('Total Bayar', $html);
@@ -127,12 +127,11 @@ class CoastalSandVisualRefreshTest extends TestCase
     {
         $cashier = User::factory()->kasir()->create();
         app(OpenShift::class)->execute($cashier);
-
         $photoProduct = Product::factory()->create(['image' => 'products/contoh.jpg', 'stock' => 6, 'price' => 45000]);
-        $plainProducts = Product::factory()->count(4)->create(['image' => null, 'stock' => 8, 'price' => 30000]);
+        $plainProducts = Product::factory()->count(11)->create(['image' => null, 'stock' => 8, 'price' => 30000]);
 
         $cart = [];
-        foreach ($plainProducts as $product) {
+        foreach ($plainProducts->take(4) as $product) {
             $cart[$product->id . '-0'] = ['product_id' => $product->id, 'variant_id' => null, 'qty' => 1];
         }
 
@@ -142,17 +141,17 @@ class CoastalSandVisualRefreshTest extends TestCase
             ->assertOk()
             ->getContent();
 
-        $this->assertStringContainsString('h-dvh', $html);
-        $this->assertStringContainsString('md:w-80 md:shrink-0 lg:w-96 xl:w-106', $html);
-        $this->assertStringContainsString('grid grid-cols-2 gap-2 lg:grid-cols-3 2xl:grid-cols-4', $html);
-        $this->assertStringContainsString('gap-1 rounded-xl p-2 md:px-3 md:py-2', $html);
-        $this->assertStringContainsString('h-20 w-full border border-wulita-border', $html);
-        $this->assertStringContainsString('text-base font-bold text-wulita-primary-active', $html);
-        $this->assertStringContainsString('h-11 w-11 px-0', $html);
-        $this->assertStringContainsString('Subtotal Keranjang', $html);
-        $this->assertStringContainsString('Scan QR Member', $html);
-        $this->assertStringContainsString('Daftarkan Member Baru', $html);
-        $this->assertStringContainsString('Kembalian', $html);
+        $expected = [
+            'h-dvh', 'md:w-80 md:shrink-0 lg:w-96 xl:w-106', 'grid grid-cols-2 gap-2 lg:grid-cols-4 2xl:grid-cols-5',
+            'gap-1 rounded-xl p-2 text-left', 'h-14 w-full border border-wulita-border', 'h-full w-full object-cover',
+            'whitespace-nowrap text-sm font-bold text-wulita-primary-active', 'h-11 w-11 px-0',
+            'Subtotal Keranjang', 'Scan QR Member', 'Daftarkan Member Baru', 'Kembalian',
+        ];
+        foreach ($expected as $needle) {
+            $this->assertStringContainsString($needle, $html);
+        }
+        $this->assertSame(12, substr_count($html, 'wire:click="selectProduct('));
+        $this->assertStringNotContainsString('Berikutnya', $html);
         $this->assertNotNull($photoProduct->id);
     }
 
