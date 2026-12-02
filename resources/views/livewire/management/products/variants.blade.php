@@ -4,7 +4,7 @@
             <div class="flex items-center justify-between">
                 <h2 class="text-base font-semibold text-wulita-dark">Varian Produk</h2>
                 @if (! $editing)
-                    <x-ui.button size="md" wire:click="$set('editing', true)" target="$set">
+                    <x-ui.button size="md" wire:click="startCreate" target="startCreate">
                         Tambah Varian
                     </x-ui.button>
                 @endif
@@ -21,6 +21,36 @@
                         <x-ui.input label="Stok" name="form.stock" type="number"
                             wire:model="form.stock" :value="$form->stock" />
                     </div>
+                    <x-ui.input
+                        label="Foto Varian (Opsional)"
+                        name="form.image"
+                        id="variant-image-upload"
+                        type="file"
+                        wire:model="form.image"
+                        accept=".jpg,.jpeg,.png,.webp"
+                        help="Kosongkan untuk memakai foto produk utama."
+                    >
+                        @if ($existingImageUrl && ! $form->image)
+                            <x-slot:before>
+                                <div class="flex flex-wrap items-center gap-3 pb-1">
+                                    @include('partials.image-thumb', [
+                                        'src' => $existingImageUrl,
+                                        'alt' => $form->name ?: 'Foto varian',
+                                        'size' => 'sm',
+                                    ])
+                                    <span class="text-xs text-wulita-text-secondary">Foto varian saat ini</span>
+                                    <x-ui.button
+                                        variant="ghost"
+                                        size="md"
+                                        wire:click="markRemoveImage"
+                                        target="markRemoveImage"
+                                    >
+                                        Hapus Foto
+                                    </x-ui.button>
+                                </div>
+                            </x-slot:before>
+                        @endif
+                    </x-ui.input>
                     <div class="flex gap-3">
                         <x-ui.button type="submit" target="save">Simpan Varian</x-ui.button>
                         <x-ui.button variant="ghost" wire:click="cancelEdit" target="cancelEdit">Batal</x-ui.button>
@@ -41,7 +71,16 @@
                 ]">
                     @foreach ($variants as $variant)
                         <tr class="hover:bg-wulita-primary-softer">
-                            <td class="px-4 py-3 font-medium text-wulita-dark">{{ $variant->name }}</td>
+                            <td class="px-4 py-3 font-medium text-wulita-dark">
+                                <div class="flex items-center gap-3">
+                                    @include('partials.image-thumb', [
+                                        'src' => $variant->thumbnailUrl(),
+                                        'alt' => $variant->name,
+                                        'size' => 'sm',
+                                    ])
+                                    <span>{{ $variant->name }}</span>
+                                </div>
+                            </td>
                             <td class="px-4 py-3 text-right">
                                 @if ($variant->price !== null)
                                     <x-ui.money :amount="$variant->price" />

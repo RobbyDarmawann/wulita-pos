@@ -2,14 +2,19 @@
 
 namespace App\Livewire\Forms;
 
+use App\Livewire\Forms\Concerns\ValidatesImage;
 use Livewire\Form;
 
 class VariantForm extends Form
 {
+    use ValidatesImage;
+
     public ?int $variantId = null;
     public string $name = '';
     public string $price = '';
     public string $stock = '0';
+    public $image = null;
+    public bool $removeImage = false;
 
     /**
      * @return array<string, array<int, mixed>>
@@ -20,6 +25,7 @@ class VariantForm extends Form
             'name' => ['required', 'string', 'max:100'],
             'price' => ['nullable', 'integer', 'min:1', 'max:99999999'],
             'stock' => ['required', 'integer', 'min:0', 'max:99999'],
+            'image' => $this->imageRules(),
         ];
     }
 
@@ -36,6 +42,7 @@ class VariantForm extends Form
             'stock.required' => 'Stok varian wajib diisi.',
             'stock.integer' => 'Stok harus berupa bilangan bulat.',
             'stock.min' => 'Stok minimal 0.',
+            ...$this->imageMessages(),
         ];
     }
 
@@ -48,6 +55,7 @@ class VariantForm extends Form
             'name' => 'nama varian',
             'price' => 'harga varian',
             'stock' => 'stok varian',
+            'image' => 'foto varian',
         ];
     }
 

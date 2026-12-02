@@ -4,6 +4,7 @@
     'search' => '',
     'categoryFilter' => '',
     'showExactStock' => false,
+    'detailRoute' => null,
     'gridClass' => 'grid-cols-2 gap-3',
     'emptyActionLabel' => null,
     'emptyActionHref' => null,
@@ -62,18 +63,41 @@
                     $stockBadge = $product->catalogStockStatus();
                 @endphp
                 <x-ui.card class="flex min-w-0 flex-col gap-2">
-                    @include('partials.image-thumb', [
-                        'src' => $product->thumbnailUrl(),
-                        'alt' => $product->name,
-                        'size' => 'card',
-                    ])
+                    @if ($detailRoute)
+                        <a
+                            href="{{ route($detailRoute, $product->slug) }}"
+                            aria-label="Lihat detail {{ $product->name }}"
+                            class="block rounded-lg"
+                        >
+                            @include('partials.image-thumb', [
+                                'src' => $product->thumbnailUrl(),
+                                'alt' => $product->name,
+                                'size' => 'card',
+                            ])
+                        </a>
+                    @else
+                        @include('partials.image-thumb', [
+                            'src' => $product->thumbnailUrl(),
+                            'alt' => $product->name,
+                            'size' => 'card',
+                        ])
+                    @endif
 
                     <span class="truncate text-xs text-wulita-text-secondary">
                         {{ $product->category->name }}
                     </span>
 
                     <h2 class="line-clamp-2 break-words text-sm font-semibold text-wulita-dark">
-                        {{ $product->name }}
+                        @if ($detailRoute)
+                            <a
+                                href="{{ route($detailRoute, $product->slug) }}"
+                                class="hover:text-wulita-primary-hover"
+                            >
+                                {{ $product->name }}
+                            </a>
+                        @else
+                            {{ $product->name }}
+                        @endif
                     </h2>
 
                     <div class="mt-auto flex flex-col pt-1">
@@ -103,6 +127,6 @@
             @endforeach
         </div>
 
-        <x-ui.pagination :paginator="$products" />
+        <x-ui.pagination :paginator="$products" :show-numbers="true" />
     @endif
 </div>

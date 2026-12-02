@@ -19,13 +19,18 @@ use App\Livewire\Management\Reports\SalesReport;
 use App\Livewire\Member\Catalog as MemberCatalog;
 use App\Livewire\Member\Home as MemberHome;
 use App\Livewire\Member\Points as MemberPoints;
+use App\Livewire\Member\ProductDetail as MemberProductDetail;
 use App\Livewire\Member\Redemptions as MemberRedemptions;
 use App\Livewire\Member\Transactions as MemberTransactions;
 use App\Livewire\Member\Vouchers as MemberVouchers;
 use App\Livewire\PublicCatalog;
+use App\Livewire\PublicProductDetail;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', PublicCatalog::class)->middleware('guest:web,member')->name('home');
+Route::get('/produk/{product:slug}', PublicProductDetail::class)
+    ->middleware('guest:web,member')
+    ->name('produk.detail');
 
 Route::middleware('guest:web,member')->group(function () {
     Route::get('/login', [LoginController::class, 'create'])->name('login');
@@ -45,6 +50,7 @@ Route::prefix('member')->name('member.')->group(function () {
     Route::middleware(['forbid_guard:web', 'auth:member'])->group(function () {
         Route::get('/', MemberHome::class)->name('beranda');
         Route::get('/katalog', MemberCatalog::class)->name('katalog');
+        Route::get('/katalog/{product:slug}', MemberProductDetail::class)->name('katalog.detail');
         Route::get('/penukaran', MemberRedemptions::class)->name('penukaran');
         Route::get('/voucher', MemberVouchers::class)->name('voucher');
         Route::get('/transaksi', MemberTransactions::class)->name('transaksi');

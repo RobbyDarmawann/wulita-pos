@@ -23,7 +23,10 @@ class DeleteProduct
     public function execute(Product $product): void
     {
         $this->ensureDeletable($product);
-        $imagePath = $product->image;
+        $imagePaths = array_values(array_filter([
+            $product->image,
+            ...$product->variants()->whereNotNull('image')->pluck('image')->all(),
+        ]));
 
         try {
             DB::transaction(function () use ($product): void {
@@ -36,7 +39,7 @@ class DeleteProduct
             );
         }
 
-        if ($imagePath) {
+        foreach ($imagePaths as $imagePath) {
             $this->deleteImage->execute($imagePath);
         }
     }

@@ -12,6 +12,7 @@ use App\Models\Product;
 use App\Models\ProductVariant;
 use Database\Seeders\Support\DemoCatalogDefinitions;
 use Database\Seeders\Support\DemoMemberHistorySeeder;
+use Database\Seeders\Support\DemoProductPhotoSeeder;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 use RuntimeException;
@@ -28,11 +29,13 @@ class DemoSeeder extends Seeder
             throw new RuntimeException('DemoSeeder hanya boleh dijalankan di lingkungan lokal (APP_ENV=local).');
         }
 
-        DB::transaction(function (): void {
+        $photoMap = app(DemoProductPhotoSeeder::class)->seedAvailablePhotos();
+
+        DB::transaction(function () use ($photoMap): void {
             app(StafSeeder::class)->run();
             $definitions = new DemoCatalogDefinitions();
             $categories = $this->seedCategories($definitions->categories());
-            $this->seedProducts($categories, $definitions->products());
+            $this->seedProducts($categories, $definitions->products(), $photoMap);
             $this->seedMembers($definitions->members());
             app(DemoMemberHistorySeeder::class)->seed();
         });
@@ -58,17 +61,18 @@ class DemoSeeder extends Seeder
     /**
      * @param  array<string, Category>  $categories
      * @param  list<array<string, mixed>>  $products
+     * @param  array<string, string>  $photoMap
      */
-    private function seedProducts(array $categories, array $products): void
+    private function seedProducts(array $categories, array $products, array $photoMap): void
     {
         foreach ($products as $row) {
-            $product = $this->upsertProduct($categories[$row['category']]->id, $row);
+            $product = $this->upsertProduct($categories[$row['category']]->id, $row, $photoMap[$row['slug']] ?? null);
             $this->syncVariants($product, $row['variants']);
         }
     }
 
     /** @param array<string, mixed> $row */
-    private function upsertProduct(int $categoryId, array $row): Product
+    private function upsertProduct(int $categoryId, array $row, ?string $imagePath): Product
     {
         // firstOrNew + forceFill agar idempoten tanpa membuka kolom stok/penukaran di $fillable (K5).
         $product = Product::query()->firstOrNew(['slug' => $row['slug']]);
@@ -78,7 +82,7 @@ class DemoSeeder extends Seeder
             'description' => $row['description'],
             'price' => $row['price'],
             'discount_price' => $row['discount_price'],
-            'image' => null,
+            'image' => $imagePath,
             'stock' => $row['stock'],
             'is_redeemable' => $row['point_price'] !== null,
             'point_price' => $row['point_price'],

@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\ThumbnailPath;
 use Database\Factories\ProductVariantFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -17,6 +18,7 @@ class ProductVariant extends Model
         'product_id',
         'name',
         'price',
+        'image',
     ];
 
     /**
@@ -42,5 +44,21 @@ class ProductVariant extends Model
     public function effectivePrice(): int
     {
         return $this->price ?? $this->product->price;
+    }
+
+    public function thumbnailUrl(): ?string
+    {
+        if (! $this->image) {
+            return null;
+        }
+
+        return asset('storage/' . ThumbnailPath::derive($this->image));
+    }
+
+    public function imageUrl(): ?string
+    {
+        return $this->image
+            ? asset('storage/' . $this->image)
+            : null;
     }
 }

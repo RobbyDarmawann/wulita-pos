@@ -22,6 +22,7 @@ use App\Livewire\Management\Reports\SalesReport;
 use App\Livewire\Member\Transactions as MemberTransactions;
 use App\Livewire\Member\Vouchers as MemberVouchers;
 use App\Livewire\PublicCatalog;
+use App\Livewire\PublicProductDetail;
 use App\Models\Category;
 use App\Models\Member;
 use App\Models\Product;
@@ -169,7 +170,7 @@ class AccessControlMatrixAuditTest extends TestCase
             }
 
             $class = 'App\\' . str_replace(['/', '.php'], ['\\', ''], $relative);
-            if ($class === PublicCatalog::class) {
+            if (in_array($class, [PublicCatalog::class, PublicProductDetail::class], true)) {
                 continue;
             }
 

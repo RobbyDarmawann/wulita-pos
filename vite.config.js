@@ -9,6 +9,7 @@ export default defineConfig({
                 'resources/css/app.css',
                 'resources/js/app.js',
                 'resources/js/modules/dashboard-chart.js',
+                'resources/js/modules/product-gallery.js',
                 'resources/js/modules/qr-scanner.js',
             ],
             refresh: true,

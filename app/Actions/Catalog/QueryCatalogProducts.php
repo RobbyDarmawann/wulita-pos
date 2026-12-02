@@ -23,7 +23,7 @@ class QueryCatalogProducts
             : null;
 
         $products = Product::query()
-            ->select(['id', 'category_id', 'name', 'price', 'discount_price', 'image', 'stock'])
+            ->select(['id', 'category_id', 'name', 'slug', 'price', 'discount_price', 'image', 'stock'])
             ->with(['category:id,name', 'variants:id,product_id,stock'])
             ->when($term !== '', function ($query) use ($term): void {
                 $query->where('name', 'like', $term . '%');
@@ -32,7 +32,7 @@ class QueryCatalogProducts
                 $query->where('category_id', $categoryId);
             })
             ->orderBy('name')
-            ->paginate(12);
+            ->paginate(10);
 
         return [
             'products' => $products,
