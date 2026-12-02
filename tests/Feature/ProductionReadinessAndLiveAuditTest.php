@@ -44,7 +44,7 @@ class ProductionReadinessAndLiveAuditTest extends TestCase
         }
         $this->assertStringNotContainsString('dari 18 data', $guestHtml);
         $this->assertStringNotContainsString('dari 18 data', $memberHtml);
-        $this->assertStringNotContainsString('Stok ', $guestHtml);
+        $this->assertStringContainsString('Stok ', $guestHtml);
         $this->assertStringContainsString('Stok ', $memberHtml);
     }
 

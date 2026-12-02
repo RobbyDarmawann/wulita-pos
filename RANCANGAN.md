@@ -123,3 +123,5 @@ Identitas visual mengikuti sistem Wulita sebelumnya: font **Poppins**, warna uta
 Catatan Revisi — 30 Nov 2026 (keputusan developer): Pendaftaran member kini dapat dilakukan mandiri oleh pelanggan melalui halaman /member/daftar, selain oleh kasir/pemilik seperti sebelumnya. Seluruh aturan identitas lain (nomor HP unik sebagai identitas, member_code WLT- + 6 karakter, kata sandi awal) tidak berubah.
 
 Catatan Revisi — 30 Nov 2026 (keputusan developer): Login ketiga peran disatukan dalam satu halaman /login (pemilik & kasir memakai username, pelanggan memakai nomor HP); halaman /member/login dihapus dan dialihkan ke /login. Halaman awal / untuk tamu kini menampilkan katalog publik tanpa login. Pendaftaran tetap khusus pelanggan melalui /member/daftar.
+
+- **2 Des 2026 (keputusan developer):** Katalog publik untuk tamu kini menampilkan angka stok pasti ("Stok N"), sama seperti katalog member. Aturan lama "tamu hanya melihat penanda Tersedia/Habis tanpa angka stok persis" dinyatakan tidak berlaku lagi; lencana status stok tetap tampil di kedua katalog. Diimplementasikan lewat Prompt 11G (sisipan).

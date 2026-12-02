@@ -17,7 +17,7 @@ class PublicCatalogAndUnifiedLoginTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_guest_sees_public_catalog_with_coarse_stock_and_no_buy_controls(): void
+    public function test_guest_sees_public_catalog_with_exact_stock_and_no_buy_controls(): void
     {
         $catA = Category::factory()->create(['name' => 'Anyaman Pandan']);
         $catB = Category::factory()->create(['name' => 'Rajut Karawo']);
@@ -53,9 +53,9 @@ class PublicCatalogAndUnifiedLoginTest extends TestCase
             ->assertSee('Dompet Rajut Habis')
             ->assertSee('Tersedia')
             ->assertSee('Habis')
-            ->assertDontSee('Stok 7')
+            ->assertSee('Stok 7')
             ->assertDontSee('Stok 12')
-            ->assertDontSee('Stok habis')
+            ->assertSee('Stok habis')
             ->assertDontSee('Beli')
             ->assertDontSee('Keranjang')
             ->assertDontSee('Bayar');
