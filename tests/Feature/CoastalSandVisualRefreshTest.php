@@ -113,10 +113,18 @@ class CoastalSandVisualRefreshTest extends TestCase
             ->assertOk()
             ->getContent();
 
-        $this->assertStringContainsString('grid grid-cols-2 gap-2 lg:grid-cols-4 2xl:grid-cols-5', $html);
+        $this->assertStringContainsString('overflow-y-auto md:overflow-hidden', $html);
+        $this->assertStringContainsString('flex items-center gap-2', $html);
+        $this->assertStringContainsString(
+            'grid grid-cols-2 gap-2 md:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5',
+            $html,
+        );
         $this->assertStringNotContainsString('lg:grid-cols-3', $html);
-        $this->assertStringContainsString('line-clamp-2 break-words text-sm font-semibold text-wulita-dark', $html);
-        $this->assertStringContainsString('h-12 w-full border border-wulita-border', $html);
+        $this->assertStringContainsString('line-clamp-1 xl:line-clamp-2 break-words text-sm font-semibold', $html);
+        $this->assertStringContainsString('leading-5 text-wulita-dark', $html);
+        $this->assertStringContainsString('title="' . e($products->first()->name) . '"', $html);
+        $this->assertStringContainsString('h-10 w-full border border-wulita-border', $html);
+        $this->assertDoesNotMatchRegularExpression('/gap-2[^>]*gap-1 rounded-xl p-2 text-left/', $html);
         $this->assertSame(10, substr_count((string) $html, 'wire:key="cart-'));
         $this->assertStringContainsString('flex shrink-0 flex-wrap items-center justify-between', $html);
         $this->assertStringContainsString('Total Bayar', $html);
@@ -142,9 +150,10 @@ class CoastalSandVisualRefreshTest extends TestCase
             ->getContent();
 
         $expected = [
-            'h-dvh', 'md:w-80 md:shrink-0 lg:w-96 xl:w-106', 'grid grid-cols-2 gap-2 lg:grid-cols-4 2xl:grid-cols-5',
-            'gap-1 rounded-xl p-2 text-left', 'h-14 w-full border border-wulita-border', 'h-full w-full object-cover',
-            'whitespace-nowrap text-sm font-bold text-wulita-primary-active', 'h-11 w-11 px-0',
+            'h-dvh', 'overflow-y-auto md:overflow-hidden', 'md:w-80 md:shrink-0 lg:w-96 xl:w-106',
+            'grid grid-cols-2 gap-2 md:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5',
+            'gap-1 rounded-xl p-2 text-left', 'h-11 w-full border border-wulita-border', 'h-full w-full object-cover',
+            'whitespace-nowrap text-sm font-bold leading-5 text-wulita-primary-active', 'h-11 w-11 px-0',
             'Subtotal Keranjang', 'Scan QR Member', 'Daftarkan Member Baru', 'Kembalian',
         ];
         foreach ($expected as $needle) {
@@ -152,7 +161,30 @@ class CoastalSandVisualRefreshTest extends TestCase
         }
         $this->assertSame(12, substr_count($html, 'wire:click="selectProduct('));
         $this->assertStringNotContainsString('Berikutnya', $html);
+        $this->assertStringNotContainsString('aria-label="Navigasi halaman"', $html);
         $this->assertNotNull($photoProduct->id);
+    }
+
+    public function test_cashier_pagination_renders_outside_scroll_box_only_when_multi_page(): void
+    {
+        $cashier = User::factory()->kasir()->create();
+        app(OpenShift::class)->execute($cashier);
+        Product::factory()->count(21)->create(['image' => null, 'stock' => 5, 'price' => 25000]);
+
+        $txHtml = (string) $this->actingAs($cashier)->get('/kasir/transaksi')->assertOk()->getContent();
+        $scrollPos = strpos($txHtml, 'md:overflow-y-auto');
+        $footerPos = strpos($txHtml, 'shrink-0 border-t border-wulita-border pt-1');
+        $navPos = strpos($txHtml, 'aria-label="Navigasi halaman"');
+
+        $this->assertNotFalse($scrollPos);
+        $this->assertNotFalse($footerPos);
+        $this->assertNotFalse($navPos);
+        $this->assertGreaterThan($scrollPos, $footerPos);
+        $this->assertGreaterThan($footerPos, $navPos);
+        $this->assertStringContainsString('Berikutnya', $txHtml);
+
+        $shiftHtml = (string) $this->actingAs($cashier)->get('/kasir')->assertOk()->getContent();
+        $this->assertStringNotContainsString('md:overflow-hidden', $shiftHtml);
     }
 
     public function test_orphan_placeholder_views_are_deleted(): void

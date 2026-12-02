@@ -5,6 +5,7 @@
     'type' => 'text',
     'help' => null,
     'compact' => false,
+    'inline' => false,
 ])
 
 @php
@@ -17,24 +18,31 @@
 @endphp
 
 <div class="flex flex-col gap-1">
-    <label for="{{ $id }}" class="{{ $labelClass }}">{{ $label }}</label>
-    {{ $before ?? '' }}
-    <input
-        id="{{ $id }}"
-        name="{{ $name }}"
-        type="{{ $type }}"
-        @if ($describedBy) aria-describedby="{{ $describedBy }}" @endif
-        @if ($error) aria-invalid="true" @endif
-        {{ $attributes->class([
-            'text-sm text-wulita-dark file:mr-3 file:rounded-lg file:border-0' => $isFile,
-            'file:bg-wulita-primary-soft file:px-3 file:py-2 file:text-sm file:font-medium' => $isFile,
-            'file:text-wulita-primary-active' => $isFile,
-            "{$heightClass} w-full rounded-lg border bg-wulita-surface-field" => ! $isFile,
-            'px-3 text-sm text-wulita-dark placeholder:text-wulita-text-secondary' => ! $isFile,
-            'border-wulita-border-strong hover:border-wulita-primary' => ! $isFile && ! $error,
-            'border-wulita-danger' => ! $isFile && $error,
-        ]) }}
-    >
+    <div @class([
+        'flex flex-col gap-1' => ! $inline,
+        'flex items-center gap-2' => $inline,
+    ])>
+        <label for="{{ $id }}" @class([$labelClass, 'shrink-0' => $inline])>{{ $label }}</label>
+        {{ $before ?? '' }}
+        <input
+            id="{{ $id }}"
+            name="{{ $name }}"
+            type="{{ $type }}"
+            @if ($describedBy) aria-describedby="{{ $describedBy }}" @endif
+            @if ($error) aria-invalid="true" @endif
+            {{ $attributes->class([
+                'text-sm text-wulita-dark file:mr-3 file:rounded-lg file:border-0' => $isFile,
+                'file:bg-wulita-primary-soft file:px-3 file:py-2 file:text-sm file:font-medium' => $isFile,
+                'file:text-wulita-primary-active' => $isFile,
+                "{$heightClass} rounded-lg border bg-wulita-surface-field" => ! $isFile,
+                'w-full' => ! $isFile && ! $inline,
+                'min-w-0 flex-1' => ! $isFile && $inline,
+                'px-3 text-sm text-wulita-dark placeholder:text-wulita-text-secondary' => ! $isFile,
+                'border-wulita-border-strong hover:border-wulita-primary' => ! $isFile && ! $error,
+                'border-wulita-danger' => ! $isFile && $error,
+            ]) }}
+        >
+    </div>
     @if ($help)
         <p id="{{ $id }}-help" class="text-xs text-wulita-text-secondary">{{ $help }}</p>
     @endif

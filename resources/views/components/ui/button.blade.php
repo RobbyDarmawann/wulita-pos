@@ -27,16 +27,16 @@
     // Ukuran md 40px hanya di laptop berpenunjuk halus; tablet & HP tetap 44px (R7).
     // 'tile' = kartu produk kasir; seluruh kartu menjadi target klik ≥ 44px (S8).
     $sizes = [
-        'md' => 'inline-flex items-center justify-center h-11 px-4 xl:pointer-fine:h-10',
-        'lg' => 'inline-flex items-center justify-center h-11 px-5',
-        'icon' => 'inline-flex items-center justify-center h-11 w-11 px-0',
+        'md' => 'inline-flex items-center justify-center gap-2 rounded-lg h-11 px-4 xl:pointer-fine:h-10',
+        'lg' => 'inline-flex items-center justify-center gap-2 rounded-lg h-11 px-5',
+        'icon' => 'inline-flex items-center justify-center gap-2 rounded-lg h-11 w-11 px-0',
         'tile' => implode(' ', [
             'flex h-full w-full flex-col items-stretch justify-between',
             'gap-1 rounded-xl p-2 text-left',
         ]),
     ];
     $classes = implode(' ', [
-        'min-w-11 gap-2 rounded-lg text-sm font-medium',
+        'min-w-11 text-sm font-medium',
         'disabled:cursor-not-allowed disabled:opacity-60',
         ...$variants[$variant],
         $sizes[$size],

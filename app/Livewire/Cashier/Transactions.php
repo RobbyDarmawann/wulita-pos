@@ -9,7 +9,7 @@ use Livewire\Attributes\Layout;
 use Livewire\Attributes\Title;
 use Livewire\Component;
 
-#[Layout('layouts::cashier')]
+#[Layout('layouts::cashier', ['lockViewport' => true])]
 #[Title('Transaksi')]
 class Transactions extends Component
 {

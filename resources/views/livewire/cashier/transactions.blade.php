@@ -19,7 +19,7 @@
         </div>
 
         <div class="flex flex-col gap-3 md:min-h-0 md:flex-1 md:flex-row">
-            <div class="flex min-w-0 flex-col gap-2 md:min-h-0 md:flex-1">
+            <div class="flex min-w-0 flex-col gap-1 md:min-h-0 md:flex-1">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <h1 class="text-xl font-semibold text-wulita-dark">Transaksi</h1>
                     <p class="text-xs text-wulita-text-secondary">

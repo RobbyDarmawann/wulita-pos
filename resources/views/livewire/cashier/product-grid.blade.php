@@ -1,7 +1,8 @@
-<section aria-labelledby="judul-produk" class="flex min-w-0 flex-col gap-2 md:min-h-0 md:flex-1">
+<section aria-labelledby="judul-produk" class="flex min-w-0 flex-col gap-1 md:min-h-0 md:flex-1">
     <h2 id="judul-produk" class="sr-only">Daftar produk</h2>
 
     <x-ui.input
+        inline
         compact
         label="Cari produk"
         name="search"
@@ -42,7 +43,7 @@
                 @endif
             </x-ui.empty-state>
         @else
-            <div class="grid grid-cols-2 gap-2 lg:grid-cols-4 2xl:grid-cols-5">
+            <div class="grid grid-cols-2 gap-2 md:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5">
                 @foreach ($products as $product)
                     @php
                         $stock = $product->totalStock();
@@ -55,6 +56,7 @@
                         wire:loading.attr="disabled"
                         wire:target="selectProduct"
                         :disabled="$stock <= 0"
+                        :title="$product->name"
                         :aria-label="$product->name . ($stock <= 0 ? ', stok habis' : '')"
                     >
                         @include('partials.image-thumb', [
@@ -63,23 +65,24 @@
                             'size' => 'cashier',
                             'eager' => $loop->index < 6,
                         ])
-                        <span class="line-clamp-2 break-words text-sm font-semibold text-wulita-dark">
+                        <span
+                            class="line-clamp-1 xl:line-clamp-2 break-words text-sm font-semibold
+                                leading-5 text-wulita-dark"
+                        >
                             {{ $product->name }}
                         </span>
                         <span
                             class="mt-auto flex flex-wrap items-baseline justify-between gap-x-1
                                 border-t border-wulita-border pt-1"
                         >
-                            <span class="flex flex-wrap items-baseline gap-1">
-                                <span class="whitespace-nowrap text-sm font-bold text-wulita-primary-active">
-                                    <x-ui.money :amount="$product->finalPrice()" />
-                                </span>
-                                @if ($product->discount_price !== null)
-                                    <span class="whitespace-nowrap text-xs text-wulita-text-secondary line-through">
-                                        <x-ui.money :amount="$product->price" />
-                                    </span>
-                                @endif
+                            <span class="whitespace-nowrap text-sm font-bold leading-5 text-wulita-primary-active">
+                                <x-ui.money :amount="$product->finalPrice()" />
                             </span>
+                            @if ($product->discount_price !== null)
+                                <span class="whitespace-nowrap text-xs text-wulita-text-secondary line-through">
+                                    <x-ui.money :amount="$product->price" />
+                                </span>
+                            @endif
                             <span class="whitespace-nowrap text-xs text-wulita-text-secondary">
                                 @if ($stock <= 0)
                                     Stok habis
@@ -93,10 +96,14 @@
                     </x-ui.button>
                 @endforeach
             </div>
-
-            <x-ui.pagination :paginator="$products" />
         @endif
     </div>
+
+    @if ($products->hasPages())
+        <div class="shrink-0 border-t border-wulita-border pt-1">
+            <x-ui.pagination :paginator="$products" />
+        </div>
+    @endif
 
     <x-ui.confirm-modal
         name="pilih-varian"

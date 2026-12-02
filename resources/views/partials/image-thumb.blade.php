@@ -13,8 +13,8 @@
         'lg' => 'h-24 w-24',
         'card' => 'aspect-4/3 w-full border border-wulita-border',
         'cashier' => $src
-            ? 'h-14 w-full border border-wulita-border'
-            : 'h-12 w-full border border-wulita-border',
+            ? 'h-11 w-full border border-wulita-border'
+            : 'h-10 w-full border border-wulita-border',
     ];
 @endphp
 
