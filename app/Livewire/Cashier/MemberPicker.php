@@ -20,6 +20,9 @@ class MemberPicker extends Component
     #[Locked]
     public ?string $notFoundPhone = null;
 
+    #[Locked]
+    public bool $changingMember = false;
+
     public function searchByPhone(
         ThrottleSensitiveSearch $throttle,
         CashierMemberSelection $selection,
@@ -55,10 +58,28 @@ class MemberPicker extends Component
         }
     }
 
+    public function startChangeMember(): void
+    {
+        $this->authorize('create', Transaction::class);
+        $this->changingMember = true;
+        $this->notFoundPhone = null;
+        $this->resetValidation();
+    }
+
+    public function cancelChangeMember(): void
+    {
+        $this->authorize('create', Transaction::class);
+        $this->changingMember = false;
+        $this->phoneInput = '';
+        $this->notFoundPhone = null;
+        $this->resetValidation();
+    }
+
     public function detachMember(CashierMemberSelection $selection): void
     {
         $this->authorize('create', Transaction::class);
         $selection->clear();
+        $this->changingMember = false;
         $this->notFoundPhone = null;
         $this->resetValidation();
     }
@@ -73,6 +94,7 @@ class MemberPicker extends Component
     public function handleMemberRegistered(): void
     {
         $this->authorize('create', Transaction::class);
+        $this->changingMember = false;
         $this->notFoundPhone = null;
         $this->phoneInput = '';
         $this->dispatch('close-confirm-modal');
@@ -84,6 +106,7 @@ class MemberPicker extends Component
     {
         $this->authorize('create', Transaction::class);
         $selection->clear();
+        $this->changingMember = false;
         $this->phoneInput = '';
         $this->notFoundPhone = null;
         $this->resetValidation();
@@ -113,6 +136,7 @@ class MemberPicker extends Component
         }
 
         $selection->select($member);
+        $this->changingMember = false;
         $this->phoneInput = '';
 
         return true;

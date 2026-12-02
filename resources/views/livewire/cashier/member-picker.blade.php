@@ -1,31 +1,38 @@
-<section aria-labelledby="judul-member-kasir" class="shrink-0 border-b border-wulita-border px-3 py-2">
+<section aria-labelledby="judul-member-kasir" class="shrink-0 border-b border-wulita-border px-2 py-1 md:px-3">
     <h2 id="judul-member-kasir" class="sr-only">Member (Opsional)</h2>
 
-    @if ($selectedMember)
+    @if ($selectedMember && ! $changingMember)
+        {{-- Satu baris ringkas (51px) agar area keranjang muat >= 8 baris pada 1280x720 (Prompt 11I). --}}
         <div
             class="flex items-center justify-between gap-2 rounded-lg
-                border border-wulita-border bg-wulita-surface px-3 py-1"
+                border border-wulita-border bg-wulita-surface px-2 py-1"
         >
-            <div class="min-w-0">
-                <div class="flex flex-wrap items-center gap-2">
-                    <span class="truncate text-sm font-semibold text-wulita-dark">
-                        {{ $selectedMember->name }}
-                    </span>
-                    <x-ui.badge :value="$selectedMember->level" />
-                </div>
-                <p class="text-xs text-wulita-text-secondary">
-                    {{ $selectedMember->phone }} · {{ $selectedMember->points_balance }} poin
-                </p>
+            <div class="flex min-w-0 flex-1 items-center gap-1">
+                <span
+                    class="truncate text-xs font-semibold text-wulita-dark"
+                    title="{{ $selectedMember->name }} ({{ $selectedMember->phone }})"
+                >
+                    {{ $selectedMember->name }}
+                </span>
+                <x-ui.badge :value="$selectedMember->level" />
+                <span class="shrink-0 whitespace-nowrap text-xs text-wulita-text-secondary">
+                    · {{ $selectedMember->points_balance }} poin
+                </span>
             </div>
-            <x-ui.button variant="ghost" wire:click="detachMember" target="detachMember">
-                Lepas Member
-            </x-ui.button>
+            <div class="flex shrink-0 items-center gap-1">
+                <x-ui.button variant="ghost" size="xs" wire:click="startChangeMember" target="startChangeMember">
+                    Ganti
+                </x-ui.button>
+                <x-ui.button variant="ghost" size="xs" wire:click="detachMember" target="detachMember">
+                    Lepas Member
+                </x-ui.button>
+            </div>
         </div>
     @else
         <form wire:submit="searchByPhone" class="flex items-start gap-2">
             <div class="min-w-0 flex-1">
                 <x-ui.input
-                    compact
+                    dense
                     label="Nomor HP Member (Opsional)"
                     name="phoneInput"
                     type="tel"
@@ -35,8 +42,13 @@
                     placeholder="Ketik no. HP lalu tekan Cari"
                 />
             </div>
-            <div class="pt-6">
-                <x-ui.button type="submit" variant="secondary" target="searchByPhone">Cari</x-ui.button>
+            <div class="flex shrink-0 items-center gap-1 pt-5">
+                <x-ui.button type="submit" variant="secondary" size="xs" target="searchByPhone">Cari</x-ui.button>
+                @if ($selectedMember && $changingMember)
+                    <x-ui.button variant="ghost" size="xs" wire:click="cancelChangeMember" target="cancelChangeMember">
+                        Batal
+                    </x-ui.button>
+                @endif
             </div>
         </form>
 
@@ -58,7 +70,7 @@
                 'actionName' => 'attachByQrCode',
                 'manualInputId' => 'phoneInput',
                 'readerId' => 'qr-reader-member',
-                'buttonSize' => 'md',
+                'buttonSize' => 'xs',
                 'secondaryAction' => 'openRegisterModal',
                 'secondaryLabel' => 'Daftarkan Member Baru',
             ])

@@ -6,6 +6,7 @@
     'help' => null,
     'compact' => false,
     'inline' => false,
+    'dense' => false,
 ])
 
 @php
@@ -13,8 +14,16 @@
     $error = $errors->first($name);
     $describedBy = trim(($help ? $id . '-help ' : '') . ($error ? $id . '-error' : ''));
     $isFile = $type === 'file';
-    $labelClass = $compact ? 'text-xs font-medium text-wulita-dark' : 'text-sm font-medium text-wulita-dark';
-    $heightClass = $compact ? 'h-11 xl:pointer-fine:h-10' : 'h-11';
+    $labelClass = match (true) {
+        $dense => 'text-xs font-medium leading-4 text-wulita-dark',
+        $compact => 'text-xs font-medium text-wulita-dark',
+        default => 'text-sm font-medium text-wulita-dark',
+    };
+    $heightClass = match (true) {
+        $dense => 'h-8',
+        $compact => 'h-11 xl:pointer-fine:h-10',
+        default => 'h-11',
+    };
 @endphp
 
 <div class="flex flex-col gap-1">

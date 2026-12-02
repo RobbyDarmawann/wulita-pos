@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Actions\Shift\OpenShift;
+use App\Livewire\Cashier\MemberPicker;
 use App\Livewire\Management\Products\Editor;
 use App\Models\Category;
 use App\Models\Member;
@@ -126,7 +127,7 @@ class CoastalSandVisualRefreshTest extends TestCase
         $this->assertStringContainsString('h-10 w-full border border-wulita-border', $html);
         $this->assertDoesNotMatchRegularExpression('/gap-2[^>]*gap-1 rounded-xl p-2 text-left/', $html);
         $this->assertSame(10, substr_count((string) $html, 'wire:key="cart-'));
-        $this->assertStringContainsString('flex shrink-0 flex-wrap items-center justify-between', $html);
+        $this->assertStringContainsString('flex shrink-0 flex-nowrap items-center justify-between', $html);
         $this->assertStringContainsString('Total Bayar', $html);
         $this->assertStringContainsString('Rp350.000', $html);
     }
@@ -153,7 +154,7 @@ class CoastalSandVisualRefreshTest extends TestCase
             'h-dvh', 'overflow-y-auto md:overflow-hidden', 'md:w-80 md:shrink-0 lg:w-96 xl:w-106',
             'grid grid-cols-2 gap-2 md:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5',
             'gap-1 rounded-xl p-2 text-left', 'h-11 w-full border border-wulita-border', 'h-full w-full object-cover',
-            'whitespace-nowrap text-sm font-bold leading-5 text-wulita-primary-active', 'h-11 w-11 px-0',
+            'whitespace-nowrap text-sm font-bold leading-5 text-wulita-primary-active', 'h-8 w-8 px-0',
             'Subtotal Keranjang', 'Scan QR Member', 'Daftarkan Member Baru', 'Kembalian',
         ];
         foreach ($expected as $needle) {
@@ -185,6 +186,50 @@ class CoastalSandVisualRefreshTest extends TestCase
 
         $shiftHtml = (string) $this->actingAs($cashier)->get('/kasir')->assertOk()->getContent();
         $this->assertStringNotContainsString('md:overflow-hidden', $shiftHtml);
+    }
+
+    public function test_cashier_right_panel_is_compacted_for_eight_cart_rows_with_attached_member(): void
+    {
+        $cashier = User::factory()->kasir()->create();
+        app(OpenShift::class)->execute($cashier);
+        $member = Member::factory()->silver(transactions: 15, points: 480)->create(['name' => 'Ilham Monoarfa']);
+        $products = Product::factory()->count(8)->create(['image' => null, 'stock' => 6, 'price' => 25000]);
+
+        $cart = [];
+        foreach ($products as $product) {
+            $cart[$product->id . '-0'] = ['product_id' => $product->id, 'variant_id' => null, 'qty' => 1];
+        }
+
+        $html = (string) $this->actingAs($cashier)
+            ->withSession(['kasir.keranjang' => $cart, 'kasir.member_terpilih' => $member->id])
+            ->get('/kasir/transaksi')
+            ->assertOk()
+            ->getContent();
+
+        $expected = [
+            'Ilham Monoarfa', '480 poin', 'Ganti', 'Lepas Member',
+            'flex shrink-0 flex-nowrap items-center justify-between gap-2',
+            'min-w-8 h-8 w-8 px-0', 'min-w-8 h-8 px-2 text-xs',
+            'truncate text-xs font-semibold leading-4 text-wulita-dark',
+            'Total Bayar', 'Uang Diterima (Rp)', 'Kembalian', 'min-w-11 h-11 px-5 text-sm',
+        ];
+        foreach ($expected as $needle) {
+            $this->assertStringContainsString($needle, $html);
+        }
+        $this->assertSame(8, substr_count($html, 'wire:key="cart-'));
+        $this->assertStringNotContainsString('name="phoneInput"', $html);
+
+        session()->put('kasir.member_terpilih', $member->id);
+        Livewire::actingAs($cashier, 'web')
+            ->test(MemberPicker::class)
+            ->assertSee('Ganti')
+            ->assertDontSeeHtml('name="phoneInput"')
+            ->call('startChangeMember')
+            ->assertSeeHtml('name="phoneInput"')
+            ->assertSee('Batal')
+            ->call('cancelChangeMember')
+            ->assertDontSeeHtml('name="phoneInput"')
+            ->assertSee('Ilham Monoarfa');
     }
 
     public function test_orphan_placeholder_views_are_deleted(): void

@@ -25,19 +25,24 @@
         ],
     ];
     // Ukuran md 40px hanya di laptop berpenunjuk halus; tablet & HP tetap 44px (R7).
+    // 'xs'/'xs-icon' (32px) khusus pengecualian kepadatan panel kanan kasir (Prompt 11I).
     // 'tile' = kartu produk kasir; seluruh kartu menjadi target klik ≥ 44px (S8).
     $sizes = [
-        'md' => 'inline-flex items-center justify-center gap-2 rounded-lg h-11 px-4 xl:pointer-fine:h-10',
-        'lg' => 'inline-flex items-center justify-center gap-2 rounded-lg h-11 px-5',
-        'icon' => 'inline-flex items-center justify-center gap-2 rounded-lg h-11 w-11 px-0',
+        'xs' => 'inline-flex items-center justify-center gap-1 rounded-lg min-w-8 h-8 px-2 text-xs',
+        'xs-icon' => 'inline-flex items-center justify-center rounded-lg min-w-8 h-8 w-8 px-0 text-xs',
+        'md' => implode(' ', [
+            'inline-flex items-center justify-center gap-2 rounded-lg',
+            'min-w-11 h-11 px-4 text-sm xl:pointer-fine:h-10',
+        ]),
+        'lg' => 'inline-flex items-center justify-center gap-2 rounded-lg min-w-11 h-11 px-5 text-sm',
+        'icon' => 'inline-flex items-center justify-center gap-2 rounded-lg min-w-11 h-11 w-11 px-0 text-sm',
         'tile' => implode(' ', [
             'flex h-full w-full flex-col items-stretch justify-between',
-            'gap-1 rounded-xl p-2 text-left',
+            'min-w-11 gap-1 rounded-xl p-2 text-left text-sm',
         ]),
     ];
     $classes = implode(' ', [
-        'min-w-11 text-sm font-medium',
-        'disabled:cursor-not-allowed disabled:opacity-60',
+        'font-medium disabled:cursor-not-allowed disabled:opacity-60',
         ...$variants[$variant],
         $sizes[$size],
     ]);
