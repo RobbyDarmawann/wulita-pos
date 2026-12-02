@@ -22,7 +22,11 @@
         <h2 id="{{ $name }}-title" class="text-base font-semibold text-wulita-dark">{{ $title }}</h2>
         <div class="text-sm text-wulita-dark">{{ $slot }}</div>
         <div class="flex flex-col-reverse gap-3 md:flex-row md:justify-end">
-            <x-ui.button variant="ghost" x-on:click="$el.closest('dialog').close()">{{ $cancelLabel }}</x-ui.button>
+            @if (filled($cancelLabel))
+                <x-ui.button variant="ghost" x-on:click="$el.closest('dialog').close()">
+                    {{ $cancelLabel }}
+                </x-ui.button>
+            @endif
             @isset($confirm)
                 {{ $confirm }}
             @else

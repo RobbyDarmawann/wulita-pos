@@ -159,4 +159,38 @@ class CashierScreenTest extends TestCase
             $picker->errors()->first('phoneInput'),
         );
     }
+
+    public function test_receipt_modal_shows_one_new_sale_button_normally_and_close_on_reprint(): void
+    {
+        $cashier = User::factory()->kasir()->create();
+        $tx = Transaction::factory()->create(['user_id' => $cashier->id]);
+
+        $this->actingAs($cashier);
+
+        $normal = Livewire::test(ReceiptModal::class)->call('openReceipt', $tx->id);
+        $normalHtml = $normal->html();
+
+        $this->assertSame(1, substr_count($normalHtml, 'Transaksi Baru'));
+        $this->assertSame(1, substr_count($normalHtml, 'wire:click="startNewSale"'));
+        $this->assertSame(1, substr_count($normalHtml, 'window.print()'));
+        $this->assertSame(2, substr_count($normalHtml, '<button'));
+        $this->assertStringNotContainsString("\$el.closest('dialog').close()", $normalHtml);
+        $normal->assertSee('Cetak Struk')
+            ->assertDontSee('Tutup')
+            ->assertDontSee('Batal')
+            ->call('startNewSale')
+            ->assertDispatched('close-confirm-modal')
+            ->assertDispatched('new-sale')
+            ->assertDispatched('focus-product-search');
+
+        $reprint = Livewire::test(ReceiptModal::class, ['reprintMode' => true])->call('openReceipt', $tx->id);
+        $reprintHtml = $reprint->html();
+
+        $this->assertSame(1, substr_count($reprintHtml, 'Tutup'));
+        $this->assertSame(1, substr_count($reprintHtml, 'window.print()'));
+        $this->assertSame(2, substr_count($reprintHtml, '<button'));
+        $reprint->assertSee('Cetak Struk')
+            ->assertDontSee('Transaksi Baru')
+            ->assertDontSee('startNewSale');
+    }
 }

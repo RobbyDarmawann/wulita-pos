@@ -3,7 +3,7 @@
         name="struk-transaksi"
         :title="$reprintMode ? 'Cetak Ulang Struk' : 'Transaksi Berhasil Disimpan'"
         confirm-label="Cetak Struk"
-        :cancel-label="$reprintMode ? 'Tutup' : 'Transaksi Baru'"
+        :cancel-label="$reprintMode ? 'Tutup' : ''"
         wire:ignore.self
     >
         @if ($transaction)
